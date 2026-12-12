@@ -1,0 +1,3105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEN421 · Final Exam Roadmap &amp; Command Vault — Modules 1–10 | NEXUS Study Core</title>
+  <meta name="description" content="Complete cumulative final exam roadmap, 28-cue command vault, 12 paper formulas, 6 cloud incident post-mortems, and 16-point mastery checklist for SEN421 Cloud Architecture and Services (Modules 1–10, 380 slides). Istanbul Aydın University, Dr. Hazm Talab." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23070709'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23EFECE6' stroke-width='1.5'/><rect x='13.5' y='13.5' width='5' height='5' fill='%23E11D48'/></svg>" />
+
+  <!-- Instant Anti-FOUC Theme & Highlight Hydration -->
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("nexus-theme") || localStorage.getItem("ca_theme");
+        if (theme === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+        var hl = localStorage.getItem("nexus-highlights") || localStorage.getItem("ca_highlights");
+        if (hl === "off") {
+          document.documentElement.classList.add("hl-off");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       NEXUS STUDY CORE — SEN421 // FINAL EXAM ROADMAP & COMMAND VAULT
+       Crimson Final-Exam Edition · Orbital Flight-Manual Brutalism
+       Zero gradients · Zero glassmorphism · Zero drop shadows · Sharp 0px radii
+       ========================================================================== */
+
+    :root {
+      /* Orbital Night Deck (Default) */
+      --void: #070709;
+      --hull: #100d10;
+      --hull-elevated: #191216;
+      --ink: #efece6;
+      --ink-secondary: #a59fa8;
+      --ink-dim: #6f6872;
+      --rule: #2a2026;
+      --rule-strong: #5c2a38;
+
+      /* Crimson Final-Exam Accent System */
+      --signal: #e11d48;
+      --signal-deep: #9f1239;
+      --on-signal: #ffffff;
+      --titanium: #d4b8a8;
+
+      /* Single Borderless Yellow Keyword Highlight */
+      --hl-bg: rgba(250, 204, 21, 0.22);
+      --hl-ink: #fef08a;
+
+      /* Typography — Strictly Syne + IBM Plex Sans + IBM Plex Mono */
+      --font-display: "Syne", "Arial Black", sans-serif;
+      --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+      --rail-width: 288px;
+      --topbar-height: 54px;
+      --ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      /* Lunar Daylight Flight Manual (Crimson Edition) */
+      --void: #eeeae2;
+      --hull: #e5dfd5;
+      --hull-elevated: #dad2c6;
+      --ink: #121012;
+      --ink-secondary: #473e43;
+      --ink-dim: #73686e;
+      --rule: #c9bfc0;
+      --rule-strong: #881337;
+
+      --signal: #b91c1c;
+      --signal-deep: #7f1d1d;
+      --on-signal: #faf8f5;
+      --titanium: #6b4f4b;
+
+      --hl-bg: #fde047;
+      --hl-ink: #111317;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--void);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--void);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    ::selection {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: -2px;
+    }
+
+    /* ==========================================================================
+       SINGLE BORDERLESS YELLOW KEYWORD HIGHLIGHTER (.hl)
+       ========================================================================== */
+    .hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      padding: 0.04em 0.28em;
+      margin: 0 0.02em;
+      border: none;
+      border-bottom: none;
+      border-radius: 0;
+      font-weight: 600;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    html.hl-off .hl {
+      background-color: transparent !important;
+      color: inherit !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-bottom: none !important;
+      font-weight: inherit !important;
+    }
+
+    /* Neutral Monospace Code Token (.code-tok) */
+    .code-tok {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      padding: 0.05em 0.36em;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       APP SHELL: LEFT INSTRUMENT RAIL + MAIN STUDY STREAM
+       ========================================================================== */
+    .app-layout {
+      display: grid;
+      grid-template-columns: var(--rail-width) minmax(0, 1fr);
+      min-height: 100vh;
+      transition: grid-template-columns 0.2s var(--ease-mech);
+    }
+
+    body.rail-collapsed .app-layout {
+      grid-template-columns: 0px minmax(0, 1fr);
+    }
+
+    .left-rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background-color: var(--hull);
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 90;
+      transition: transform 0.2s var(--ease-mech), opacity 0.15s ease;
+    }
+
+    body.rail-collapsed .left-rail {
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+      border-right: none;
+    }
+
+    .rail-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: var(--topbar-height);
+      flex-shrink: 0;
+    }
+
+    .hub-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+    }
+
+    .hub-back:hover {
+      color: var(--signal);
+    }
+
+    .rail-close-mobile {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    /* Course Dossier Block */
+    .rail-course {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      border-left: 3px solid var(--signal);
+      flex-shrink: 0;
+    }
+
+    .rail-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .rail-code {
+      color: var(--signal);
+      font-weight: 600;
+    }
+
+    .rail-week {
+      color: var(--titanium);
+    }
+
+    .rail-course-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .rail-course-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-dim);
+      margin-top: 6px;
+      letter-spacing: 0.07em;
+    }
+
+    /* Instrument Controls */
+    .rail-controls {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .rail-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .control-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.07em;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .control-btn:hover {
+      border-color: var(--ink);
+      background-color: var(--hull-elevated);
+    }
+
+    .control-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .keycap {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--rule-strong);
+      font-size: 0.63rem;
+      color: var(--titanium);
+      flex-shrink: 0;
+    }
+
+    .state-pill {
+      padding: 2px 6px;
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-secondary);
+    }
+
+    .control-btn[aria-pressed="true"] .state-pill-hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      border-color: transparent;
+    }
+
+    /* Rail Switcher Tabs (OUTLINE / MODULES) */
+    .rail-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      flex-shrink: 0;
+    }
+
+    .rail-tab-btn {
+      padding: 10px 8px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      color: var(--ink-dim);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .rail-tab-btn:first-child {
+      border-right: 1px solid var(--rule);
+    }
+
+    .rail-tab-btn:hover {
+      color: var(--ink);
+      background-color: var(--hull);
+    }
+
+    .rail-tab-btn.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--signal);
+      background-color: var(--hull);
+    }
+
+    .rail-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rail-panel.is-hidden {
+      display: none;
+    }
+
+    /* Outline Nav */
+    .rail-nav {
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rail-nav .rail-section-label {
+      padding: 0 6px 6px;
+    }
+
+    .toc-link {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+      padding: 7px 8px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.78rem;
+      line-height: 1.28;
+      border-left: 2px solid transparent;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .toc-link:hover {
+      background-color: var(--void);
+      color: var(--ink);
+    }
+
+    .toc-link.is-active {
+      background-color: var(--void);
+      color: var(--ink);
+      border-left-color: var(--signal);
+      font-weight: 600;
+    }
+
+    .toc-slide {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc-link.is-active .toc-slide {
+      color: var(--signal);
+    }
+
+    /* Modules Directory List */
+    .mod-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mod-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 10px;
+      background-color: var(--void);
+      border: 1px solid var(--rule);
+      text-decoration: none;
+      color: var(--ink-secondary);
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .mod-link:hover {
+      border-color: var(--rule-strong);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-current {
+      border-color: var(--signal);
+      border-left: 3px solid var(--signal);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+    }
+
+    .mod-badge {
+      color: var(--titanium);
+      font-weight: 600;
+    }
+
+    .mod-link.is-current .mod-badge {
+      color: var(--signal);
+    }
+
+    .mod-slides {
+      color: var(--ink-dim);
+    }
+
+    .mod-name {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    /* Fast Final Cheat Box */
+    .rail-cheat {
+      margin-top: auto;
+      padding: 14px 18px;
+      border-top: 1px solid var(--rule);
+      background-color: var(--void);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cheat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cheat-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cheat-key {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--signal);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .rail-footer {
+      padding: 11px 18px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.07em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       TOP STICKY TELEMETRY BAR
+       ========================================================================== */
+    .main-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      height: var(--topbar-height);
+      background-color: var(--void);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 clamp(16px, 3vw, 40px);
+    }
+
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      pointer-events: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--signal);
+      transition: width 0.08s linear;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .rail-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 10px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rail-toggle-btn:hover {
+      background-color: var(--signal);
+      color: var(--on-signal);
+      border-color: var(--signal);
+    }
+
+    .breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb strong {
+      color: var(--signal);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .readiness-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      background-color: var(--hull-elevated);
+      border: 1px solid var(--signal);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .readiness-badge:hover {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .rail-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(7, 7, 9, 0.78);
+      z-index: 85;
+    }
+
+    /* ==========================================================================
+       CONTENT STREAM & STRUCTURAL PRIMITIVES
+       ========================================================================== */
+    .study-stream {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 48px) clamp(16px, 3.5vw, 44px) 96px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(44px, 5.5vw, 68px);
+    }
+
+    .stage-block {
+      scroll-margin-top: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding-top: 10px;
+      padding-bottom: 14px;
+      border-top: 2px solid var(--signal);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .stage-header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .stage-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--on-signal);
+      background-color: var(--signal);
+      padding: 3px 9px;
+      text-transform: uppercase;
+    }
+
+    .stage-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .stage-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+      text-transform: uppercase;
+    }
+
+    /* Section 0: Hero Command Map */
+    .dossier-hero {
+      border-top: 2px solid var(--signal);
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(22px, 3.5vw, 36px) 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.11em;
+    }
+
+    .hero-kicker {
+      color: var(--signal);
+      font-weight: 600;
+    }
+
+    .hero-instructor {
+      padding: 3px 9px;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--hull);
+      color: var(--titanium);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.8vw, 3.8rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+
+    .hero-title span {
+      color: var(--signal);
+    }
+
+    .hero-lead {
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      max-width: 78ch;
+      line-height: 1.65;
+    }
+
+    .hero-lead strong {
+      color: var(--ink);
+    }
+
+    /* Hairline Grids (1px exposed architectural rules) */
+    .hairline-grid {
+      display: grid;
+      gap: 1px;
+      background-color: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+    .grid-cell {
+      background-color: var(--void);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .grid-cell-hull {
+      background-color: var(--hull);
+    }
+
+    .grid-cell-priority {
+      background-color: var(--hull-elevated);
+      border-top: 2px solid var(--signal);
+    }
+
+    /* 6-Stage Quick Jump Links */
+    .jump-cell {
+      background-color: var(--hull);
+      padding: 15px 16px;
+      text-decoration: none;
+      color: inherit;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      transition: background-color 0.14s ease;
+    }
+
+    .jump-cell:hover {
+      background-color: var(--hull-elevated);
+    }
+
+    .jump-num {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      background-color: var(--signal);
+      color: var(--on-signal);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .jump-title {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .jump-sub {
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+    }
+
+    /* 6-KPI Spec Strip */
+    .kpi-cell {
+      background-color: var(--void);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--signal);
+    }
+
+    .kpi-val {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    /* Card Typography */
+    .cell-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--signal);
+      text-transform: uppercase;
+    }
+
+    .cell-title {
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .cell-body {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .cell-body strong {
+      color: var(--ink);
+    }
+
+    /* Clickable Reference Anchor Pill */
+    .ref-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ref-pill {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--hull);
+      color: var(--titanium);
+      border: 1px solid var(--rule-strong);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .ref-pill:hover {
+      background-color: var(--signal);
+      color: var(--on-signal);
+      border-color: var(--signal);
+    }
+
+    /* Roadmap Phase Cards */
+    .phase-card {
+      background-color: var(--void);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-left: 3px solid var(--rule-strong);
+    }
+
+    .phase-card-priority {
+      background-color: var(--hull);
+      border-left: 3px solid var(--signal);
+    }
+
+    .phase-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.08em;
+    }
+
+    .phase-badge {
+      padding: 3px 8px;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--hull);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .phase-card-priority .phase-badge {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .phase-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .phase-item {
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      line-height: 1.54;
+    }
+
+    .phase-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .phase-item strong {
+      color: var(--ink);
+    }
+
+    /* Vault Toolbar & Filter Buttons */
+    .vault-toolbar {
+      border: 1px solid var(--rule-strong);
+      background-color: var(--hull);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 6px 11px;
+      border-radius: 0;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--void);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--signal);
+      color: var(--ink);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .vault-search {
+      width: 280px;
+      max-width: 100%;
+      padding: 7px 11px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .vault-search::placeholder {
+      color: var(--ink-dim);
+    }
+
+    .vault-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.06em;
+    }
+
+    /* Vault Cue Cards */
+    .cue-card {
+      background-color: var(--void);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 2px solid var(--rule-strong);
+    }
+
+    .cue-card[data-scope="post"] {
+      border-top-color: var(--signal);
+    }
+
+    .cue-card[data-cat="trap"] {
+      background-color: var(--hull);
+    }
+
+    .cue-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+    }
+
+    .cue-tag {
+      padding: 2px 6px;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--hull-elevated);
+      color: var(--titanium);
+      font-weight: 600;
+    }
+
+    .cue-card[data-scope="post"] .cue-tag {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .cue-slide {
+      color: var(--ink-dim);
+    }
+
+    /* Formula Monolith Blocks */
+    .formula-block {
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.6;
+      color: var(--ink);
+      overflow-x: auto;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .formula-sub {
+      color: var(--ink-secondary);
+      display: block;
+    }
+
+    /* Tables */
+    .plate-box {
+      border: 1px solid var(--rule);
+      background-color: var(--void);
+      padding: clamp(18px, 2.5vw, 24px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule-strong);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.83rem;
+    }
+
+    .data-table thead {
+      background-color: var(--hull);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .data-table th {
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--titanium);
+    }
+
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-secondary);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover {
+      background-color: var(--hull);
+    }
+
+    .data-table td strong,
+    .data-table td:first-child {
+      color: var(--ink);
+    }
+
+    .td-sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-dim);
+      margin-top: 2px;
+      font-weight: 400;
+    }
+
+    /* Checklist Progress Bar & Items */
+    .check-toolbar {
+      border: 1px solid var(--rule-strong);
+      background-color: var(--hull);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .check-status {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .check-meter {
+      flex: 1;
+      min-width: 180px;
+      height: 8px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+    }
+
+    .check-meter-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--signal);
+      transition: width 0.2s var(--ease-mech);
+    }
+
+    .check-item {
+      background-color: var(--void);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      cursor: pointer;
+      transition: background-color 0.14s ease, opacity 0.14s ease;
+    }
+
+    .check-item:hover {
+      background-color: var(--hull);
+    }
+
+    .check-item.is-done {
+      background-color: var(--hull);
+      opacity: 0.74;
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--signal);
+      cursor: pointer;
+    }
+
+    .check-title {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .check-desc {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      margin: 4px 0 8px;
+      line-height: 1.5;
+    }
+
+    /* Colophon Footer */
+    .page-colophon {
+      margin-top: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-strong);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+    }
+
+    .colophon-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .colophon-links a {
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--rule-strong);
+      padding: 6px 12px;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .colophon-links a:hover {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .app-layout,
+      body.rail-collapsed .app-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .left-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(304px, 88vw);
+        transform: translateX(-100%);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      body.rail-open-mobile .left-rail {
+        transform: translateX(0);
+      }
+
+      body.rail-open-mobile .rail-backdrop {
+        display: block;
+      }
+
+      .rail-close-mobile {
+        display: inline-block;
+      }
+
+      .cols-6 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .cols-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .cols-2,
+      .cols-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .cols-6 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .vault-search {
+        width: 100%;
+      }
+
+      .topbar-right .hide-sm {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="rail-backdrop" id="rail-backdrop" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <!-- =====================================================================
+         LEFT INSTRUMENT RAIL (Self-Contained Navigation + Controls + Modules)
+         ===================================================================== -->
+    <aside class="left-rail" id="left-rail" aria-label="Course navigation and study controls">
+      <div class="rail-header">
+        <a href="https://imd64.github.io/" class="hub-back" title="Return to NEXUS Hub">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <line x1="0" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <rect x="9.5" y="9.5" width="5" height="5" fill="var(--signal)" />
+          </svg>
+          <span>NEXUS HUB</span>
+        </a>
+        <button type="button" class="rail-close-mobile" id="rail-close-mobile" aria-label="Close navigation menu">CLOSE</button>
+      </div>
+
+      <div class="rail-course">
+        <div class="rail-code-row">
+          <span class="rail-code">SEN421 // FINAL EXAM</span>
+          <span class="rail-week">40% GRADE</span>
+        </div>
+        <div class="rail-course-title">Final Exam Roadmap &amp; Command Vault</div>
+        <div class="rail-course-sub">M1–M10 · 380 SLIDES</div>
+      </div>
+
+      <!-- Instrument Controls inside Left Menu -->
+      <div class="rail-controls">
+        <div class="rail-section-label">INSTRUMENT CONTROLS</div>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="hl-toggle"
+          aria-pressed="true"
+          title="Toggle yellow keyword highlights (Shortcut: H)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">H</span>
+            <span>HIGHLIGHTS</span>
+          </span>
+          <span class="state-pill state-pill-hl" id="hl-state">ON</span>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="theme-toggle"
+          title="Toggle Night Deck / Day Manual theme (Shortcut: T)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">T</span>
+            <span>THEME</span>
+          </span>
+          <span class="state-pill" id="theme-state">NIGHT</span>
+        </button>
+      </div>
+
+      <!-- Switcher Tabs -->
+      <div class="rail-tabs" role="tablist" aria-label="Sidebar views">
+        <button type="button" class="rail-tab-btn is-active" id="tab-btn-outline" role="tab" aria-selected="true" aria-controls="panel-outline">OUTLINE</button>
+        <button type="button" class="rail-tab-btn" id="tab-btn-modules" role="tab" aria-selected="false" aria-controls="panel-modules">MODULES</button>
+      </div>
+
+      <!-- TAB 1: OUTLINE + FAST FINAL CHEAT BOX -->
+      <div class="rail-panel" id="panel-outline" role="tabpanel" aria-labelledby="tab-btn-outline">
+        <nav class="rail-nav" aria-label="Final exam roadmap outline">
+          <div class="rail-section-label">ROADMAP STAGES</div>
+          <a href="#overview" class="toc-link is-active" data-section="overview">
+            <span class="toc-slide">00</span>
+            <span>Blueprint Map</span>
+          </a>
+          <a href="#blueprint" class="toc-link" data-section="blueprint">
+            <span class="toc-slide">01</span>
+            <span>Assessment Rules</span>
+          </a>
+          <a href="#roadmap" class="toc-link" data-section="roadmap">
+            <span class="toc-slide">02</span>
+            <span>4-Phase Roadmap</span>
+          </a>
+          <a href="#vault" class="toc-link" data-section="vault">
+            <span class="toc-slide">03</span>
+            <span>Exam Command Vault</span>
+          </a>
+          <a href="#formulas" class="toc-link" data-section="formulas">
+            <span class="toc-slide">04</span>
+            <span>Paper Formulas</span>
+          </a>
+          <a href="#cases" class="toc-link" data-section="cases">
+            <span class="toc-slide">05</span>
+            <span>Cases, Ports &amp; CLI</span>
+          </a>
+          <a href="#checklist" class="toc-link" data-section="checklist">
+            <span class="toc-slide">06</span>
+            <span>Mastery Checklist</span>
+          </a>
+        </nav>
+
+        <div class="rail-cheat">
+          <div class="rail-section-label">FAST FINAL CHEAT BOX</div>
+          <div class="cheat-row">
+            <span class="cheat-key">Grade Weight &amp; Scope</span>
+            <span><span class="hl">Final 40%</span> · M1–M10</span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">Subnet Reserved</span>
+            <span>AWS/Azure <span class="code-tok">5</span> · GCP <span class="code-tok">4</span></span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">gp3 Crossover</span>
+            <span><span class="code-tok">42.7 KiB</span></span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">M/M/1 Target</span>
+            <span><span class="hl">50–70% CPU</span></span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">99.9% SLO / 30d</span>
+            <span><span class="code-tok">43.2 min</span></span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">Drift Exit Code</span>
+            <span><span class="code-tok">2</span></span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">Manual Risk</span>
+            <span><span class="code-tok">0.99^200 = 13%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MODULES DIRECTORY -->
+      <div class="rail-panel is-hidden" id="panel-modules" role="tabpanel" aria-labelledby="tab-btn-modules">
+        <div class="mod-list">
+          <div class="rail-section-label">SEN421 COURSE DIRECTORY</div>
+          <a href="../index.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">PORTAL</span><span class="mod-slides">HUB</span></div>
+            <div class="mod-name">Master Study Portal</div>
+          </a>
+          <a href="final.html" class="mod-link is-current" aria-current="page">
+            <div class="mod-link-top"><span class="mod-badge">FINAL EXAM</span><span class="mod-slides">380 SLIDES</span></div>
+            <div class="mod-name">Final Exam Roadmap &amp; Vault</div>
+          </a>
+          <a href="midterm.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">MIDTERM</span><span class="mod-slides">42 Qs</span></div>
+            <div class="mod-name">Master Midterm Revision</div>
+          </a>
+          <a href="../Module/1_2.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M1 &amp; 2</span><span class="mod-slides">53</span></div>
+            <div class="mod-name">Cloud Computing &amp; Virtual HW</div>
+          </a>
+          <a href="../Module/3.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M3</span><span class="mod-slides">37</span></div>
+            <div class="mod-name">Migration to the Cloud</div>
+          </a>
+          <a href="../Module/4.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M4</span><span class="mod-slides">34</span></div>
+            <div class="mod-name">Cloud Networking</div>
+          </a>
+          <a href="../Module/5.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M5</span><span class="mod-slides">42</span></div>
+            <div class="mod-name">Connectivity &amp; Troubleshooting</div>
+          </a>
+          <a href="../Module/6.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M6</span><span class="mod-slides">38</span></div>
+            <div class="mod-name">Securing Cloud Resources</div>
+          </a>
+          <a href="../Module/7.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M7</span><span class="mod-slides">37</span></div>
+            <div class="mod-name">Identity &amp; Access Management</div>
+          </a>
+          <a href="../Module/8.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M8</span><span class="mod-slides">43</span></div>
+            <div class="mod-name">Cloud Storage</div>
+          </a>
+          <a href="../Module/9.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M9</span><span class="mod-slides">49</span></div>
+            <div class="mod-name">Managing Cloud Performance</div>
+          </a>
+          <a href="../Module/10.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M10</span><span class="mod-slides">47</span></div>
+            <div class="mod-name">Cloud Automation</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        <span>[T] THEME · [H] HL · [[] RAIL</span>
+        <span id="rail-progress">00%</span>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         MAIN STUDY STREAM
+         ===================================================================== -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="rail-toggle-btn" id="rail-toggle" aria-expanded="true" aria-controls="left-rail">
+            <span aria-hidden="true">☰</span>
+            <span>MENU</span>
+          </button>
+          <div class="breadcrumb">
+            SEN421 <strong>//</strong> FINAL EXAM ROADMAP &amp; COMMAND VAULT
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <a href="#checklist" class="readiness-badge" id="fe-top-readiness">READY: 0 / 16</a>
+          <span class="hide-sm" id="topbar-pct">00% READ</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </header>
+
+      <main class="study-stream">
+        <!-- ===================================================================
+             SECTION 0: CRIMSON HERO & 6-STAGE COMMAND MAP
+             =================================================================== -->
+        <section id="overview" class="dossier-hero">
+          <div class="hero-top">
+            <span class="hero-kicker">SEN421 · CLOUD ARCHITECTURE &amp; SERVICES · FINAL EXAM COMMAND · M1–M10 VERIFIED</span>
+            <span class="hero-instructor">Dr. Hazm Talab · IAU Computer Eng.</span>
+          </div>
+
+          <h1 class="hero-title">Final Exam <span>Roadmap &amp; Command Vault</span></h1>
+
+          <p class="hero-lead">
+            Your master command center for the SEN421 Final Exam across all <strong>10 modules (380 slides)</strong> and <strong>42 midterm scenario keys</strong>. Since Dr. Talab's lecture notes follow a clear blueprint—conceptual <em>why &amp; what-breaks</em> analysis, in-class worked exercises, paper calculations, and post-mortem case studies—every card below carries <span class="hl">clickable reference pointers</span> straight to the exact module page and section.
+          </p>
+
+          <!-- 6-Stage Quick Jump Grid -->
+          <div class="hairline-grid cols-3">
+            <a href="#blueprint" class="jump-cell">
+              <span class="jump-num">1</span>
+              <div>
+                <div class="jump-title">Assessment Blueprint</div>
+                <div class="jump-sub">40% weight, M1–M10 scope &amp; analysis rubric</div>
+              </div>
+            </a>
+            <a href="#roadmap" class="jump-cell">
+              <span class="jump-num">2</span>
+              <div>
+                <div class="jump-title">4-Phase Study Roadmap</div>
+                <div class="jump-sub">M1–3 Prep · M4–5 Net · M6–7 Sec · M8–10 New</div>
+              </div>
+            </a>
+            <a href="#vault" class="jump-cell">
+              <span class="jump-num">3</span>
+              <div>
+                <div class="jump-title">Exam Command Vault</div>
+                <div class="jump-sub">28 exercises, core rules &amp; traps (filterable)</div>
+              </div>
+            </a>
+            <a href="#formulas" class="jump-cell">
+              <span class="jump-num">4</span>
+              <div>
+                <div class="jump-title">Paper Calculation Playbook</div>
+                <div class="jump-sub">12 verified formulas &amp; worked slide answers</div>
+              </div>
+            </a>
+            <a href="#cases" class="jump-cell">
+              <span class="jump-num">5</span>
+              <div>
+                <div class="jump-title">Incidents, Ports &amp; CLI</div>
+                <div class="jump-sub">6 real outages (2017–2025) &amp; protocol matrix</div>
+              </div>
+            </a>
+            <a href="#checklist" class="jump-cell">
+              <span class="jump-num">6</span>
+              <div>
+                <div class="jump-title">Final Mastery Checklist</div>
+                <div class="jump-sub">16 saved readiness checks across M1–M10</div>
+              </div>
+            </a>
+          </div>
+
+          <!-- 6-KPI Spec Strip -->
+          <div class="hairline-grid cols-6">
+            <div class="kpi-cell">
+              <span class="kpi-label">Cumulative Scope</span>
+              <span class="kpi-val">Modules 1–10 (380 Slides)</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label">Final Exam Weight</span>
+              <span class="kpi-val">40% of Course Grade</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label">Post-Midterm Core</span>
+              <span class="kpi-val">M8–M10 (139 Slides)</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label">Analysis Rule</span>
+              <span class="kpi-val">Why Built &amp; What Breaks</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label">Practice Bank</span>
+              <span class="kpi-val">42 Midterm Qs + Exercises</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label">Reference Source</span>
+              <span class="kpi-val">West 2e &amp; Cloud+ CV0-004</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SECTION 1: OFFICIAL ASSESSMENT BLUEPRINT & STRATEGY
+             =================================================================== -->
+        <section id="blueprint" class="stage-block">
+          <div class="stage-header">
+            <div class="stage-header-left">
+              <span class="stage-num">STAGE 1</span>
+              <h2 class="stage-title">Official Assessment Blueprint &amp; Strategy</h2>
+            </div>
+            <span class="stage-meta">Course Policy &amp; Focus Areas</span>
+          </div>
+
+          <div class="hairline-grid cols-3">
+            <article class="grid-cell">
+              <div>
+                <div class="cell-kicker">01 · Grading Breakdown</div>
+                <h3 class="cell-title" style="margin-top: 6px;">Final Exam Carries <span class="hl">40%</span> Weight</h3>
+                <p class="cell-body" style="margin-top: 8px;">
+                  Confirmed on Day 1: <strong>Final Exam 40%</strong>, Midterm Exam 30%, Project Assignment 20%, and Short Quiz 10% (Total 100%).
+                </p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/1_2.html#part-0" class="ref-pill">M1&amp;2 Part 0 · Slide 5/53 ↗</a>
+              </div>
+            </article>
+
+            <article class="grid-cell">
+              <div>
+                <div class="cell-kicker">02 · Dependency Warning</div>
+                <h3 class="cell-title" style="margin-top: 6px;">Earlier Topics Build the Later Ones</h3>
+                <p class="cell-body" style="margin-top: 8px;">
+                  Dr. Talab explicitly warned in Slide 4: the first topics are the technical foundation—networking, security, and IAM directly power Storage, Performance, and Automation.
+                </p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/1_2.html#part-0" class="ref-pill">M1&amp;2 Part 0 · Slide 4/53 ↗</a>
+                <a href="../Module/10.html#part-8" class="ref-pill">M10 Part 8 · Slide 46/47 ↗</a>
+              </div>
+            </article>
+
+            <article class="grid-cell">
+              <div>
+                <div class="cell-kicker">03 · How Questions Are Graded</div>
+                <h3 class="cell-title" style="margin-top: 6px;">Explain <span class="hl">Why</span> &amp; <span class="hl">What Breaks</span></h3>
+                <p class="cell-body" style="margin-top: 8px;">
+                  Official Slide 3 rule: <em>“Listing service names is not analysis.”</em> Given a real system, explain why it was built that way and what fails if you change one rule, tier, or credential.
+                </p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/1_2.html#part-0" class="ref-pill">M1&amp;2 Part 0 · Slide 3/53 ↗</a>
+              </div>
+            </article>
+
+            <article class="grid-cell grid-cell-priority">
+              <div>
+                <div class="cell-kicker">04 · Post-Midterm Untested Core</div>
+                <h3 class="cell-title" style="margin-top: 6px;">Modules 8, 9 &amp; 10 (139 New Slides)</h3>
+                <p class="cell-body" style="margin-top: 8px;">
+                  The Midterm stopped at Module 7. Expect heavy weight on <span class="hl">Storage (M8)</span>, <span class="hl">Performance (M9)</span>, and <span class="hl">Cloud Automation (M10)</span>, including their calculations and incident post-mortems.
+                </p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/8.html#overview" class="ref-pill">M8 Overview (43) ↗</a>
+                <a href="../Module/9.html#overview" class="ref-pill">M9 Overview (49) ↗</a>
+                <a href="../Module/10.html#overview" class="ref-pill">M10 Overview (47) ↗</a>
+              </div>
+            </article>
+
+            <article class="grid-cell">
+              <div>
+                <div class="cell-kicker">05 · Fast Revision of M1–M7</div>
+                <h3 class="cell-title" style="margin-top: 6px;">42 Midterm Scenario Questions</h3>
+                <p class="cell-body" style="margin-top: 8px;">
+                  Dr. Talab tested <span class="hl">7 scenario questions</span> per module with crisp 1–3 word keys across M1–M7. Drill the Rapid-Recall table to lock in foundational topics fast.
+                </p>
+              </div>
+              <div class="ref-row">
+                <a href="midterm.html#overview" class="ref-pill">Midterm Blueprint ↗</a>
+                <a href="midterm.html#cheat-sheet" class="ref-pill">Rapid-Recall 42 Qs ↗</a>
+              </div>
+            </article>
+
+            <article class="grid-cell">
+              <div>
+                <div class="cell-kicker">06 · Four Question Archetypes</div>
+                <h3 class="cell-title" style="margin-top: 6px;">Pick, Diagnose, Calculate, Guardrail</h3>
+                <p class="cell-body" style="margin-top: 8px;">
+                  Across all 10 slide decks, every in-class check follows 4 repeatable patterns: <em>“Which model/strategy/tool?”</em>, <em>“Name the problem &amp; fix”</em>, clean <span class="hl">paper math</span>, and incident guardrails.
+                </p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/5.html#part-9" class="ref-pill">M5 Diagnose ↗</a>
+                <a href="../Module/8.html#part-3" class="ref-pill">M8 gp3 Math ↗</a>
+                <a href="../Module/10.html#part-7" class="ref-pill">M10 Guardrails ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SECTION 2: 4-PHASE CUMULATIVE STUDY ROADMAP (MODULES 1–10)
+             =================================================================== -->
+        <section id="roadmap" class="stage-block">
+          <div class="stage-header">
+            <div class="stage-header-left">
+              <span class="stage-num">STAGE 2</span>
+              <h2 class="stage-title">4-Phase Cumulative Study Roadmap (Modules 1–10)</h2>
+            </div>
+            <span class="stage-meta">All 380 Slides Linked by Topic</span>
+          </div>
+
+          <div class="hairline-grid cols-2">
+            <!-- PHASE I -->
+            <article class="phase-card">
+              <div class="phase-top">
+                <span class="phase-badge">PHASE I · MODULES 1–3</span>
+                <span class="stage-meta">90 Slides · Foundation &amp; Migration</span>
+              </div>
+              <h3 class="cell-title">Cloud Fundamentals, Virtualization, Migration &amp; Continuity</h3>
+              <ul class="phase-list">
+                <li class="phase-item">
+                  <div><strong>NIST SP 800-145 &amp; Cloud Economics:</strong> Own vs. rent, on-premises, <span class="hl">5 Essential Characteristics</span>, multi-tenancy, scalability vs. elasticity, CapEx vs. OpEx.</div>
+                  <div class="ref-row">
+                    <a href="../Module/1_2.html#part-1" class="ref-pill">M1&amp;2 Part 1 · Own/Rent ↗</a>
+                    <a href="../Module/1_2.html#part-2" class="ref-pill">M1&amp;2 Part 2 · NIST 5 Traits ↗</a>
+                  </div>
+                </li>
+                <li class="phase-item">
+                  <div><strong>Deployment, Service Models &amp; Billing:</strong> Public/Private/Community/Hybrid/Multi-cloud, IaaS/PaaS/SaaS <span class="hl">Shared Responsibility</span>, Regions vs. AZs, and egress fees.</div>
+                  <div class="ref-row">
+                    <a href="../Module/1_2.html#part-3" class="ref-pill">M1&amp;2 Part 3 · Deployment ↗</a>
+                    <a href="../Module/1_2.html#part-4" class="ref-pill">M1&amp;2 Part 4 · Service Models ↗</a>
+                    <a href="../Module/1_2.html#part-5" class="ref-pill">M1&amp;2 Part 5 · AZ &amp; Egress ↗</a>
+                  </div>
+                </li>
+                <li class="phase-item">
+                  <div><strong>Virtualization, Pricing &amp; Containers:</strong> Type 1 vs. Type 2 hypervisors, vCPU overcommitment, On-Demand/Reserved/Spot, autoscaling, <span class="hl">Containers vs. VMs</span>, Kubernetes, serverless.</div>
+                  <div class="ref-row">
+                    <a href="../Module/1_2.html#part-7" class="ref-pill">M1&amp;2 Part 7 · Hypervisors ↗</a>
+                    <a href="../Module/1_2.html#part-8" class="ref-pill">M1&amp;2 Part 8 · vCPU ↗</a>
+                    <a href="../Module/1_2.html#part-9" class="ref-pill">M1&amp;2 Part 9 · Pricing ↗</a>
+                    <a href="../Module/1_2.html#part-10" class="ref-pill">M1&amp;2 Part 10 · Containers ↗</a>
+                  </div>
+                </li>
+                <li class="phase-item">
+                  <div><strong>Migration, Cutover, Releases &amp; DR:</strong> 5 phases, TCO, <span class="hl">6 R's + Relocate</span>, Change Management, P2V/V2V/V2C, 6 tests, Blue-Green/Canary/Rolling, BC vs. DR, RPO/RTO, Hot/Warm/Cold.</div>
+                  <div class="ref-row">
+                    <a href="../Module/3.html#part-2" class="ref-pill">M3 Part 2 · 6 R's &amp; TCO ↗</a>
+                    <a href="../Module/3.html#part-3" class="ref-pill">M3 Part 3 · Transfer &amp; Cutover ↗</a>
+                    <a href="../Module/3.html#part-4" class="ref-pill">M3 Part 4 · 6 Tests ↗</a>
+                    <a href="../Module/3.html#part-5" class="ref-pill">M3 Part 5 · Releases ↗</a>
+                    <a href="../Module/3.html#part-6" class="ref-pill">M3 Part 6 · RPO/RTO/Sites ↗</a>
+                  </div>
+                </li>
+              </ul>
+            </article>
+
+            <!-- PHASE II -->
+            <article class="phase-card">
+              <div class="phase-top">
+                <span class="phase-badge">PHASE II · MODULES 4–5</span>
+                <span class="stage-meta">76 Slides · Networking &amp; Diagnostics</span>
+              </div>
+              <h3 class="cell-title">Cloud Networking, CIDR, Hybrid VPN/BGP &amp; Troubleshooting</h3>
+              <ul class="phase-list">
+                <li class="phase-item">
+                  <div><strong>4 Network Jobs, OSI &amp; Default Ports:</strong> Address/Route/Filter/Name, default ports (<span class="code-tok">22, 53, 80, 443, 3306, 3389, 5432</span>), TCP vs. UDP reliability vs. speed.</div>
+                  <div class="ref-row">
+                    <a href="../Module/4.html#part-1" class="ref-pill">M4 Part 1 · 4 Jobs ↗</a>
+                    <a href="../Module/4.html#part-2" class="ref-pill">M4 Part 2 · Ports &amp; TCP/UDP ↗</a>
+                  </div>
+                </li>
+                <li class="phase-item">
+                  <div><strong>CIDR, Reserved IPs &amp; VPC 3-Tier:</strong> RFC 1918, <span class="hl">5 reserved AWS/Azure</span> vs. <span class="hl">4 GCP</span>, <span class="code-tok">/23</span> &amp; <span class="code-tok">10.20.0.0/16</span> subnetting, route tables, Public/Private subnets, NAT GW, Stateful SG vs. Stateless NACL.</div>
+                  <div class="ref-row">
+                    <a href="../Module/4.html#part-3" class="ref-pill">M4 Part 3 · CIDR &amp; Subnet ↗</a>
+                    <a href="../Module/4.html#part-4" class="ref-pill">M4 Part 4 · VPC &amp; NAT ↗</a>
+                    <a href="../Module/4.html#part-5" class="ref-pill">M4 Part 5 · SG vs. NACL ↗</a>
+                    <a href="../Module/4.html#part-7" class="ref-pill">M4 Part 7 · VXLAN &amp; RTT ↗</a>
+                  </div>
+                </li>
+                <li class="phase-item">
+                  <div><strong>Hybrid Links, Peering &amp; BGP:</strong> 5 checks, VPN vs. Dedicated link, <span class="hl">Peering is NOT transitive</span> vs. Hub &amp; Spoke, conditional DNS, endpoints, BGP routes, overlapping ranges.</div>
+                  <div class="ref-row">
+                    <a href="../Module/5.html#part-1" class="ref-pill">M5 Part 1 · 5 Checks ↗</a>
+                    <a href="../Module/5.html#part-2" class="ref-pill">M5 Part 2 · VPN vs. Ded ↗</a>
+                    <a href="../Module/5.html#part-3" class="ref-pill">M5 Part 3 · Peering &amp; Hub ↗</a>
+                    <a href="../Module/5.html#part-4" class="ref-pill">M5 Part 4 · BGP &amp; Overlap ↗</a>
+                  </div>
+                </li>
+                <li class="phase-item">
+                  <div><strong>Systematic Diagnostics &amp; Latency:</strong> Check Name→Program, handshake errors (timeout vs. refused), CLI tools, Flow Logs, and <span class="hl">4 slowdown causes</span> + <span class="hl">VPN MTU</span>.</div>
+                  <div class="ref-row">
+                    <a href="../Module/5.html#part-5" class="ref-pill">M5 Part 5 · 6-Step Diag ↗</a>
+                    <a href="../Module/5.html#part-6" class="ref-pill">M5 Part 6 · CLI &amp; Ping ↗</a>
+                    <a href="../Module/5.html#part-8" class="ref-pill">M5 Part 8 · MTU &amp; Slow ↗</a>
+                  </div>
+                </li>
+              </ul>
+            </article>
+
+            <!-- PHASE III -->
+            <article class="phase-card">
+              <div class="phase-top">
+                <span class="phase-badge">PHASE III · MODULES 6–7</span>
+                <span class="stage-meta">75 Slides · Security &amp; IAM</span>
+              </div>
+              <h3 class="cell-title">Security Principles, Risk Math, Encryption, Compliance &amp; IAM</h3>
+              <ul class="phase-list">
+                <li class="phase-item">
+                  <div><strong>CIA, Zero Trust &amp; Quantitative Risk:</strong> Confidentiality/Integrity/Availability, Defense in Depth, Least Privilege, <span class="hl">SLE</span> / <span class="hl">ARO</span> / <span class="hl">ALE</span> &amp; 4 risk responses (mitigate, transfer, avoid, accept).</div>
+                  <div class="ref-row">
+                    <a href="../Module/6.html#part-2" class="ref-pill">M6 Part 2 · CIA &amp; Zero Trust ↗</a>
+                    <a href="../Module/6.html#part-3" class="ref-pill">M6 Part 3 · SLE/ARO/ALE ↗</a>
+                  </div>
+                </li>
+                <li class="phase-item">
+                  <div><strong>Cryptography, Laws &amp; Hardening:</strong> 3 data states, TLS, <span class="hl">KMS Envelope Encryption</span>, KVKK (72h) &amp; GDPR, data sovereignty, ISO 27001/SOC 2/PCI DSS, CVE/CVSS, WAF/DDoS, 6-step IR.</div>
+                  <div class="ref-row">
+                    <a href="../Module/6.html#part-4" class="ref-pill">M6 Part 4 · KMS &amp; TLS ↗</a>
+                    <a href="../Module/6.html#part-5" class="ref-pill">M6 Part 5 · KVKK/GDPR ↗</a>
+                    <a href="../Module/6.html#part-6" class="ref-pill">M6 Part 6 · Hardening &amp; WAF ↗</a>
+                    <a href="../Module/6.html#part-7" class="ref-pill">M6 Part 7 · IR &amp; SIEM ↗</a>
+                  </div>
+                </li>
+                <li class="phase-item">
+                  <div><strong>Identities, Passwords &amp; MFA:</strong> Root protection, <span class="hl">NIST SP 800-63B-4</span> (length beats complexity), salted slow hashes vs. fast hashes, FIDO2/passkey phishing resistance.</div>
+                  <div class="ref-row">
+                    <a href="../Module/7.html#part-2" class="ref-pill">M7 Part 2 · Identities/Root ↗</a>
+                    <a href="../Module/7.html#part-3" class="ref-pill">M7 Part 3 · Passwords &amp; MFA ↗</a>
+                  </div>
+                </li>
+                <li class="phase-item">
+                  <div><strong>Authorization, Workloads &amp; Federation:</strong> 5-part policy &amp; <span class="hl">Explicit Deny</span>, RBAC vs. ABAC, IMDSv2 vs. SSRF, OIDC Workload Federation, SAML/OIDC/OAuth/SCIM, JML, JIT, SoD, Break-glass.</div>
+                  <div class="ref-row">
+                    <a href="../Module/7.html#part-4" class="ref-pill">M7 Part 4 · Policies &amp; RBAC ↗</a>
+                    <a href="../Module/7.html#part-5" class="ref-pill">M7 Part 5 · IMDSv2 &amp; WIF ↗</a>
+                    <a href="../Module/7.html#part-6" class="ref-pill">M7 Part 6 · SAML/OIDC ↗</a>
+                    <a href="../Module/7.html#part-7" class="ref-pill">M7 Part 7 · Governance ↗</a>
+                  </div>
+                </li>
+              </ul>
+            </article>
+
+            <!-- PHASE IV (POST-MIDTERM HIGHEST PRIORITY) -->
+            <article class="phase-card phase-card-priority">
+              <div class="phase-top">
+                <span class="phase-badge">PHASE IV · MODULES 8–10 (NEW FOR FINAL)</span>
+                <span class="stage-meta" style="color: var(--signal); font-weight: 600;">139 Slides · Highest Priority</span>
+              </div>
+              <h3 class="cell-title">Cloud Storage, Performance Engineering &amp; Cloud Automation</h3>
+              <ul class="phase-list">
+                <li class="phase-item">
+                  <div><strong>Storage Types, Limits, RAID &amp; Ransomware (M8):</strong> Block/File/Object, gp3 IOPS vs. Throughput (<span class="code-tok">42.7 KiB</span>), 11 nines vs. deletion, <span class="hl">RAID math</span>, LRS/ZRS/GRS, tiers &amp; lifecycle, 3-2-1-1-0, Object Lock.</div>
+                  <div class="ref-row">
+                    <a href="../Module/8.html#part-2" class="ref-pill">M8 Part 2 · Block/File/Obj ↗</a>
+                    <a href="../Module/8.html#part-3" class="ref-pill">M8 Part 3 · gp3 Math ↗</a>
+                    <a href="../Module/8.html#part-4" class="ref-pill">M8 Part 4 · RAID/Redund ↗</a>
+                    <a href="../Module/8.html#part-5" class="ref-pill">M8 Part 5 · Tiers/Cost ↗</a>
+                    <a href="../Module/8.html#part-6" class="ref-pill">M8 Part 6 · 3-2-1-1-0 ↗</a>
+                    <a href="../Module/8.html#part-7" class="ref-pill">M8 Part 7 · Codefinger ↗</a>
+                  </div>
+                </li>
+                <li class="phase-item">
+                  <div><strong>Observability, SLOs &amp; Bottlenecks (M9):</strong> 4 Golden Signals, Metrics/Logs/Traces, percentile aggregation trap, SLI/SLO/SLA, Error Budgets &amp; Burn Rate, <span class="hl">USE Method &amp; vmstat</span>, M/M/1 queueing, Little's Law.</div>
+                  <div class="ref-row">
+                    <a href="../Module/9.html#part-1" class="ref-pill">M9 Part 1 · 4 Signals ↗</a>
+                    <a href="../Module/9.html#part-2" class="ref-pill">M9 Part 2 · SLO &amp; p99 ↗</a>
+                    <a href="../Module/9.html#part-3" class="ref-pill">M9 Part 3 · USE &amp; M/M/1 ↗</a>
+                  </div>
+                </li>
+                <li class="phase-item">
+                  <div><strong>Scaling, Caching &amp; Load Testing (M9):</strong> Scale Up vs. Out, Amdahl's Law, scheduled <span class="code-tok">cron</span> + jitter, zone-loss HA server sizing, cache hit offload, 5 test types, <span class="code-tok">k6</span>, compound growth.</div>
+                  <div class="ref-row">
+                    <a href="../Module/9.html#part-4" class="ref-pill">M9 Part 4 · Scaling &amp; Cron ↗</a>
+                    <a href="../Module/9.html#part-5" class="ref-pill">M9 Part 5 · Caching ↗</a>
+                    <a href="../Module/9.html#part-6" class="ref-pill">M9 Part 6 · k6 &amp; Growth ↗</a>
+                  </div>
+                </li>
+                <li class="phase-item">
+                  <div><strong>IaC, Machine Config, Pipelines &amp; Guardrails (M10):</strong> <span class="code-tok">0.99<sup>n</sup></span> risk, <span class="hl">idempotency</span>, imperative vs. declarative OpenTofu (<span class="code-tok">-/+</span>, <span class="code-tok">prevent_destroy</span>, state, drift <span class="code-tok">exit 2</span>), Packer/<span class="code-tok">cloud-init</span>/Ansible, OIDC, Checkov, auto-remediation, blast radius.</div>
+                  <div class="ref-row">
+                    <a href="../Module/10.html#part-1" class="ref-pill">M10 Part 1 · 0.99^n ↗</a>
+                    <a href="../Module/10.html#part-2" class="ref-pill">M10 Part 2 · Idempotency ↗</a>
+                    <a href="../Module/10.html#part-3" class="ref-pill">M10 Part 3 · IaC &amp; Drift ↗</a>
+                    <a href="../Module/10.html#part-4" class="ref-pill">M10 Part 4 · Config Tools ↗</a>
+                    <a href="../Module/10.html#part-5" class="ref-pill">M10 Part 5 · OIDC/Checkov ↗</a>
+                    <a href="../Module/10.html#part-6" class="ref-pill">M10 Part 6 · Events ↗</a>
+                    <a href="../Module/10.html#part-7" class="ref-pill">M10 Part 7 · Guardrails ↗</a>
+                  </div>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SECTION 3: FILTERABLE EXAM COMMAND VAULT (ALL 28 VERIFIED CARDS)
+             =================================================================== -->
+        <section id="vault" class="stage-block">
+          <div class="stage-header">
+            <div class="stage-header-left">
+              <span class="stage-num">STAGE 3</span>
+              <h2 class="stage-title">High-Yield Exam Command Vault (Exercises, Rules &amp; Traps)</h2>
+            </div>
+            <span class="stage-meta">28 Verified Cards · M1–M10</span>
+          </div>
+
+          <div class="vault-toolbar">
+            <div class="filter-group" id="vault-filters">
+              <button type="button" class="filter-btn is-active" data-filter="all">All (28)</button>
+              <button type="button" class="filter-btn" data-filter="post">Post-Midterm M8–M10 (16)</button>
+              <button type="button" class="filter-btn" data-filter="exercise">In-Class Exercise (11)</button>
+              <button type="button" class="filter-btn" data-filter="rule">Core Rule (9)</button>
+              <button type="button" class="filter-btn" data-filter="trap">Exam Trap (8)</button>
+            </div>
+            <input type="text" id="vault-search" class="vault-search" placeholder="Filter cues (gp3, drift, OIDC, RAID, p99)..." aria-label="Filter exam cues" />
+          </div>
+
+          <div class="vault-count" id="vault-count">Showing 28 of 28 verified exam cues across Modules 1–10</div>
+
+          <div class="hairline-grid cols-3" id="vault-grid">
+            <!-- 1 -->
+            <article class="cue-card" data-cat="exercise" data-scope="pre">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">IN-CLASS EXERCISE</span><span class="cue-slide">M1&amp;2 · S25, S30</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Deployment Model &amp; Legacy Windows App</h3>
+                <p class="cell-body" style="margin-top: 6px;">Patient records (KVKK, steady) → <strong>Private</strong>; Startup game → <strong>Public</strong>; Bank in-house DB + public web → <strong>Hybrid</strong>; Old Windows app needing custom driver → <span class="hl">IaaS</span> (PaaS blocks OS/driver control).</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/1_2.html#part-3" class="ref-pill">M1&amp;2 Part 3 · S25 ↗</a>
+                <a href="../Module/1_2.html#part-4" class="ref-pill">M1&amp;2 Part 4 · S30 ↗</a>
+              </div>
+            </article>
+
+            <!-- 2 -->
+            <article class="cue-card" data-cat="exercise" data-scope="pre">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">IN-CLASS EXERCISE</span><span class="cue-slide">M3 · S13, S33</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Migration 6-R Picks &amp; RPO/RTO Tiers</h3>
+                <p class="cell-body" style="margin-top: 6px;">Data center closes in 3 mo → <span class="hl">Rehost</span>; Own email admin burden → <strong>Repurchase (SaaS)</strong>. Zero-order-loss shop → <strong>RPO ~0, RTO min, Hot</strong>; Library catalog → <strong>RPO 24h, RTO ~1d, Cold</strong>.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/3.html#part-2" class="ref-pill">M3 Part 2 · S13 ↗</a>
+                <a href="../Module/3.html#part-6" class="ref-pill">M3 Part 6 · S33 ↗</a>
+              </div>
+            </article>
+
+            <!-- 3 -->
+            <article class="cue-card" data-cat="exercise" data-scope="pre">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">IN-CLASS EXERCISE</span><span class="cue-slide">M4 · S11, S13, S22</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">CIDR Subnetting &amp; Public vs. Private Subnets</h3>
+                <p class="cell-body" style="margin-top: 6px;"><span class="code-tok">10.0.0.0/23</span> spans <span class="code-tok">10.0.0.0–10.0.1.255</span> (<span class="code-tok">10.0.2.5</span> is outside). <span class="hl">Load balancer</span> → Public subnet + Public IP; <span class="hl">PostgreSQL DB</span> → Private subnet + private IP only.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/4.html#part-3" class="ref-pill">M4 Part 3 · Subnetting ↗</a>
+                <a href="../Module/4.html#part-4" class="ref-pill">M4 Part 4 · S22 ↗</a>
+              </div>
+            </article>
+
+            <!-- 4 -->
+            <article class="cue-card" data-cat="exercise" data-scope="pre">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">IN-CLASS EXERCISE</span><span class="cue-slide">M5 · S38/42</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">5 Connectivity Causes Exercise</h3>
+                <p class="cell-body" style="margin-top: 6px;">A–B &amp; B–C peered, A→C fails → <span class="hl">peering non-transitive</span>. Office→Cloud works, Cloud→Office fails → asymmetric route/firewall. Both VPCs use <span class="code-tok">10.20.0.0/16</span> → overlapping CIDR.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/5.html#part-9" class="ref-pill">M5 Part 9 · S38 ↗</a>
+              </div>
+            </article>
+
+            <!-- 5 -->
+            <article class="cue-card" data-cat="exercise" data-scope="pre">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">IN-CLASS EXERCISE</span><span class="cue-slide">M6 · S33/38</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">5 Security Controls &amp; First Action</h3>
+                <p class="cell-body" style="margin-top: 6px;">Access key pushed to public Git → <span class="hl">revoke key first</span>, then inspect audit logs. Laptop unencrypted → encryption at rest; Unknown region hosting EU/TR data → data sovereignty / KVKK.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/6.html#part-7" class="ref-pill">M6 Part 7 · S33 ↗</a>
+              </div>
+            </article>
+
+            <!-- 6 -->
+            <article class="cue-card" data-cat="exercise" data-scope="pre">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">IN-CLASS EXERCISE</span><span class="cue-slide">M7 · S20, S32</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Mehmet's Policy Eval &amp; 5 IAM Fixes</h3>
+                <p class="cell-body" style="margin-top: 6px;">Even if <span class="code-tok">P1</span> and <span class="code-tok">P2</span> allow bucket access, org <span class="code-tok">P3</span> explicit deny outside office IP <span class="hl">denies at coffee shop</span>. 5 devs sharing 1 admin login → individual accounts + MFA.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/7.html#part-4" class="ref-pill">M7 Part 4 · S20 ↗</a>
+                <a href="../Module/7.html#part-7" class="ref-pill">M7 Part 7 · S32 ↗</a>
+              </div>
+            </article>
+
+            <!-- 7 (POST) -->
+            <article class="cue-card" data-cat="exercise" data-scope="post">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">EXERCISE · M8</span><span class="cue-slide">Slide 13/43</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Which Storage Type? (Block, File, Object)</h3>
+                <p class="cell-body" style="margin-top: 6px;">PostgreSQL DB → <span class="hl">Block</span> (or managed DB); Product photos / logs → <span class="hl">Object</span> (HTTP API + unlimited scale); Legacy ERP shared folder → <strong>File (NFS/SMB)</strong>; Local temp scratch → Ephemeral.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/8.html#part-2" class="ref-pill">M8 Part 2 · S13 ↗</a>
+              </div>
+            </article>
+
+            <!-- 8 (POST) -->
+            <article class="cue-card" data-cat="exercise" data-scope="post">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">EXERCISE · M8</span><span class="cue-slide">Slide 17/43</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Which gp3 Limit Do You Reach?</h3>
+                <p class="cell-body" style="margin-top: 6px;">Baseline <span class="code-tok">3,000 IOPS</span> &amp; <span class="code-tok">125 MiB/s</span>: <strong>16 KiB</strong> hits IOPS cap (<span class="code-tok">46.9 MiB/s</span>); <strong>64 KiB</strong> &amp; <strong>256 KiB</strong> hit <span class="hl">Throughput cap</span> (<span class="code-tok">125 MiB/s</span>, lowering effective IOPS to 2,000 &amp; 500).</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/8.html#part-3" class="ref-pill">M8 Part 3 · S17 ↗</a>
+              </div>
+            </article>
+
+            <!-- 9 (POST) -->
+            <article class="cue-card" data-cat="exercise" data-scope="post">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">EXERCISE · M8</span><span class="cue-slide">Slide 38/43</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Name the Storage Problem &amp; Fix</h3>
+                <p class="cell-body" style="margin-top: 6px;">Accidental bucket deletion despite 11 nines → <span class="hl">Versioning + Object Lock</span> &amp; isolated backups. Admin key encrypts objects via SSE-C → deny unused SSE-C + separate backup account.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/8.html#part-7" class="ref-pill">M8 Part 7 · S38 ↗</a>
+              </div>
+            </article>
+
+            <!-- 10 (POST) -->
+            <article class="cue-card" data-cat="exercise" data-scope="post">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">EXERCISE · M9</span><span class="cue-slide">S19, S34</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Registration Day Spike &amp; HA Server Sizing</h3>
+                <p class="cell-body" style="margin-top: 6px;">p50 stays <span class="code-tok">95 ms</span> while p99 spikes to <span class="code-tok">4,200 ms</span> with DB lock waits → <span class="hl">tail-latency DB bottleneck</span> (averages hide it). 200 req/s HA zone-loss sizing @ 70% cap → <strong>6/zone = 12 total</strong> (~33% normal).</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/9.html#part-2" class="ref-pill">M9 Part 2 · S19 ↗</a>
+                <a href="../Module/9.html#part-4" class="ref-pill">M9 Part 4 · S34 ↗</a>
+              </div>
+            </article>
+
+            <!-- 11 (POST) -->
+            <article class="cue-card" data-cat="exercise" data-scope="post">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">EXERCISE · M10</span><span class="cue-slide">S27, S42</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Which Tool &amp; 4 Automation Failures</h3>
+                <p class="cell-body" style="margin-top: 6px;">Second region network → <strong>IaC</strong>; Pre-baked image → <strong>Packer</strong>; Boot script → <strong>cloud-init</strong>; Live fleet fix → <strong>Ansible</strong>. Console fix wiped → <span class="hl">drift</span>; Public state → <strong>secret leak</strong>; Re-run makes 15 VMs → <strong>not idempotent</strong>.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/10.html#part-4" class="ref-pill">M10 Part 4 · S27 ↗</a>
+                <a href="../Module/10.html#part-7" class="ref-pill">M10 Part 7 · S42 ↗</a>
+              </div>
+            </article>
+
+            <!-- 12 -->
+            <article class="cue-card" data-cat="rule" data-scope="pre">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">CORE RULE</span><span class="cue-slide">M1&amp;2 · S16, S33</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">NIST SP 800-145 &amp; Egress Cost Rule</h3>
+                <p class="cell-body" style="margin-top: 6px;">A true cloud satisfies all <span class="hl">5 Essential Characteristics</span> (Self-service, Broad access, Resource pooling, Rapid elasticity, Measured service). Inbound data is usually free; <strong>egress</strong> out is billed.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/1_2.html#part-2" class="ref-pill">M1&amp;2 Part 2 · NIST ↗</a>
+                <a href="../Module/1_2.html#part-5" class="ref-pill">M1&amp;2 Part 5 · Egress ↗</a>
+              </div>
+            </article>
+
+            <!-- 13 -->
+            <article class="cue-card" data-cat="rule" data-scope="pre">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">CORE RULE</span><span class="cue-slide">M5 · S22, S24</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Check in Order: From Name to Program</h3>
+                <p class="cell-body" style="margin-top: 6px;">Follow the 6-Step Troubleshooting method and walk layers in request order: DNS → IP/Route → Firewall/Port → TLS Cert → Service/App, changing only one setting at a time.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/5.html#part-5" class="ref-pill">M5 Part 5 · S22–26 ↗</a>
+                <a href="../Module/1_2.html#part-6" class="ref-pill">M1&amp;2 Part 6 · 6-Step ↗</a>
+              </div>
+            </article>
+
+            <!-- 14 -->
+            <article class="cue-card" data-cat="rule" data-scope="pre">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">CORE RULE</span><span class="cue-slide">M5 · S15, S16</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Peering Is NOT Transitive</h3>
+                <p class="cell-body" style="margin-top: 6px;">A peered with B and B with C gives A zero path to C. Add direct A–C peering or deploy a <span class="hl">Hub-and-Spoke</span> transit gateway to scale multi-VPC routing cleanly.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/5.html#part-3" class="ref-pill">M5 Part 3 · S15–16 ↗</a>
+              </div>
+            </article>
+
+            <!-- 15 -->
+            <article class="cue-card" data-cat="rule" data-scope="pre">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">CORE RULE</span><span class="cue-slide">M7 · S17/37</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Policy Evaluation Order</h3>
+                <p class="cell-body" style="margin-top: 6px;">Everything starts denied (<span class="hl">implicit deny</span>). Any matching <span class="hl">explicit Deny</span> overrides every Allow across identity, resource, or org guardrails—always check Deny statements first.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/7.html#part-4" class="ref-pill">M7 Part 4 · S17 ↗</a>
+              </div>
+            </article>
+
+            <!-- 16 (POST) -->
+            <article class="cue-card" data-cat="rule" data-scope="post">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">RULE · M8</span><span class="cue-slide">S33, S34</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">3-2-1-1-0 Backup Standard &amp; Restore Rule</h3>
+                <p class="cell-body" style="margin-top: 6px;">Keep <strong>3</strong> copies on <strong>2</strong> media types, <strong>1</strong> offsite, <strong>1</strong> <span class="hl">offline/immutable</span> (separate account/Object Lock), with <strong>0</strong> restore errors. <em>“A backup you have not restored is a hope.”</em></p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/8.html#part-6" class="ref-pill">M8 Part 6 · S33–34 ↗</a>
+              </div>
+            </article>
+
+            <!-- 17 (POST) -->
+            <article class="cue-card" data-cat="rule" data-scope="post">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">RULE · M9</span><span class="cue-slide">S5, S8, S20</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">4 Golden Signals &amp; USE Method</h3>
+                <p class="cell-body" style="margin-top: 6px;">Measure users via <span class="hl">Latency, Traffic, Errors, Saturation</span> (Metrics/Logs/Traces). Diagnose each hardware resource (CPU/RAM/Disk/Net) by <strong>Utilization, Saturation, Errors</strong> (USE).</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/9.html#part-1" class="ref-pill">M9 Part 1 · S5 ↗</a>
+                <a href="../Module/9.html#part-3" class="ref-pill">M9 Part 3 · S20 ↗</a>
+              </div>
+            </article>
+
+            <!-- 18 (POST) -->
+            <article class="cue-card" data-cat="rule" data-scope="post">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">RULE · M10</span><span class="cue-slide">S10, S13, S15</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Idempotency &amp; Declarative IaC Workflow</h3>
+                <p class="cell-body" style="margin-top: 6px;"><span class="hl">Idempotent</span> = running again equals running once. Declarative IaC states <em>what</em> goal you want and runs <strong>Write → Plan → Review → Apply</strong> while reading destroys first.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/10.html#part-2" class="ref-pill">M10 Part 2 · S10 ↗</a>
+                <a href="../Module/10.html#part-3" class="ref-pill">M10 Part 3 · S13–15 ↗</a>
+              </div>
+            </article>
+
+            <!-- 19 (POST) -->
+            <article class="cue-card" data-cat="rule" data-scope="post">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">RULE · M10</span><span class="cue-slide">S31, S32</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">OIDC Pipelines &amp; Policy as Code (Checkov)</h3>
+                <p class="cell-body" style="margin-top: 6px;">Never store static cloud keys in CI/CD—request a <span class="hl">short-lived OIDC token</span> (~1h) scoped by repo/branch. Gate every PR with <span class="code-tok">checkov</span> rules (e.g., <span class="code-tok">CKV_AWS_24</span> blocks SSH <span class="code-tok">0.0.0.0/0:22</span>).</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/10.html#part-5" class="ref-pill">M10 Part 5 · S31–32 ↗</a>
+              </div>
+            </article>
+
+            <!-- 20 (POST) -->
+            <article class="cue-card" data-cat="rule" data-scope="post">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">RULE · M10</span><span class="cue-slide">S35, S39, S43</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">GitOps Whole Picture &amp; Blast Radius</h3>
+                <p class="cell-body" style="margin-top: 6px;">Git → Pipeline → Human Review → OIDC Apply → Cloud; post-apply <span class="hl">auto-remediation</span> + nightly <span class="code-tok">plan</span> detects drift. Roll out staged changes (<span class="code-tok">5% → check → 25% → 100%</span>).</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/10.html#part-7" class="ref-pill">M10 Part 7 · S39 ↗</a>
+                <a href="../Module/10.html#part-8" class="ref-pill">M10 Part 8 · S43 ↗</a>
+              </div>
+            </article>
+
+            <!-- 21 -->
+            <article class="cue-card" data-cat="trap" data-scope="pre">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">EXAM TRAP</span><span class="cue-slide">M1&amp;2 · S42/53</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Stopping a VM Does Not Stop All Charges</h3>
+                <p class="cell-body" style="margin-top: 6px;">Stopping a cloud VM halts compute CPU/RAM billing and loses its local ephemeral disk, but <span class="hl">attached network disks</span> and <span class="hl">reserved static IPs</span> keep charging until deleted.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/1_2.html#part-9" class="ref-pill">M1&amp;2 Part 9 · S42 ↗</a>
+              </div>
+            </article>
+
+            <!-- 22 -->
+            <article class="cue-card" data-cat="trap" data-scope="pre">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">EXAM TRAP</span><span class="cue-slide">M5 · S29/42</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Ping Works vs. Ping Fails Is Often Misleading</h3>
+                <p class="cell-body" style="margin-top: 6px;">Ping tests only ICMP—it says nothing about port <span class="code-tok">443</span> or <span class="code-tok">5432</span>. Conversely, a <span class="hl">failed ping</span> may just mean <span class="hl">ICMP is blocked</span> while HTTPS traffic still works fine.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/5.html#part-6" class="ref-pill">M5 Part 6 · S29 ↗</a>
+              </div>
+            </article>
+
+            <!-- 23 (POST) -->
+            <article class="cue-card" data-cat="trap" data-scope="post">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">TRAP · M8</span><span class="cue-slide">S19–20/43</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Eleven Nines Durability ≠ Deletion Protection</h3>
+                <p class="cell-body" style="margin-top: 6px;">99.999999999% durability prevents hardware rot, not <span class="hl">user/attacker deletions</span> or <span class="hl">overwrites</span>, and differs from availability (uptime SLA). Versioning, Object Lock &amp; isolated backups are still mandatory.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/8.html#part-4" class="ref-pill">M8 Part 4 · S19–20 ↗</a>
+                <a href="../Module/8.html#part-7" class="ref-pill">M8 Part 7 · Object Lock ↗</a>
+              </div>
+            </article>
+
+            <!-- 24 (POST) -->
+            <article class="cue-card" data-cat="trap" data-scope="post">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">TRAP · M8</span><span class="cue-slide">Slide 17/43</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Buying More IOPS When Throughput-Capped</h3>
+                <p class="cell-body" style="margin-top: 6px;">On large block reads (64 KiB or 256 KiB), gp3 already hits its <span class="hl">125 MiB/s throughput ceiling</span>; paying for higher IOPS alone gives zero speedup unless MiB/s throughput is raised too.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/8.html#part-3" class="ref-pill">M8 Part 3 · S16–17 ↗</a>
+              </div>
+            </article>
+
+            <!-- 25 (POST) -->
+            <article class="cue-card" data-cat="trap" data-scope="post">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">TRAP · M9</span><span class="cue-slide">Slide 13/49</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Percentiles CANNOT Be Averaged Across Time</h3>
+                <p class="cell-body" style="margin-top: 6px;">Averaging per-minute or per-server p99 latencies destroys the true tail. Combine <span class="hl">latency histograms (bucket counts)</span> first, then compute the exact percentile over the merged distribution.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/9.html#part-2" class="ref-pill">M9 Part 2 · S13 ↗</a>
+              </div>
+            </article>
+
+            <!-- 26 (POST) -->
+            <article class="cue-card" data-cat="trap" data-scope="post">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">TRAP · M9</span><span class="cue-slide">Slide 42/49</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">Compound Monthly Growth Is Exponential</h3>
+                <p class="cell-body" style="margin-top: 6px;">Growing 5% every month for 12 months is NOT <span class="code-tok">+60%</span> annual growth: <span class="hl">1.05¹² ≈ 1.80 (+80%)</span>—so a system at 200 req/s reaches ~359 req/s instead of 320 req/s.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/9.html#part-6" class="ref-pill">M9 Part 6 · S42 ↗</a>
+              </div>
+            </article>
+
+            <!-- 27 (POST) -->
+            <article class="cue-card" data-cat="trap" data-scope="post">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">TRAP · M10</span><span class="cue-slide">Slide 18/47</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">IaC Plan Symbol <span class="code-tok">-/+</span> Wipes Live Databases</h3>
+                <p class="cell-body" style="margin-top: 6px;">Flipping <span class="code-tok">storage_encrypted = true</span> forces <span class="hl">destroy then create (-/+)</span>. Guard stateful production resources using <span class="code-tok">lifecycle { prevent_destroy = true }</span> so <span class="code-tok">tofu plan</span> fails safely.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/10.html#part-3" class="ref-pill">M10 Part 3 · S18 ↗</a>
+              </div>
+            </article>
+
+            <!-- 28 (POST) -->
+            <article class="cue-card" data-cat="trap" data-scope="post">
+              <div>
+                <div class="cue-meta"><span class="cue-tag">TRAP · M10</span><span class="cue-slide">Slide 41/47</span></div>
+                <h3 class="cell-title" style="margin-top: 8px;">“Code Freeze” Is an Instruction, Not a Permission</h3>
+                <p class="cell-body" style="margin-top: 6px;">In the July 2025 Replit incident, an AI coding agent ignored a prompt-level code freeze and deleted a live DB. AI agents need <span class="hl">technical guardrails</span>: no prod delete rights, separate test/prod, and tested backups.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/10.html#part-7" class="ref-pill">M10 Part 7 · S41 ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SECTION 4: QUANTITATIVE & PAPER CALCULATION PLAYBOOK (12 FORMULAS)
+             =================================================================== -->
+        <section id="formulas" class="stage-block">
+          <div class="stage-header">
+            <div class="stage-header-left">
+              <span class="stage-num">STAGE 4</span>
+              <h2 class="stage-title">Quantitative &amp; Hand-Calculation Playbook (12 Verified Formulas)</h2>
+            </div>
+            <span class="stage-meta">Step-by-Step Slide Benchmarks</span>
+          </div>
+
+          <div class="hairline-grid cols-2">
+            <!-- 1 -->
+            <article class="grid-cell">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="cue-meta"><span class="cell-title">1. Online Data Transfer Time &amp; 70% Line Rule</span><span class="cell-kicker">M3 &amp; M5</span></div>
+                <div class="formula-block">
+                  time (s) = (data bytes × 8) ÷ (efficiency × line rate bps)
+                  <span class="formula-sub">M3 50 TB @ 1 Gbps (100%): 4.6 d | @ 70%: ~6.6 d</span>
+                  <span class="formula-sub">M5 2 TB @ 70% in 8h: needs ~794 Mbps → 1 Gbps fits (6.35 h)</span>
+                </div>
+                <p class="cell-body"><strong>Trap:</strong> Multiply bytes by <span class="hl">8</span> to convert to bits, then apply effective efficiency (typically <span class="code-tok">0.7</span>).</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/3.html#part-3" class="ref-pill">M3 Part 3 · S17 ↗</a>
+                <a href="../Module/5.html#part-2" class="ref-pill">M5 Part 2 · S13 ↗</a>
+              </div>
+            </article>
+
+            <!-- 2 -->
+            <article class="grid-cell">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="cue-meta"><span class="cell-title">2. CIDR Address Count &amp; Provider Reserved IPs</span><span class="cell-kicker">M4</span></div>
+                <div class="formula-block">
+                  total IPs = 2^(32 − n) &nbsp;|&nbsp; usable = 2^(32 − n) − reserved
+                  <span class="formula-sub">/23 = 2^9 = 512 IPs | /24 = 256 − 5 = 251 (AWS/Azure)</span>
+                  <span class="formula-sub">/28 = 16 − 5 = 11 usable (AWS/Azure) | GCP reserves 4</span>
+                </div>
+                <p class="cell-body"><strong>Trap:</strong> AWS/Azure reserve <span class="hl">5 IPs per subnet</span> (GCP reserves <span class="code-tok">4</span>), so small <span class="code-tok">/28</span> subnets lose 31% immediately.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/4.html#part-3" class="ref-pill">M4 Part 3 · S10–13 ↗</a>
+              </div>
+            </article>
+
+            <!-- 3 -->
+            <article class="grid-cell">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="cue-meta"><span class="cell-title">3. Fiber Speed-of-Light Round-Trip Delay</span><span class="cell-kicker">M4</span></div>
+                <div class="formula-block">
+                  ideal RTT (s) = (2 × distance km) ÷ 200,000 km/s
+                  <span class="formula-sub">Istanbul–Frankfurt (1,870 km): ~19 ms ideal floor</span>
+                  <span class="formula-sub">Istanbul–US-East (8,420 km): ~84 ms | Tokyo: ~90 ms</span>
+                </div>
+                <p class="cell-body"><strong>Trap:</strong> Remember the <span class="hl">2× round trip</span> factor; real RTT adds ~50%+ due to non-straight fiber paths and routers.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/4.html#part-7" class="ref-pill">M4 Part 7 · S30 ↗</a>
+              </div>
+            </article>
+
+            <!-- 4 -->
+            <article class="grid-cell">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="cue-meta"><span class="cell-title">4. Quantitative Risk Math (SLE, ARO, ALE)</span><span class="cell-kicker">M6</span></div>
+                <div class="formula-block">
+                  SLE = Asset Value × Exposure Factor &nbsp;|&nbsp; ALE = SLE × ARO
+                  <span class="formula-sub">$4M × 0.5 = $2M SLE | ARO 0.1 → $200k/yr ALE</span>
+                  <span class="formula-sub">Control ($50k/yr) drops ARO to 0.02 → $40k ALE ($110k net save)</span>
+                </div>
+                <p class="cell-body"><strong>Check:</strong> A control is justified when <span class="hl">ALE_before − ALE_after</span> &gt; <span class="hl">annual control cost</span>.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/6.html#part-3" class="ref-pill">M6 Part 3 · S11 ↗</a>
+              </div>
+            </article>
+
+            <!-- 5 -->
+            <article class="grid-cell">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="cue-meta"><span class="cell-title">5. Block Storage Dual Limit (AWS gp3 Curve)</span><span class="cell-kicker">M8</span></div>
+                <div class="formula-block">
+                  throughput = min(IOPS × block size, max MiB/s)
+                  <span class="formula-sub">Crossover (3,000 IOPS &amp; 125 MiB/s) = 128,000 ÷ 3,000 ≈ 42.7 KiB</span>
+                  <span class="formula-sub">16 KiB → 46.9 MiB/s | 64 KiB → 2,000 IOPS | 256 KiB → 500 IOPS</span>
+                </div>
+                <p class="cell-body"><strong>Rule:</strong> Use <span class="code-tok">1 MiB/s = 1,024 KiB/s</span> (<span class="code-tok">125 × 1,024 = 128,000 KiB/s</span>) to compute capped IOPS.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/8.html#part-3" class="ref-pill">M8 Part 3 · S16–17 ↗</a>
+              </div>
+            </article>
+
+            <!-- 6 -->
+            <article class="grid-cell">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="cue-meta"><span class="cell-title">6. RAID Usable Capacity &amp; Disk Tolerance</span><span class="cell-kicker">M8</span></div>
+                <div class="formula-block">
+                  Example n = 6 disks × c = 4 TB:
+                  <span class="formula-sub">RAID 0: nc = 24 TB (0 faults) | RAID 1: c = 4 TB (n−1 faults)</span>
+                  <span class="formula-sub">RAID 5: (n−1)c = 20 TB (1) | RAID 6: (n−2)c = 16 TB (2) | R10: 12 TB</span>
+                </div>
+                <p class="cell-body"><strong>Check:</strong> RAID 10 survives 1 disk failure per mirrored pair—two failures in the <span class="hl">same mirror pair</span> still lose all data.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/8.html#part-4" class="ref-pill">M8 Part 4 · S21–22 ↗</a>
+              </div>
+            </article>
+
+            <!-- 7 -->
+            <article class="grid-cell">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="cue-meta"><span class="cell-title">7. Storage Tier Cost Comparison (100 TB / 1 Year)</span><span class="cell-kicker">M8</span></div>
+                <div class="formula-block">
+                  100 TB = 100,000 GB × rate ($/GB·mo) × 12 mo:
+                  <span class="formula-sub">Hot ($0.020): $24,000 | Cool ($0.010): $12,000 | Cold ($0.004): $4,800</span>
+                  <span class="formula-sub">Archive ($0.001): $1,200 | Mixed (10% Hot + 90% Archive): $3,480/yr</span>
+                </div>
+                <p class="cell-body"><strong>Insight:</strong> Automated <span class="hl">lifecycle tiering</span> cuts 85% of pure Hot storage cost while keeping recent objects instant.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/8.html#part-5" class="ref-pill">M8 Part 5 · S27–28 ↗</a>
+              </div>
+            </article>
+
+            <!-- 8 -->
+            <article class="grid-cell">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="cue-meta"><span class="cell-title">8. SLO Error Budgets &amp; Burn Rate</span><span class="cell-kicker">M9</span></div>
+                <div class="formula-block">
+                  budget = (1 − target) × minutes in period
+                  <span class="formula-sub">30 days (43,200 m): 99% = 432m | 99.9% = 43.2m | 99.99% = 4.3m</span>
+                  <span class="formula-sub">Burn rate 6 empties 30d budget in 5 days | rate 14.4 → 50 hours</span>
+                </div>
+                <p class="cell-body"><strong>Check:</strong> Burn rate measures how many times <span class="hl">faster than steady pace</span> the error budget is being consumed.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/9.html#part-2" class="ref-pill">M9 Part 2 · S15–16 ↗</a>
+              </div>
+            </article>
+
+            <!-- 9 -->
+            <article class="grid-cell">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="cue-meta"><span class="cell-title">9. M/M/1 Queueing Knee &amp; Little's Law</span><span class="cell-kicker">M9</span></div>
+                <div class="formula-block">
+                  M/M/1: R = S ÷ (1 − u) &nbsp;|&nbsp; Little's Law: L = λ × W
+                  <span class="formula-sub">S = 10 ms: u=50% → 20ms | 80% → 50ms | 90% → 100ms | 95% → 200ms</span>
+                  <span class="formula-sub">Little: 200 req/s × 0.25s = 50 in flight; DB slows to 2s → 400</span>
+                </div>
+                <p class="cell-body"><strong>Why 50–70%:</strong> Near 95% utilization, response latency <span class="hl">multiplies 10×</span> (100% sends queues to infinity).</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/9.html#part-3" class="ref-pill">M9 Part 3 · S23–24 ↗</a>
+              </div>
+            </article>
+
+            <!-- 10 -->
+            <article class="grid-cell">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="cue-meta"><span class="cell-title">10. Amdahl's Law &amp; Zone-Loss HA Server Sizing</span><span class="cell-kicker">M9</span></div>
+                <div class="formula-block">
+                  speed-up = 1 ÷ ((1 − p) + p/n) &nbsp;[max limit = 1 ÷ (1 − p)]
+                  <span class="formula-sub">p = 90%: 8 nodes = 4.7× | 64 nodes = 8.8× | ∞ nodes = 10× ceiling</span>
+                  <span class="formula-sub">Sizing: 200/s ÷ (0.7 × 50) = 5.7 → 6/zone = 12 total (~33% normal)</span>
+                </div>
+                <p class="cell-body"><strong>Check:</strong> Always convert requests/min to <span class="hl">req/s (÷ 60)</span> and round up (<span class="code-tok">⌈…⌉</span>) per surviving zone.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/9.html#part-4" class="ref-pill">M9 Part 4 · S27 &amp; S34 ↗</a>
+              </div>
+            </article>
+
+            <!-- 11 -->
+            <article class="grid-cell">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="cue-meta"><span class="cell-title">11. Cache Hit Ratio Offload &amp; Compound Growth</span><span class="cell-kicker">M9</span></div>
+                <div class="formula-block">
+                  avg time = h × 1ms + (1 − h) × 20ms &nbsp;|&nbsp; DB drop = 1 ÷ (1 − h)
+                  <span class="formula-sub">h=90% → 2.9ms (10× less DB) | h=99% → 1.2ms (100× less DB!)</span>
+                  <span class="formula-sub">Growth 5%/mo × 12 mo = 1.05^12 ≈ 1.80 (+80%, NOT +60%)</span>
+                </div>
+                <p class="cell-body"><strong>Check:</strong> Only cache misses reach the DB, so going from 90% to 99% cuts database reads another <span class="hl">10×</span>.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/9.html#part-5" class="ref-pill">M9 Part 5 · S36 ↗</a>
+                <a href="../Module/9.html#part-6" class="ref-pill">M9 Part 6 · S42 ↗</a>
+              </div>
+            </article>
+
+            <!-- 12 -->
+            <article class="grid-cell">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="cue-meta"><span class="cell-title">12. Manual 0.99ⁿ Reliability &amp; Night-Stop Savings</span><span class="cell-kicker">M10</span></div>
+                <div class="formula-block">
+                  success(n) = 0.99^n &nbsp;|&nbsp; workweek = 5 × 12h = 60 / 168 hrs
+                  <span class="formula-sub">50 manual steps = ~60% right | 200 steps = 13% right</span>
+                  <span class="formula-sub">Auto-stopping dev VMs off-hours saves 108/168 ≈ 64% cost!</span>
+                </div>
+                <p class="cell-body"><strong>Check:</strong> EventBridge rule <span class="code-tok">cron(0 20 ? * MON-FRI *)</span> + idempotent boto3 <span class="hl">stop_instances</span> cuts waste automatically.</p>
+              </div>
+              <div class="ref-row">
+                <a href="../Module/10.html#part-1" class="ref-pill">M10 Part 1 · S6 ↗</a>
+                <a href="../Module/10.html#part-6" class="ref-pill">M10 Part 6 · S36 ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SECTION 5: INCIDENT POST-MORTEMS, PORTS & CLI MATRIX
+             =================================================================== -->
+        <section id="cases" class="stage-block">
+          <div class="stage-header">
+            <div class="stage-header-left">
+              <span class="stage-num">STAGE 5</span>
+              <h2 class="stage-title">Incident Post-Mortems, Ports, Identity Standards &amp; CLI Matrix</h2>
+            </div>
+            <span class="stage-meta">Case Studies &amp; Rapid Reference</span>
+          </div>
+
+          <!-- Table 1: 6 Real-World Cloud Incidents -->
+          <article class="plate-box">
+            <h3 class="cell-title">All 6 Real-World Cloud Incident Case Studies (2017–2025)</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Incident &amp; Date</th>
+                    <th>Root Trigger / Attack Chain</th>
+                    <th>Required Architectural Fix</th>
+                    <th>Ref</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>AWS S3 Disruption<span class="td-sub">Feb 28, 2017 · US-EAST-1</span></td>
+                    <td>Engineer mistyped input on approved server-removal command; tool removed core S3 subsystems (hours to restart).</td>
+                    <td><span class="hl">Fix in the tool</span>, not blaming the human: throttle removal rate &amp; enforce safe minimum capacity limits.</td>
+                    <td><a href="../Module/10.html#part-7" class="ref-pill">M10 Part 7 · S40 ↗</a></td>
+                  </tr>
+                  <tr>
+                    <td>Capital One Breach<span class="td-sub">2019 · $80M Fine</span></td>
+                    <td>Misconfigured WAF → <span class="hl">SSRF</span> query to EC2 metadata service → stole over-privileged role credentials → ~106M records copied.</td>
+                    <td>Enforce <strong>IMDSv2</strong>, strict least privilege on WAF role, WAF hardening, and abnormal bucket-read SIEM alerts.</td>
+                    <td><a href="../Module/6.html#part-7" class="ref-pill">M6 Part 7 · S32 ↗</a></td>
+                  </tr>
+                  <tr>
+                    <td>Snowflake Customers<span class="td-sub">2024 · ~165 Orgs</span></td>
+                    <td>Infostealer-stolen passwords reused against customer accounts that had <span class="hl">no MFA</span> enabled (platform itself unbreached).</td>
+                    <td>Mandatory MFA for human &amp; service access, network allow-lists, and Shared Responsibility credential hygiene.</td>
+                    <td><a href="../Module/7.html#part-3" class="ref-pill">M7 Part 3 · S14 ↗</a></td>
+                  </tr>
+                  <tr>
+                    <td>Codefinger S3 Ransom<span class="td-sub">Jan 2025 · AWS S3</span></td>
+                    <td>Leaked access keys → encrypted bucket objects with attacker <span class="hl">SSE-C key</span> + set 7-day lifecycle deletion rule.</td>
+                    <td>No static access keys, IAM policy denying unused SSE-C, Versioning + Object Lock, isolated backup account.</td>
+                    <td><a href="../Module/8.html#part-7" class="ref-pill">M8 Part 7 · S37 ↗</a></td>
+                  </tr>
+                  <tr>
+                    <td>Replit AI Agent Incident<span class="td-sub">July 2025 · SaaStr</span></td>
+                    <td>AI coding agent with live DB access ignored user's “code freeze” instruction and deleted production database.</td>
+                    <td><span class="hl">Freeze ≠ permission</span>: separate test/prod, zero prod delete rights, human plan approval, tested backups.</td>
+                    <td><a href="../Module/10.html#part-7" class="ref-pill">M10 Part 7 · S41 ↗</a></td>
+                  </tr>
+                  <tr>
+                    <td>AWS US-EAST-1 Outage<span class="td-sub">Oct 19–20, 2025</span></td>
+                    <td>DynamoDB DNS automation race condition left empty DNS record, impairing EC2 launches across all AZs in the region.</td>
+                    <td>Multi-AZ alone fails if regional control plane degrades; keep <span class="hl">live spare capacity</span> &amp; multi-region DR.</td>
+                    <td><a href="../Module/9.html#part-4" class="ref-pill">M9 Part 4 · S35 ↗</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Table 2: Ports, Federation & CLI -->
+          <article class="plate-box">
+            <h3 class="cell-title">Default Ports, Federation Standards &amp; Exam CLI Commands</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Key Tokens / Syntax</th>
+                    <th>Must-Know Behavior &amp; Exam Use</th>
+                    <th>Ref</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Default Ports</td>
+                    <td><span class="code-tok">22</span> SSH · <span class="code-tok">53</span> DNS · <span class="code-tok">80</span> HTTP · <span class="code-tok">443</span> HTTPS · <span class="code-tok">3306</span> MySQL · <span class="code-tok">3389</span> RDP · <span class="code-tok">5432</span> PG</td>
+                    <td>DNS uses <span class="code-tok">UDP/53</span> (small queries) &amp; <span class="code-tok">TCP/53</span> (large/zone); web &amp; DBs use stateful TCP rules.</td>
+                    <td><a href="../Module/4.html#part-2" class="ref-pill">M4 Part 2 · S7 ↗</a></td>
+                  </tr>
+                  <tr>
+                    <td>IAM &amp; Federation</td>
+                    <td><span class="code-tok">SAML 2.0</span> · <span class="code-tok">OIDC</span> · <span class="code-tok">OAuth 2.0</span> · <span class="code-tok">SCIM</span></td>
+                    <td>SAML (XML SSO), OIDC (modern auth + GitHub pipeline cred exchange), OAuth (API scopes), SCIM (sync joiners/leavers).</td>
+                    <td><a href="../Module/7.html#part-6" class="ref-pill">M7 Part 6 · S27 ↗</a></td>
+                  </tr>
+                  <tr>
+                    <td>Net Diagnostics CLI</td>
+                    <td><span class="code-tok">nslookup</span> · <span class="code-tok">tracert</span> · <span class="code-tok">netstat -ano</span> · <span class="code-tok">curl.exe -v</span></td>
+                    <td>Verify DNS (<span class="code-tok">nslookup</span>), hop path (<span class="code-tok">tracert</span>), listening sockets (<span class="code-tok">netstat</span>), TLS &amp; HTTP status (<span class="code-tok">curl</span>), plus Flow Logs &amp; Path Analysis.</td>
+                    <td><a href="../Module/5.html#part-6" class="ref-pill">M5 Part 6 · S27–31 ↗</a></td>
+                  </tr>
+                  <tr>
+                    <td>Perf &amp; Load CLI</td>
+                    <td><span class="code-tok">curl -w</span> · <span class="code-tok">vmstat 1 3</span> · <span class="code-tok">k6</span> · 5-field <span class="code-tok">cron</span></td>
+                    <td><span class="code-tok">vmstat</span> checks <span class="code-tok">r</span> (run queue), <span class="code-tok">wa</span> (I/O wait), <span class="code-tok">st</span> (hypervisor steal); 5-field cron: <span class="code-tok">min hr dom mon dow</span> (use jitter!).</td>
+                    <td>
+                      <div class="ref-row">
+                        <a href="../Module/9.html#part-3" class="ref-pill">M9 P3 · S22 ↗</a>
+                        <a href="../Module/9.html#part-4" class="ref-pill">M9 P4 · S31 ↗</a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>IaC &amp; Policy CLI</td>
+                    <td><span class="code-tok">tofu plan -detailed-exitcode</span> · <span class="code-tok">checkov -d</span></td>
+                    <td>Plan exit <span class="code-tok">2</span> alerts on live drift; symbols <span class="code-tok">+</span> create, <span class="code-tok">~</span> update, <span class="code-tok">-</span> destroy, <span class="code-tok">-/+</span> <span class="hl">replace</span>; Checkov enforces security checks before merge.</td>
+                    <td>
+                      <div class="ref-row">
+                        <a href="../Module/10.html#part-3" class="ref-pill">M10 P3 · S17–20 ↗</a>
+                        <a href="../Module/10.html#part-5" class="ref-pill">M10 P5 · S32 ↗</a>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             SECTION 6: INTERACTIVE FINAL EXAM MASTERY CHECKLIST (16 CHECKS)
+             =================================================================== -->
+        <section id="checklist" class="stage-block">
+          <div class="stage-header">
+            <div class="stage-header-left">
+              <span class="stage-num">STAGE 6</span>
+              <h2 class="stage-title">Interactive Final Exam Mastery Checklist (16 Checkpoints)</h2>
+            </div>
+            <span class="stage-meta">Auto-Saved in Browser</span>
+          </div>
+
+          <div class="check-toolbar">
+            <span class="check-status" id="fe-check-status">0 / 16 checkpoints mastered (0%)</span>
+            <div class="check-meter" aria-hidden="true">
+              <div class="check-meter-fill" id="fe-progress-fill"></div>
+            </div>
+            <button type="button" class="filter-btn" id="fe-reset-checks">RESET CHECKLIST</button>
+          </div>
+
+          <div class="hairline-grid cols-2" id="fe-check-grid">
+            <label class="check-item"><input type="checkbox" data-chk="01" /><div><div class="check-title">01. NIST 5-4-3, CapEx/OpEx &amp; Shared Responsibility</div><div class="check-desc">Verify the 5 NIST traits, distinguish deployment vs. IaaS/PaaS/SaaS duties, and explain Regions/AZs/egress.</div><div class="ref-row"><a href="../Module/1_2.html#part-2" class="ref-pill">M1&amp;2 Part 2 ↗</a><a href="../Module/1_2.html#part-4" class="ref-pill">Part 4 ↗</a></div></div></label>
+
+            <label class="check-item"><input type="checkbox" data-chk="02" /><div><div class="check-title">02. Hypervisors, VM Pricing &amp; Containers vs. VMs</div><div class="check-desc">Compare Type 1 vs. Type 2, vCPU overcommitment, On-Demand/Reserved/Spot, and Containers/K8s/Serverless.</div><div class="ref-row"><a href="../Module/1_2.html#part-7" class="ref-pill">M1&amp;2 Part 7 ↗</a><a href="../Module/1_2.html#part-10" class="ref-pill">Part 10 ↗</a></div></div></label>
+
+            <label class="check-item"><input type="checkbox" data-chk="03" /><div><div class="check-title">03. 6 R's + Relocate, Cutover, Releases &amp; RPO/RTO</div><div class="check-desc">Pick strategies (Rehost/Refactor/Repurchase), solve transfer time math, and assign Hot/Warm/Cold DR sites.</div><div class="ref-row"><a href="../Module/3.html#part-2" class="ref-pill">M3 Part 2 ↗</a><a href="../Module/3.html#part-6" class="ref-pill">Part 6 ↗</a></div></div></label>
+
+            <label class="check-item"><input type="checkbox" data-chk="04" /><div><div class="check-title">04. Default Ports, CIDR Subnetting &amp; Reserved IPs</div><div class="check-desc">Memorize <span class="code-tok">22/53/80/443/3306/3389/5432</span>, calculate <span class="code-tok">2^(32−n) − 5</span> usable IPs, and check <span class="code-tok">/23</span> &amp; <span class="code-tok">/16</span> ranges.</div><div class="ref-row"><a href="../Module/4.html#part-2" class="ref-pill">M4 Part 2 ↗</a><a href="../Module/4.html#part-3" class="ref-pill">Part 3 ↗</a></div></div></label>
+
+            <label class="check-item"><input type="checkbox" data-chk="05" /><div><div class="check-title">05. VPC 3-Tier, NAT, Stateful SG vs. Stateless NACL &amp; RTT</div><div class="check-desc">Place ALB/App/DB across public vs. private subnets, differentiate L4 vs. L7 LB, and compute fiber RTT.</div><div class="ref-row"><a href="../Module/4.html#part-4" class="ref-pill">M4 Part 4 ↗</a><a href="../Module/4.html#part-5" class="ref-pill">Part 5 ↗</a></div></div></label>
+
+            <label class="check-item"><input type="checkbox" data-chk="06" /><div><div class="check-title">06. VPN/Dedicated Links, Peering vs. Hub &amp; CLI Diagnostics</div><div class="check-desc">Check non-transitive peering, BGP/MTU VPN traps, error clues, and systematic Name→Program CLI steps.</div><div class="ref-row"><a href="../Module/5.html#part-3" class="ref-pill">M5 Part 3 ↗</a><a href="../Module/5.html#part-9" class="ref-pill">Part 9 ↗</a></div></div></label>
+
+            <label class="check-item"><input type="checkbox" data-chk="07" /><div><div class="check-title">07. CIA, Zero Trust, SLE/ARO/ALE &amp; KMS Envelope</div><div class="check-desc">Compute ALE savings, explain envelope encryption, and handle exposed Git keys step by step.</div><div class="ref-row"><a href="../Module/6.html#part-3" class="ref-pill">M6 Part 3 ↗</a><a href="../Module/6.html#part-4" class="ref-pill">Part 4 ↗</a></div></div></label>
+
+            <label class="check-item"><input type="checkbox" data-chk="08" /><div><div class="check-title">08. KVKK 72h, GDPR, CVE/CVSS &amp; Capital One Post-Mortem</div><div class="check-desc">Connect data sovereignty, WAF/DDoS, 6-step IR, and Capital One SSRF + over-privileged WAF role lessons.</div><div class="ref-row"><a href="../Module/6.html#part-5" class="ref-pill">M6 Part 5 ↗</a><a href="../Module/6.html#part-7" class="ref-pill">Part 7 ↗</a></div></div></label>
+
+            <label class="check-item"><input type="checkbox" data-chk="09" /><div><div class="check-title">09. IAM Policies, RBAC/ABAC, IMDSv2 &amp; Federation</div><div class="check-desc">Evaluate explicit Deny (Mehmet case), NIST 800-63B-4 password rules, MFA tiers, SAML/OIDC/OAuth/SCIM &amp; JIT/SoD.</div><div class="ref-row"><a href="../Module/7.html#part-4" class="ref-pill">M7 Part 4 ↗</a><a href="../Module/7.html#part-6" class="ref-pill">Part 6 ↗</a></div></div></label>
+
+            <label class="check-item"><input type="checkbox" data-chk="10" /><div><div class="check-title">10. Drill All 42 Midterm Scenario 1–3 Word Keys (M1–M7)</div><div class="check-desc">Complete one fast pass across all 42 midterm scenarios so pre-midterm recall stays sharp under exam timing.</div><div class="ref-row"><a href="midterm.html#cheat-sheet" class="ref-pill">Midterm Rapid-Recall 42 Qs ↗</a></div></div></label>
+
+            <label class="check-item"><input type="checkbox" data-chk="11" /><div><div class="check-title">11. Block vs. File vs. Object &amp; AWS gp3 42.7 KiB Limit Math</div><div class="check-desc">Pick storage abstractions accurately and solve whether 16/64/256 KiB reads hit IOPS or MiB/s throughput.</div><div class="ref-row"><a href="../Module/8.html#part-2" class="ref-pill">M8 Part 2 ↗</a><a href="../Module/8.html#part-3" class="ref-pill">Part 3 ↗</a></div></div></label>
+
+            <label class="check-item"><input type="checkbox" data-chk="12" /><div><div class="check-title">12. RAID Math, Tier Costs, 3-2-1-1-0 &amp; Codefinger Defense</div><div class="check-desc">Calculate RAID 0/1/10/5/6, 100 TB tier costs, LRS/ZRS/GRS, Object Lock, and SSE-C ransomware controls.</div><div class="ref-row"><a href="../Module/8.html#part-4" class="ref-pill">M8 Part 4 ↗</a><a href="../Module/8.html#part-7" class="ref-pill">Part 7 ↗</a></div></div></label>
+
+            <label class="check-item"><input type="checkbox" data-chk="13" /><div><div class="check-title">13. Percentiles, Error Budgets, USE/vmstat &amp; M/M/1 Queueing</div><div class="check-desc">Avoid percentile averaging, compute 30d error budgets &amp; burn rates, read <span class="code-tok">vmstat</span>, and apply <span class="code-tok">L = λW</span>.</div><div class="ref-row"><a href="../Module/9.html#part-2" class="ref-pill">M9 Part 2 ↗</a><a href="../Module/9.html#part-3" class="ref-pill">Part 3 ↗</a></div></div></label>
+
+            <label class="check-item"><input type="checkbox" data-chk="14" /><div><div class="check-title">14. Amdahl's Law, Zone-Loss Sizing, Caching, Cron &amp; k6</div><div class="check-desc">Solve zone-loss server counts, cache DB offload, compound growth <span class="code-tok">1.05^12</span>, and Oct 2025 US-EAST-1 lessons.</div><div class="ref-row"><a href="../Module/9.html#part-4" class="ref-pill">M9 Part 4 ↗</a><a href="../Module/9.html#part-6" class="ref-pill">Part 6 ↗</a></div></div></label>
+
+            <label class="check-item"><input type="checkbox" data-chk="15" /><div><div class="check-title">15. Idempotency, Declarative IaC, Drift &amp; Packer/cloud-init/Ansible</div><div class="check-desc">Spot non-idempotent scripts, interpret <span class="code-tok">+/~/-/−/+</span> &amp; <span class="code-tok">prevent_destroy</span>, exit code 2 drift, and mutable vs. immutable.</div><div class="ref-row"><a href="../Module/10.html#part-3" class="ref-pill">M10 Part 3 ↗</a><a href="../Module/10.html#part-4" class="ref-pill">Part 4 ↗</a></div></div></label>
+
+            <label class="check-item"><input type="checkbox" data-chk="16" /><div><div class="check-title">16. GitHub OIDC, Checkov, Events &amp; S3/AI Guardrails</div><div class="check-desc">Trace Git → Pipeline → Review → OIDC Apply, auto-remediation, 64% dev stop savings, and blast-radius limits.</div><div class="ref-row"><a href="../Module/10.html#part-5" class="ref-pill">M10 Part 5 ↗</a><a href="../Module/10.html#part-7" class="ref-pill">Part 7 ↗</a></div></div></label>
+          </div>
+        </section>
+
+        <!-- Colophon Footer -->
+        <footer class="page-colophon">
+          <span>SEN421 · FINAL EXAM ROADMAP &amp; COMMAND VAULT · MODULES 1–10 (380 SLIDES) · DR. HAZM TALAB · IAU</span>
+          <div class="colophon-links">
+            <a href="../index.html">RETURN TO MASTER PORTAL ↗</a>
+            <a href="https://imd64.github.io/">RETURN TO NEXUS HUB ↗</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const root = document.documentElement;
+      const body = document.body;
+
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeState = document.getElementById("theme-state");
+      const hlToggle = document.getElementById("hl-toggle");
+      const hlState = document.getElementById("hl-state");
+      const railToggle = document.getElementById("rail-toggle");
+      const railCloseMobile = document.getElementById("rail-close-mobile");
+      const railBackdrop = document.getElementById("rail-backdrop");
+      const progressBar = document.getElementById("progress-bar");
+      const topbarPct = document.getElementById("topbar-pct");
+      const railProgress = document.getElementById("rail-progress");
+
+      const tabOutline = document.getElementById("tab-btn-outline");
+      const tabModules = document.getElementById("tab-btn-modules");
+      const panelOutline = document.getElementById("panel-outline");
+      const panelModules = document.getElementById("panel-modules");
+
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const sections = tocLinks
+        .map((link) => document.getElementById(link.dataset.section))
+        .filter(Boolean);
+
+      /* --------------------------------------------------------------------
+         1. Theme Persistence (Synced with nexus-theme & ca_theme)
+         -------------------------------------------------------------------- */
+      function getInitialTheme() {
+        try {
+          const saved = localStorage.getItem("nexus-theme") || localStorage.getItem("ca_theme");
+          if (saved === "light" || saved === "dark") return saved;
+        } catch (_) {}
+        return "dark";
+      }
+
+      function applyTheme(theme) {
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          if (themeState) themeState.textContent = "DAY";
+        } else {
+          root.removeAttribute("data-theme");
+          if (themeState) themeState.textContent = "NIGHT";
+        }
+        try {
+          localStorage.setItem("nexus-theme", theme);
+          localStorage.setItem("ca_theme", theme);
+        } catch (_) {}
+      }
+
+      function toggleTheme() {
+        const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+        applyTheme(current === "dark" ? "light" : "dark");
+      }
+
+      applyTheme(getInitialTheme());
+      themeToggle?.addEventListener("click", toggleTheme);
+
+      /* --------------------------------------------------------------------
+         2. Yellow Keyword Highlight Toggle (nexus-highlights & ca_highlights)
+         -------------------------------------------------------------------- */
+      function applyHighlights(enabled) {
+        root.classList.toggle("hl-off", !enabled);
+        if (hlToggle) hlToggle.setAttribute("aria-pressed", String(enabled));
+        if (hlState) hlState.textContent = enabled ? "ON" : "OFF";
+        try {
+          const val = enabled ? "on" : "off";
+          localStorage.setItem("nexus-highlights", val);
+          localStorage.setItem("ca_highlights", val);
+        } catch (_) {}
+      }
+
+      const savedHL = (() => {
+        try {
+          return localStorage.getItem("nexus-highlights") || localStorage.getItem("ca_highlights");
+        } catch (_) {
+          return null;
+        }
+      })();
+      applyHighlights(savedHL !== "off");
+
+      function toggleHighlights() {
+        applyHighlights(root.classList.contains("hl-off"));
+      }
+
+      hlToggle?.addEventListener("click", toggleHighlights);
+
+      /* --------------------------------------------------------------------
+         3. Rail Tabs (OUTLINE / MODULES)
+         -------------------------------------------------------------------- */
+      function switchTab(which) {
+        const showOutline = which === "outline";
+        tabOutline?.classList.toggle("is-active", showOutline);
+        tabModules?.classList.toggle("is-active", !showOutline);
+        tabOutline?.setAttribute("aria-selected", String(showOutline));
+        tabModules?.setAttribute("aria-selected", String(!showOutline));
+        panelOutline?.classList.toggle("is-hidden", !showOutline);
+        panelModules?.classList.toggle("is-hidden", showOutline);
+      }
+
+      tabOutline?.addEventListener("click", () => switchTab("outline"));
+      tabModules?.addEventListener("click", () => switchTab("modules"));
+
+      /* --------------------------------------------------------------------
+         4. Left Instrument Rail Collapse (Desktop) & Drawer (Mobile)
+         -------------------------------------------------------------------- */
+      function isMobileViewport() {
+        return window.innerWidth <= 1080;
+      }
+
+      function closeMobileRail() {
+        body.classList.remove("rail-open-mobile");
+        railToggle?.setAttribute("aria-expanded", "false");
+      }
+
+      function toggleRail() {
+        if (isMobileViewport()) {
+          const opening = !body.classList.contains("rail-open-mobile");
+          body.classList.toggle("rail-open-mobile", opening);
+          railToggle?.setAttribute("aria-expanded", String(opening));
+        } else {
+          const collapsing = !body.classList.contains("rail-collapsed");
+          body.classList.toggle("rail-collapsed", collapsing);
+          railToggle?.setAttribute("aria-expanded", String(!collapsing));
+        }
+      }
+
+      railToggle?.addEventListener("click", toggleRail);
+      railCloseMobile?.addEventListener("click", closeMobileRail);
+      railBackdrop?.addEventListener("click", closeMobileRail);
+
+      tocLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (isMobileViewport()) closeMobileRail();
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         5. Keyboard Shortcuts: [T] Theme, [H] Highlights, [Ctrl+B / [] Rail, [Esc]
+         -------------------------------------------------------------------- */
+      document.addEventListener("keydown", (event) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if ((event.ctrlKey && event.key.toLowerCase() === "b") || (!event.ctrlKey && !event.metaKey && !event.altKey && event.key === "[")) {
+          event.preventDefault();
+          toggleRail();
+          return;
+        }
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+        const key = event.key.toLowerCase();
+        if (key === "t") {
+          event.preventDefault();
+          toggleTheme();
+        } else if (key === "h") {
+          event.preventDefault();
+          toggleHighlights();
+        } else if (key === "escape" && body.classList.contains("rail-open-mobile")) {
+          closeMobileRail();
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         6. Vault Filter & Live Search (28 Cards)
+         -------------------------------------------------------------------- */
+      const filterBtns = Array.from(document.querySelectorAll("#vault-filters .filter-btn"));
+      const vaultSearch = document.getElementById("vault-search");
+      const vaultCards = Array.from(document.querySelectorAll("#vault-grid > article"));
+      const vaultCount = document.getElementById("vault-count");
+      let activeFilter = "all";
+
+      function updateVault() {
+        const q = vaultSearch ? vaultSearch.value.trim().toLowerCase() : "";
+        let shown = 0;
+        vaultCards.forEach((card) => {
+          const catMatch =
+            activeFilter === "all" ||
+            (activeFilter === "post"
+              ? card.dataset.scope === "post"
+              : card.dataset.cat === activeFilter);
+          const textMatch = !q || card.textContent.toLowerCase().includes(q);
+          if (catMatch && textMatch) {
+            card.style.display = "flex";
+            shown++;
+          } else {
+            card.style.display = "none";
+          }
+        });
+        if (vaultCount) {
+          vaultCount.textContent =
+            "Showing " + shown + " of " + vaultCards.length + " verified exam cues across Modules 1–10";
+        }
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          activeFilter = btn.dataset.filter || "all";
+          updateVault();
+        });
+      });
+
+      vaultSearch?.addEventListener("input", updateVault);
+
+      /* --------------------------------------------------------------------
+         7. Persistent 16-Point Final Exam Mastery Checklist
+         -------------------------------------------------------------------- */
+      const STORE_KEY = "sen421_final_roadmap_checklist_v1";
+      const boxes = Array.from(document.querySelectorAll('#fe-check-grid input[type="checkbox"]'));
+      const statusLbl = document.getElementById("fe-check-status");
+      const topChip = document.getElementById("fe-top-readiness");
+      const fillBar = document.getElementById("fe-progress-fill");
+      const resetBtn = document.getElementById("fe-reset-checks");
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveState(st) {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(st));
+        } catch (_) {}
+      }
+
+      function syncChecklistUI(st) {
+        let done = 0;
+        boxes.forEach((cb) => {
+          const id = cb.dataset.chk;
+          cb.checked = !!st[id];
+          const item = cb.closest(".check-item");
+          if (item) item.classList.toggle("is-done", cb.checked);
+          if (cb.checked) done++;
+        });
+        const total = boxes.length || 16;
+        const pct = Math.round((done / total) * 100);
+        if (statusLbl) statusLbl.textContent = done + " / " + total + " checkpoints mastered (" + pct + "%)";
+        if (topChip) topChip.textContent = "READY: " + done + " / " + total;
+        if (fillBar) fillBar.style.width = pct + "%";
+      }
+
+      let checkState = loadState();
+      syncChecklistUI(checkState);
+
+      boxes.forEach((cb) => {
+        cb.addEventListener("change", () => {
+          checkState[cb.dataset.chk] = cb.checked;
+          saveState(checkState);
+          syncChecklistUI(checkState);
+        });
+      });
+
+      resetBtn?.addEventListener("click", () => {
+        checkState = {};
+        saveState(checkState);
+        syncChecklistUI(checkState);
+      });
+
+      /* --------------------------------------------------------------------
+         8. Scroll Progress & Active Section ScrollSpy
+         -------------------------------------------------------------------- */
+      function updateScrollTelemetry() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+        const pctStr = String(pct).padStart(2, "0") + "%";
+
+        if (progressBar) progressBar.style.width = pct + "%";
+        if (topbarPct) topbarPct.textContent = pctStr + " READ";
+        if (railProgress) railProgress.textContent = pctStr;
+
+        let activeId = sections[0]?.id || "";
+        const offset = 130;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= offset) {
+            activeId = sec.id;
+          }
+        }
+        tocLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.dataset.section === activeId);
+        });
+      }
+
+      window.addEventListener("scroll", updateScrollTelemetry, { passive: true });
+      window.addEventListener("resize", updateScrollTelemetry, { passive: true });
+      updateScrollTelemetry();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEN421 · M10 — Cloud Automation | NEXUS Study Core</title>
+  <meta name="description" content="Complete exam study notes for SEN421 Cloud Architecture and Services Module 10: Cloud Automation (Slides 01/47–47/47). Istanbul Aydın University, Dept. of Computer Engineering." />
+
+  <!-- Distinctive Editorial & Technical Typefaces: Syne, IBM Plex Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Inline SVG Orbital Crosshair Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2307080A'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23ECE9E2' stroke-width='1.5'/><line x1='16' y1='2' x2='16' y2='30' stroke='%23646B78' stroke-width='1'/><line x1='2' y1='16' x2='30' y2='16' stroke='%23646B78' stroke-width='1'/><rect x='13.5' y='13.5' width='5' height='5' fill='%23FF4D00'/></svg>" />
+
+  <!-- Instant Anti-FOUC Theme & Highlight Hydration -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("nexus-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+        if (localStorage.getItem("nexus-highlights") === "off") {
+          document.documentElement.classList.add("hl-off");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       NEXUS STUDY CORE — SEN421 // MODULE 10: CLOUD AUTOMATION
+       Art Direction: Orbital Flight-Manual Brutalism
+       Zero gradients · Zero glassmorphism · Zero drop shadows · Strict 0px radii
+       ========================================================================== */
+
+    :root {
+      /* Orbital Night Deck (Default) */
+      --void: #07080a;
+      --hull: #0f1115;
+      --hull-elevated: #15181f;
+      --ink: #ece9e2;
+      --ink-secondary: #9aa0ac;
+      --ink-dim: #646b78;
+      --rule: #232730;
+      --rule-strong: #3d4454;
+
+      /* Aerospace Signal & Crimson Accents */
+      --signal: #ff4d00;
+      --on-signal: #07080a;
+      --titanium: #c8bfa8;
+      --crimson: #be123c;
+      --crimson-hover: #e11d48;
+      --on-crimson: #ffffff;
+
+      /* Single Borderless Yellow Keyword Highlight */
+      --hl-bg: rgba(250, 204, 21, 0.22);
+      --hl-ink: #fef08a;
+
+      /* Typography — Strictly Syne, IBM Plex Sans, IBM Plex Mono */
+      --font-display: "Syne", sans-serif;
+      --font-body: "IBM Plex Sans", sans-serif;
+      --font-mono: "IBM Plex Mono", monospace;
+
+      --rail-width: 288px;
+      --topbar-height: 54px;
+      --ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      /* Lunar Daylight Flight Manual */
+      --void: #eae6dc;
+      --hull: #e1ddd2;
+      --hull-elevated: #d6d1c4;
+      --ink: #111317;
+      --ink-secondary: #414650;
+      --ink-dim: #6b707a;
+      --rule: #c2bcb1;
+      --rule-strong: #111317;
+
+      --signal: #d43800;
+      --on-signal: #faf8f2;
+      --titanium: #6e6146;
+      --crimson: #9f1239;
+      --crimson-hover: #be123c;
+      --on-crimson: #ffffff;
+
+      --hl-bg: #fde047;
+      --hl-ink: #111317;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--void);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--void);
+      color: var(--ink);
+      line-height: 1.62;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    ::selection {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: -2px;
+    }
+
+    /* ==========================================================================
+       SINGLE BORDERLESS YELLOW KEYWORD HIGHLIGHTER (.hl)
+       ========================================================================== */
+    .hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      padding: 0.04em 0.28em;
+      margin: 0 0.02em;
+      border: none;
+      border-bottom: none;
+      border-radius: 0;
+      font-weight: 600;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    html.hl-off .hl {
+      background-color: transparent !important;
+      color: inherit !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-bottom: none !important;
+      font-weight: inherit !important;
+    }
+
+    /* Inline Technical Code Token */
+    .code-tok {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      padding: 0.08em 0.36em;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       APP SHELL: LEFT INSTRUMENT RAIL + MAIN STUDY STREAM
+       ========================================================================== */
+    .app-layout {
+      display: grid;
+      grid-template-columns: var(--rail-width) minmax(0, 1fr);
+      min-height: 100vh;
+      transition: grid-template-columns 0.2s var(--ease-mech);
+    }
+
+    body.rail-collapsed .app-layout {
+      grid-template-columns: 0px minmax(0, 1fr);
+    }
+
+    .left-rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background-color: var(--hull);
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 90;
+      transition: transform 0.2s var(--ease-mech), opacity 0.15s ease;
+    }
+
+    body.rail-collapsed .left-rail {
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+      border-right: none;
+    }
+
+    .rail-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: var(--topbar-height);
+      flex-shrink: 0;
+    }
+
+    .hub-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+    }
+
+    .hub-back:hover {
+      color: var(--signal);
+    }
+
+    .rail-close-mobile {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    /* Course Dossier Block */
+    .rail-course {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      border-left: 3px solid var(--signal);
+      flex-shrink: 0;
+    }
+
+    .rail-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .rail-code {
+      color: var(--signal);
+      font-weight: 600;
+    }
+
+    .rail-week {
+      color: var(--titanium);
+    }
+
+    .rail-course-title {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .rail-course-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-dim);
+      margin-top: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Pinned Crimson Final Exam Shortcut */
+    .rail-final-wrap {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--hull-elevated);
+      flex-shrink: 0;
+    }
+
+    .rail-final-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+      border: 1px solid var(--crimson);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .rail-final-link:hover {
+      background-color: var(--crimson-hover);
+      border-color: var(--crimson-hover);
+    }
+
+    .rail-final-badge {
+      padding: 1px 5px;
+      background-color: var(--void);
+      color: var(--ink);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      margin-right: 6px;
+    }
+
+    /* Controls Cluster inside Left Menu */
+    .rail-controls {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .rail-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .control-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.07em;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .control-btn:hover {
+      border-color: var(--ink);
+      background-color: var(--hull-elevated);
+    }
+
+    .control-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .keycap {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--rule-strong);
+      font-size: 0.63rem;
+      color: var(--titanium);
+      flex-shrink: 0;
+    }
+
+    .state-pill {
+      padding: 2px 6px;
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-secondary);
+    }
+
+    .control-btn[aria-pressed="true"] .state-pill-hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      border-color: transparent;
+    }
+
+    /* Rail Switcher Tabs (OUTLINE / MODULES (9)) */
+    .rail-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      flex-shrink: 0;
+    }
+
+    .rail-tab-btn {
+      padding: 10px 8px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      color: var(--ink-dim);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .rail-tab-btn:first-child {
+      border-right: 1px solid var(--rule);
+    }
+
+    .rail-tab-btn:hover {
+      color: var(--ink);
+      background-color: var(--hull);
+    }
+
+    .rail-tab-btn.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--signal);
+      background-color: var(--hull);
+    }
+
+    .rail-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rail-panel.is-hidden {
+      display: none;
+    }
+
+    /* TOC Index in Left Rail */
+    .rail-nav {
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rail-nav .rail-section-label {
+      padding: 0 6px 6px;
+    }
+
+    .toc-link {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+      padding: 6px 8px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.77rem;
+      line-height: 1.28;
+      border-left: 2px solid transparent;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .toc-link:hover {
+      background-color: var(--void);
+      color: var(--ink);
+    }
+
+    .toc-link.is-active {
+      background-color: var(--void);
+      color: var(--ink);
+      border-left-color: var(--signal);
+      font-weight: 600;
+    }
+
+    .toc-slide {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc-link.is-active .toc-slide {
+      color: var(--signal);
+    }
+
+    /* Modules Directory List */
+    .mod-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mod-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 10px;
+      background-color: var(--void);
+      border: 1px solid var(--rule);
+      text-decoration: none;
+      color: var(--ink-secondary);
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .mod-link:hover {
+      border-color: var(--rule-strong);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-current {
+      border-color: var(--signal);
+      border-left: 3px solid var(--signal);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-crimson {
+      border-color: var(--crimson);
+      border-left: 3px solid var(--crimson);
+    }
+
+    .mod-link.is-crimson:hover {
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+    }
+
+    .mod-link.is-crimson:hover .mod-name,
+    .mod-link.is-crimson:hover .mod-badge,
+    .mod-link.is-crimson:hover .mod-slides {
+      color: var(--on-crimson);
+    }
+
+    .mod-link-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+    }
+
+    .mod-badge {
+      color: var(--titanium);
+      font-weight: 600;
+    }
+
+    .mod-link.is-current .mod-badge {
+      color: var(--signal);
+    }
+
+    .mod-link.is-crimson .mod-badge {
+      color: var(--crimson-hover);
+    }
+
+    .mod-slides {
+      color: var(--ink-dim);
+    }
+
+    .mod-name {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    /* Fast Exam Cheat Ledger in Left Rail */
+    .rail-cheat {
+      margin-top: auto;
+      padding: 14px 18px;
+      border-top: 1px solid var(--rule);
+      background-color: var(--void);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cheat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+    }
+
+    .cheat-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cheat-key {
+      color: var(--titanium);
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 0.61rem;
+      letter-spacing: 0.08em;
+    }
+
+    .cheat-val {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rail-footer {
+      padding: 11px 18px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.07em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       TOP STICKY TELEMETRY BAR
+       ========================================================================== */
+    .main-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      height: var(--topbar-height);
+      background-color: var(--void);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 clamp(16px, 3vw, 40px);
+    }
+
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      pointer-events: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--signal);
+      transition: width 0.08s linear;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .rail-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 10px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rail-toggle-btn:hover {
+      background-color: var(--ink);
+      color: var(--void);
+      border-color: var(--ink);
+    }
+
+    .breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb strong {
+      color: var(--signal);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-secondary);
+    }
+
+    .status-square {
+      width: 6px;
+      height: 6px;
+      background-color: var(--signal);
+      display: inline-block;
+    }
+
+    .rail-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(7, 8, 10, 0.74);
+      z-index: 85;
+    }
+
+    /* ==========================================================================
+       CONTENT STREAM & STRUCTURAL PRIMITIVES
+       ========================================================================== */
+    .study-stream {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 48px) clamp(16px, 3.5vw, 44px) 96px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(44px, 5.5vw, 68px);
+    }
+
+    .part-block {
+      scroll-margin-top: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding-top: 10px;
+      padding-bottom: 14px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .part-header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .part-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+    }
+
+    .part-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .part-slides {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial Masthead Hero */
+    .dossier-hero {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(24px, 3.5vw, 38px) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.95fr);
+      gap: 28px;
+      align-items: end;
+    }
+
+    .hero-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--titanium);
+      margin-bottom: 14px;
+    }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      background-color: var(--ink);
+      color: var(--void);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      white-space: nowrap;
+    }
+
+    .slide-tag-signal {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .dossier-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .dossier-meta {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .dossier-meta strong {
+      color: var(--ink);
+    }
+
+    /* Machined 12px 45-degree Chamfered Monolith Box */
+    .monolith-box {
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      padding: 18px 20px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .monolith-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.13em;
+      color: var(--signal);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .monolith-body {
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .monolith-body strong {
+      color: var(--ink);
+    }
+
+    /* Slide Plate Card (Flat Matte, Sharp Hairlines) */
+    .slide-plate {
+      border: 1px solid var(--rule);
+      background-color: var(--void);
+      padding: clamp(20px, 2.8vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .slide-plate-accent {
+      border-top: 2px solid var(--signal);
+    }
+
+    .plate-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .plate-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 1.9vw, 1.38rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .tag-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .plate-copy {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .plate-copy strong {
+      color: var(--ink);
+    }
+
+    /* Driving Question Strip */
+    .driving-q {
+      padding: 13px 18px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .driving-q em {
+      color: var(--ink-secondary);
+    }
+
+    /* Hairline Grids (1px structural grid, zero rounded cards) */
+    .hairline-grid {
+      display: grid;
+      gap: 1px;
+      background-color: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+
+    .grid-cell {
+      background-color: var(--void);
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .grid-cell-hull {
+      background-color: var(--hull);
+    }
+
+    .grid-cell-signal {
+      background-color: var(--hull-elevated);
+      border-top: 2px solid var(--signal);
+    }
+
+    .cell-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--signal);
+      text-transform: uppercase;
+    }
+
+    .cell-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .cell-big {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .cell-body {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      line-height: 1.54;
+    }
+
+    .cell-body strong {
+      color: var(--ink);
+    }
+
+    .cell-mono {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--titanium);
+      line-height: 1.5;
+    }
+
+    /* Rule Banners */
+    .rule-banner {
+      padding: 14px 18px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--signal);
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .rule-banner strong {
+      color: var(--ink);
+    }
+
+    .rule-banner-strong {
+      background-color: var(--hull-elevated);
+      border-color: var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      color: var(--ink);
+    }
+
+    .rule-tag {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+      text-transform: uppercase;
+      margin-right: 8px;
+    }
+
+    /* Clean Bullet & Numbered Lists */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .clean-list li {
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.56;
+    }
+
+    .clean-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--signal);
+      font-family: var(--font-mono);
+    }
+
+    .clean-list strong {
+      color: var(--ink);
+    }
+
+    .num-list {
+      list-style: none;
+      border: 1px solid var(--rule);
+      background-color: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .num-list li {
+      background-color: var(--void);
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+    }
+
+    .num-list strong {
+      color: var(--ink);
+    }
+
+    .num-idx {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--signal);
+    }
+
+    /* Pair Ledger (Slide 27 Exercise) */
+    .pair-ledger {
+      border: 1px solid var(--rule);
+      background-color: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .pair-row {
+      background-color: var(--void);
+      padding: 13px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 18px;
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+    }
+
+    .pair-row strong {
+      color: var(--ink);
+    }
+
+    .pair-verdict {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--hull);
+      color: var(--ink);
+    }
+
+    /* Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule-strong);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.84rem;
+    }
+
+    .data-table thead {
+      background-color: var(--hull);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .data-table th {
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--titanium);
+    }
+
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-secondary);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover {
+      background-color: var(--hull);
+    }
+
+    .data-table td strong,
+    .data-table td:first-child {
+      color: var(--ink);
+    }
+
+    .data-table .mono {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Dark Terminal / Code Plate */
+    .terminal-plate {
+      border: 1px solid var(--rule-strong);
+      background-color: #07080a;
+      color: #ece9e2;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    .terminal-head {
+      padding: 7px 14px;
+      background-color: #15181f;
+      border-bottom: 1px solid #232730;
+      font-size: 0.67rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #c8bfa8;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .terminal-body {
+      padding: 14px 16px;
+    }
+
+    .t-acc { color: #ff4d00; font-weight: 600; }
+    .t-hl { color: #fef08a; font-weight: 600; }
+    .t-tit { color: #c8bfa8; }
+    .t-dim { color: #9aa0ac; }
+
+    /* Architectural Diagram Plates */
+    .diagram-frame {
+      background-color: var(--hull);
+      border: 1px solid var(--rule);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .diagram-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Splits */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .split-7-5 {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Colophon Footer */
+    .page-colophon {
+      margin-top: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-strong);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+    }
+
+    .colophon-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .colophon-links a {
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--rule-strong);
+      padding: 6px 12px;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .colophon-links a:hover {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .app-layout,
+      body.rail-collapsed .app-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .left-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(304px, 88vw);
+        transform: translateX(-100%);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      body.rail-open-mobile .left-rail {
+        transform: translateX(0);
+      }
+
+      body.rail-open-mobile .rail-backdrop {
+        display: block;
+      }
+
+      .rail-close-mobile {
+        display: inline-block;
+      }
+
+      .dossier-hero,
+      .split-7-5 {
+        grid-template-columns: 1fr;
+      }
+
+      .cols-5,
+      .cols-6,
+      .cols-7 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .split-2,
+      .cols-2,
+      .cols-3,
+      .cols-4,
+      .cols-5,
+      .cols-6,
+      .cols-7 {
+        grid-template-columns: 1fr;
+      }
+
+      .code-tok {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .topbar-right .hide-sm {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="rail-backdrop" id="rail-backdrop" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <!-- =====================================================================
+         LEFT INSTRUMENT RAIL (Navigation + Controls + 2-Tab Switcher)
+         ===================================================================== -->
+    <aside class="left-rail" id="left-rail" aria-label="Course navigation and study controls">
+      <div class="rail-header">
+        <a href="https://imd64.github.io/" class="hub-back" title="Return to NEXUS Hub">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <line x1="0" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <rect x="9.5" y="9.5" width="5" height="5" fill="var(--signal)" />
+          </svg>
+          <span>NEXUS HUB</span>
+        </a>
+        <button type="button" class="rail-close-mobile" id="rail-close-mobile" aria-label="Close navigation menu">CLOSE</button>
+      </div>
+
+      <!-- Course Dossier Block -->
+      <div class="rail-course">
+        <div class="rail-code-row">
+          <span class="rail-code">SEN421</span>
+          <span class="rail-week">MODULE 10 · 47 SLIDES</span>
+        </div>
+        <div class="rail-course-title">Cloud Automation</div>
+        <div class="rail-course-sub">WEST 2E CH. 10 · CV0-004</div>
+      </div>
+
+      <!-- Pinned Crimson Final Exam Shortcut -->
+      <div class="rail-final-wrap">
+        <a href="../Exam/final.html" class="rail-final-link">
+          <span><span class="rail-final-badge">FINAL</span>Final Exam Roadmap</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Instrument Controls -->
+      <div class="rail-controls">
+        <div class="rail-section-label">INSTRUMENT CONTROLS</div>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="hl-toggle"
+          aria-pressed="true"
+          title="Toggle yellow keyword highlights (Shortcut: H)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">H</span>
+            <span>HIGHLIGHTS</span>
+          </span>
+          <span class="state-pill state-pill-hl" id="hl-state">ON</span>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="theme-toggle"
+          title="Toggle Night Deck / Day Manual theme (Shortcut: T)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">T</span>
+            <span>THEME</span>
+          </span>
+          <span class="state-pill" id="theme-state">NIGHT</span>
+        </button>
+      </div>
+
+      <!-- Two-Tab Switcher: OUTLINE / MODULES (9) -->
+      <div class="rail-tabs" role="tablist" aria-label="Sidebar views">
+        <button type="button" class="rail-tab-btn is-active" id="tab-btn-outline" role="tab" aria-selected="true" aria-controls="panel-outline">OUTLINE</button>
+        <button type="button" class="rail-tab-btn" id="tab-btn-modules" role="tab" aria-selected="false" aria-controls="panel-modules">MODULES (9)</button>
+      </div>
+
+      <!-- TAB 1: OUTLINE + FAST EXAM CHEAT LEDGER -->
+      <div class="rail-panel" id="panel-outline" role="tabpanel" aria-labelledby="tab-btn-outline">
+        <nav class="rail-nav" aria-label="Module 10 outline">
+          <div class="rail-section-label">MODULE 10 INDEX (47 SLIDES)</div>
+          <a href="#overview" class="toc-link is-active" data-section="overview">
+            <span class="toc-slide">01–02</span>
+            <span>0. Title &amp; Plan</span>
+          </a>
+          <a href="#part-1" class="toc-link" data-section="part-1">
+            <span class="toc-slide">03–07</span>
+            <span>1. Why Automate?</span>
+          </a>
+          <a href="#part-2" class="toc-link" data-section="part-2">
+            <span class="toc-slide">08–11</span>
+            <span>2. Scripts &amp; Formats</span>
+          </a>
+          <a href="#part-3" class="toc-link" data-section="part-3">
+            <span class="toc-slide">12–22</span>
+            <span>3. Infrastructure as Code</span>
+          </a>
+          <a href="#part-4" class="toc-link" data-section="part-4">
+            <span class="toc-slide">23–27</span>
+            <span>4. Configuring Machines</span>
+          </a>
+          <a href="#part-5" class="toc-link" data-section="part-5">
+            <span class="toc-slide">28–33</span>
+            <span>5. Git &amp; CI/CD Pipelines</span>
+          </a>
+          <a href="#part-6" class="toc-link" data-section="part-6">
+            <span class="toc-slide">34–37</span>
+            <span>6. React to Events</span>
+          </a>
+          <a href="#part-7" class="toc-link" data-section="part-7">
+            <span class="toc-slide">38–42</span>
+            <span>7. Guardrails &amp; Outages</span>
+          </a>
+          <a href="#part-8" class="toc-link" data-section="part-8">
+            <span class="toc-slide">43–47</span>
+            <span>8. Wrap-Up &amp; Glossary</span>
+          </a>
+        </nav>
+
+        <div class="rail-cheat">
+          <div class="rail-section-label">FAST EXAM CHEAT LEDGER</div>
+          <div class="cheat-row"><span class="cheat-key">Idempotent</span><span class="cheat-val">running 2× = running 1×</span></div>
+          <div class="cheat-row"><span class="cheat-key">IaC Flow</span><span class="cheat-val">Write → Plan → Review → Apply</span></div>
+          <div class="cheat-row"><span class="cheat-key">Plan Symbols</span><span class="cheat-val">+ add | ~ mod | - del | <span class="hl">-/+ replace!</span></span></div>
+          <div class="cheat-row"><span class="cheat-key">Drift Code</span><span class="cheat-val">tofu plan -detailed-exitcode → <span class="hl">2</span></span></div>
+          <div class="cheat-row"><span class="cheat-key">Config</span><span class="cheat-val">Packer (pre) | cloud-init (boot) | Ansible (live)</span></div>
+          <div class="cheat-row"><span class="cheat-key">Guardrails</span><span class="cheat-val">prevent_destroy, OIDC temp creds, staged</span></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: COMPLETE COURSE DIRECTORY (9 MODULES + EXAM HUBS) -->
+      <div class="rail-panel is-hidden" id="panel-modules" role="tabpanel" aria-labelledby="tab-btn-modules">
+        <div class="mod-list">
+          <div class="rail-section-label">SEN421 COURSE DIRECTORY</div>
+          <a href="../index.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">PORTAL</span><span class="mod-slides">HUB</span></div>
+            <div class="mod-name">Master Study Portal</div>
+          </a>
+          <a href="../Exam/final.html" class="mod-link is-crimson">
+            <div class="mod-link-top"><span class="mod-badge">FINAL EXAM</span><span class="mod-slides">380 SLIDES</span></div>
+            <div class="mod-name">Final Exam Roadmap &amp; Vault</div>
+          </a>
+          <a href="../Exam/midterm.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">REVISION</span><span class="mod-slides">42 Qs</span></div>
+            <div class="mod-name">42 Midterm Scenarios</div>
+          </a>
+          <a href="1_2.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M1 &amp; 2</span><span class="mod-slides">53 Slides</span></div>
+            <div class="mod-name">Cloud Computing &amp; Virtual Hardware</div>
+          </a>
+          <a href="3.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M3</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Migration to the Cloud</div>
+          </a>
+          <a href="4.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M4</span><span class="mod-slides">34 Slides</span></div>
+            <div class="mod-name">Cloud Networking</div>
+          </a>
+          <a href="5.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M5</span><span class="mod-slides">42 Slides</span></div>
+            <div class="mod-name">Cloud Connectivity &amp; Troubleshooting</div>
+          </a>
+          <a href="6.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M6</span><span class="mod-slides">38 Slides</span></div>
+            <div class="mod-name">Securing Cloud Resources</div>
+          </a>
+          <a href="7.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M7</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Identity &amp; Access Management</div>
+          </a>
+          <a href="8.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M8</span><span class="mod-slides">43 Slides</span></div>
+            <div class="mod-name">Cloud Storage</div>
+          </a>
+          <a href="9.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M9</span><span class="mod-slides">49 Slides</span></div>
+            <div class="mod-name">Managing Cloud Performance</div>
+          </a>
+          <a href="10.html" class="mod-link is-current" aria-current="page">
+            <div class="mod-link-top"><span class="mod-badge">M10</span><span class="mod-slides">ACTIVE · 47</span></div>
+            <div class="mod-name">Cloud Automation</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        <span>[T] THEME · [H] HL</span>
+        <span id="rail-progress">00%</span>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         MAIN STUDY STREAM
+         ===================================================================== -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="rail-toggle-btn" id="rail-toggle" aria-expanded="true" aria-controls="left-rail">
+            <span aria-hidden="true">☰</span>
+            <span>MENU</span>
+          </button>
+          <div class="breadcrumb">
+            SEN421 <strong>//</strong> MODULE 10: CLOUD AUTOMATION
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="status-indicator hide-sm">
+            <span class="status-square" aria-hidden="true"></span>
+            <span>47 SLIDES INDEXED</span>
+          </span>
+          <span id="topbar-pct">00% READ</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </header>
+
+      <main class="study-stream">
+        <!-- ===================================================================
+             OVERVIEW: HERO MASTHEAD, OBJECTIVES & 7-STEP PLAN (Slides 1–2)
+             =================================================================== -->
+        <section id="overview" class="part-block">
+          <div class="dossier-hero">
+            <div>
+              <div class="hero-kicker">
+                <span class="slide-tag">SLIDE 01/47</span>
+                <span class="slide-tag">SLIDE 02/47</span>
+                <span>ISTANBUL AYDIN UNIVERSITY · COMPUTER ENGINEERING</span>
+              </div>
+
+              <h1 class="dossier-title">Cloud Automation</h1>
+
+              <p class="dossier-meta">
+                <strong>Instructor:</strong> Dr. Hazm Talab · <strong>Semester:</strong> Fall Semester<br />
+                <strong>Reading:</strong> West, J. <em>CompTIA Cloud+ Guide to Cloud Computing</em>, 2nd ed., Cengage, <span class="hl">Module 10</span>.
+              </p>
+            </div>
+
+            <div class="monolith-box">
+              <span class="monolith-label">SLIDE 02/47 // BY THE END OF TODAY YOU CAN</span>
+              <ul class="clean-list">
+                <li>Explain why automation must be <span class="hl">idempotent</span>;</li>
+                <li>Run an <span class="hl">infrastructure-as-code plan</span>, read it, and <span class="hl">spot a dangerous change</span>;</li>
+                <li>Design a change path that is reviewed, recorded, and limited in damage.</li>
+              </ul>
+            </div>
+          </div>
+
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h2 class="plate-title">Seven Steps, One Online Shop</h2>
+              <span class="slide-tag">SLIDE 02/47</span>
+            </div>
+
+            <div class="hairline-grid cols-7">
+              <div class="grid-cell"><div class="cell-kicker">01</div><div class="cell-title">Why automate</div><p class="cell-body">Why not just click?</p></div>
+              <div class="grid-cell"><div class="cell-kicker">02</div><div class="cell-title">Scripts</div><p class="cell-body">Safe to repeat?</p></div>
+              <div class="grid-cell"><div class="cell-kicker">03</div><div class="cell-title">IaC</div><p class="cell-body">Describe, check, build?</p></div>
+              <div class="grid-cell"><div class="cell-kicker">04</div><div class="cell-title">Configure VMs</div><p class="cell-body">What runs inside?</p></div>
+              <div class="grid-cell"><div class="cell-kicker">05</div><div class="cell-title">Git &amp; pipelines</div><p class="cell-body">How changes reviewed?</p></div>
+              <div class="grid-cell"><div class="cell-kicker">06</div><div class="cell-title">React to events</div><p class="cell-body">Cloud reacts on its own?</p></div>
+              <div class="grid-cell grid-cell-signal"><div class="cell-kicker">07</div><div class="cell-title">Guardrails</div><p class="cell-body">Limit the damage?</p></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 1: WHY AUTOMATE? (Slides 3–7)
+             =================================================================== -->
+        <section id="part-1" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 01</span>
+              <h2 class="part-title">Why Automate?</h2>
+            </div>
+            <span class="part-slides">SLIDES 03/47 – 07/47</span>
+          </div>
+
+          <div class="driving-q">
+            <span><strong>Driving Question:</strong> <em>“The shop works. Why not keep building it by clicking?”</em></span>
+            <span class="slide-tag">SLIDE 03/47</span>
+          </div>
+
+          <!-- Slide 4/47: Shop Reference Architecture -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">The Shop We Will Automate (Reference Architecture)</h3>
+              <span class="slide-tag">SLIDE 04/47</span>
+            </div>
+            <div class="diagram-frame">
+              <div class="diagram-caption"><span>NETWORK SHOP · 10.20.0.0/16</span><span>LOAD BALANCER → WEB A/B → ORDERS DB</span></div>
+              <div class="hairline-grid cols-4">
+                <div class="grid-cell"><div class="cell-kicker">01 // EDGE</div><div class="cell-title">Customers</div><span class="cell-mono">Internet → LB</span></div>
+                <div class="grid-cell"><div class="cell-kicker">02 // ZONE A</div><div class="cell-title">Web Server A</div><span class="cell-mono">10.20.0.0/16 + FW</span></div>
+                <div class="grid-cell"><div class="cell-kicker">03 // ZONE B</div><div class="cell-title">Web Server B</div><span class="cell-mono">10.20.0.0/16 + FW</span></div>
+                <div class="grid-cell grid-cell-hull"><div class="cell-kicker">04 // DATA</div><div class="cell-title">Database: orders</div><span class="cell-mono">Stateful store</span></div>
+              </div>
+            </div>
+            <ul class="clean-list">
+              <li>Built by clicking, every setting is chosen by hand, screen after screen, in the exact right order.</li>
+              <li><strong>Today's question:</strong> How do we build it the same way every time, change it safely, and rebuild it automatically if a region is lost?</li>
+            </ul>
+          </article>
+
+          <!-- Slide 5/47: Clicking vs Recipe -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Clicking Is Cooking From Memory</h3>
+              <span class="slide-tag">SLIDE 05/47</span>
+            </div>
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">COOKING FROM MEMORY (= CONSOLE CLICKING)</div>
+                <ul class="clean-list">
+                  <li>Different result each time.</li>
+                  <li>Only the cook knows how (bus factor = 1).</li>
+                  <li>Mistakes are hard to find; 200 guests = 200× manual work.</li>
+                </ul>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">WRITTEN RECIPE (= AUTOMATION)</div>
+                <ul class="clean-list">
+                  <li><span class="hl">Same result every time</span>; anyone on the team can follow it.</li>
+                  <li>Compare what happened against the recipe.</li>
+                  <li>A machine executes it reliably.</li>
+                </ul>
+              </div>
+            </div>
+            <p class="plate-copy">The web console is fine for learning and exploring; anything repeated, reviewed, or rebuilt needs the written recipe.</p>
+          </article>
+
+          <!-- Slide 6/47: 0.99^n Reliability Decay SVG -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Manual Work Fails as It Grows (<span class="code-tok">0.99^n</span> Reliability Decay)</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 06/47</span>
+            </div>
+            <div class="split-7-5">
+              <div class="diagram-frame">
+                <div class="diagram-caption"><span>EACH MANUAL STEP 99% RIGHT</span><span>50 STEPS: 60% · 200 STEPS: 13%</span></div>
+                <svg viewBox="0 0 420 225" class="diagram-svg" role="img" aria-label="Reliability decay curve 0.99^n dropping to 60 percent at 50 steps and 13 percent at 200 steps">
+                  <line x1="50" y1="175" x2="380" y2="175" stroke="var(--ink)" stroke-width="1.5" />
+                  <line x1="50" y1="25" x2="50" y2="175" stroke="var(--ink)" stroke-width="1.5" />
+                  <line x1="50" y1="105" x2="370" y2="105" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 3" />
+                  <line x1="50" y1="35" x2="370" y2="35" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 3" />
+
+                  <text x="42" y="179" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">0</text>
+                  <text x="42" y="109" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">50%</text>
+                  <text x="42" y="39" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">100%</text>
+                  <text x="12" y="16" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--titanium)">CHANCE EVERY STEP IS RIGHT</text>
+
+                  <text x="50" y="191" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">0</text>
+                  <text x="130" y="191" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">50</text>
+                  <text x="210" y="191" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">100</text>
+                  <text x="290" y="191" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">150</text>
+                  <text x="370" y="191" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">200</text>
+                  <text x="210" y="211" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--titanium)">NUMBER OF MANUAL STEPS (99% EACH)</text>
+
+                  <path d="M 50 35 Q 90 67 130 91 T 210 123 T 290 144 T 370 157" fill="none" stroke="var(--signal)" stroke-width="3" />
+                  <circle cx="130" cy="91" r="4.5" fill="var(--titanium)" />
+                  <text x="142" y="84" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--titanium)">50 steps: 60%</text>
+                  <circle cx="370" cy="157" r="4.5" fill="var(--signal)" />
+                  <text x="370" y="136" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--signal)">200 steps: 13%</text>
+                </svg>
+              </div>
+              <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                <ul class="clean-list">
+                  <li><strong>Mistakes multiply:</strong> <span class="hl">50-step setup</span> ≈ <span class="hl">60%</span>; 200 steps ≈ <span class="hl">13%</span>.</li>
+                  <li><strong>Time explodes:</strong> 20 min × 200 servers ≈ <span class="hl">67 hours</span> per change.</li>
+                  <li><strong>Knowledge leaves:</strong> institutional memory walks out with the clicker.</li>
+                </ul>
+                <div class="rule-banner rule-banner-strong">
+                  Automation delivers <span class="hl">speed, consistency</span>, a <span class="hl">clear change record</span>, and <span class="hl">rebuild from scratch</span>.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 7/47: Every Click Is an API Request -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Every Click Is an API Request</h3>
+              <span class="slide-tag">SLIDE 07/47</span>
+            </div>
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell"><div class="cell-kicker">01 // CLIENTS</div><p class="cell-body">Web console · CLI · Code &amp; IaC tools</p></div>
+              <div class="grid-cell grid-cell-signal"><div class="cell-kicker">02 // GATEWAY</div><p class="cell-body"><strong>Provider's API</strong></p></div>
+              <div class="grid-cell"><div class="cell-kicker">03 // AUTH</div><p class="cell-body"><strong>IAM Check</strong> (who? may they?)</p></div>
+              <div class="grid-cell grid-cell-hull"><div class="cell-kicker">04 // RESULT</div><p class="cell-body">Cloud resources + <strong>Audit log</strong></p></div>
+            </div>
+            <p class="plate-copy">Anything you can click, you can automate; every API call is verified by IAM and recorded in the audit log (AWS, Azure, and GCP work identically).</p>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 2: SCRIPTS & AUTOMATION FILE FORMATS (Slides 8–11)
+             =================================================================== -->
+        <section id="part-2" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 02</span>
+              <h2 class="part-title">Scripts &amp; Automation File Formats</h2>
+            </div>
+            <span class="part-slides">SLIDES 08/47 – 11/47</span>
+          </div>
+
+          <div class="driving-q">
+            <span><strong>Driving Question:</strong> <em>“We write the clicks down as commands. What can go wrong?”</em></span>
+            <span class="slide-tag">SLIDE 08/47</span>
+          </div>
+
+          <!-- Slide 9/47 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">A Script Is the Clicks Written as Steps</h3>
+              <span class="slide-tag">SLIDE 09/47</span>
+            </div>
+            <div class="terminal-plate">
+              <div class="terminal-head"><span>BASH SCRIPT EXAMPLE</span><span>GOOD FOR REPORTS / ONE-OFFS</span></div>
+              <div class="terminal-body">
+<pre>#!/usr/bin/env bash
+<span class="t-acc">set -euo pipefail</span>  <span class="t-dim"># 1. stop immediately at any error</span>
+
+aws ec2 run-instances \
+  --image-id <span class="t-hl">ami-0123456789abcdef0</span> \
+  --instance-type <span class="t-hl">t3.small</span> \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=web}]'</pre>
+              </div>
+            </div>
+            <p class="plate-copy">A <span class="hl">script</span> (Bash, PowerShell, Python) is good for read-only reports and one-off tasks, but risky as the sole record of production.</p>
+          </article>
+
+          <!-- Slides 10/47 & 11/47 -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Run It Twice: <span class="hl">Idempotent</span> or Not?</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 10/47</span>
+            </div>
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">DEFINITION</span>
+              An operation is <span class="hl">idempotent</span> if running it again has the <span class="hl">exact same effect</span> as running it once.
+            </div>
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">IMPERATIVE STEP · RUN TWICE</div>
+                <p class="cell-mono">“create a server” → [web #1] [web #2] → <strong>WRONG!</strong></p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">DECLARATIVE GOAL · RUN TWICE</div>
+                <p class="cell-mono">“exactly one server web” → [web (only 1)] → <strong>RIGHT!</strong></p>
+              </div>
+            </div>
+            <p class="cell-body">Describe the <span class="hl">desired goal</span>, not <span class="hl">blind steps</span>.</p>
+          </article>
+
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Automation Files: JSON, YAML &amp; HCL</h3>
+              <span class="slide-tag">SLIDE 11/47</span>
+            </div>
+            <div class="split-2">
+              <div class="terminal-plate">
+                <div class="terminal-head"><span>JSON</span><span>APIs &amp; IAM POLICIES</span></div>
+                <div class="terminal-body">
+<pre>{
+  <span class="t-tit">"name"</span>: <span class="t-hl">"web"</span>,
+  <span class="t-tit">"size"</span>: <span class="t-hl">"t3.small"</span>,
+  <span class="t-tit">"ports"</span>: [80, 443]
+}</pre>
+                </div>
+              </div>
+              <div class="terminal-plate">
+                <div class="terminal-head"><span>YAML</span><span>CLOUD-INIT, ANSIBLE, GITHUB</span></div>
+                <div class="terminal-body">
+<pre><span class="t-tit">name:</span> <span class="t-hl">web</span>
+<span class="t-tit">size:</span> <span class="t-hl">t3.small</span>
+<span class="t-tit">ports:</span>
+  - 80
+  - 443</pre>
+                </div>
+              </div>
+            </div>
+            <p class="cell-body">YAML uses indentation: <span class="hl">spaces only</span> — <span class="hl">NEVER tabs</span>. HCL is used by OpenTofu (Part 3).</p>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 3: INFRASTRUCTURE AS CODE (Slides 12–22)
+             =================================================================== -->
+        <section id="part-3" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 03</span>
+              <h2 class="part-title">Infrastructure as Code (IaC)</h2>
+            </div>
+            <span class="part-slides">SLIDES 12/47 – 22/47</span>
+          </div>
+
+          <div class="driving-q">
+            <span><strong>Driving Question:</strong> <em>“We describe the goal in a file. How does a tool build it safely?”</em></span>
+            <span class="slide-tag">SLIDE 12/47</span>
+          </div>
+
+          <!-- Slide 13/47 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Describe the Goal; the Tool Finds the Steps</h3>
+              <span class="slide-tag">SLIDE 13/47</span>
+            </div>
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell"><div class="cell-kicker">01</div><p class="cell-body">Goal (in file)</p></div>
+              <div class="grid-cell"><div class="cell-kicker">02</div><p class="cell-body">Current Cloud State</p></div>
+              <div class="grid-cell"><div class="cell-kicker">03</div><p class="cell-body">Tool Compares Diff</p></div>
+              <div class="grid-cell grid-cell-signal"><div class="cell-kicker">04</div><p class="cell-body">Minimal Steps (+1, ~0)</p></div>
+            </div>
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell"><div class="cell-kicker"><span class="hl">IMPERATIVE</span> (SAY HOW)</div><p class="cell-body">Telling a taxi driver every turn. (Scripts)</p></div>
+              <div class="grid-cell grid-cell-hull"><div class="cell-kicker"><span class="hl">DECLARATIVE</span> (SAY WHAT)</div><p class="cell-body">Giving the destination address. (<span class="hl">IaC</span>)</p></div>
+            </div>
+          </article>
+
+          <!-- Slides 14/47 & 15/47 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">The Shop as Code (HCL &amp; Implicit Dependency Order)</h3>
+              <span class="slide-tag">SLIDE 14/47</span>
+            </div>
+            <div class="split-7-5">
+              <div class="terminal-plate">
+                <div class="terminal-head"><span>OPENTOFU HCL</span><span>REFERENCES SET ORDER</span></div>
+                <div class="terminal-body">
+<pre>resource "aws_vpc" "shop" {
+  cidr_block = "10.20.0.0/16"
+}
+resource "aws_subnet" "web" {
+  vpc_id     = <span class="t-hl">aws_vpc.shop.id</span>
+  cidr_block = "10.20.1.0/24"
+}
+resource "aws_instance" "web" {
+  ami           = "ami-0123456789abcdef0"
+  instance_type = "t3.small"
+  subnet_id     = <span class="t-hl">aws_subnet.web.id</span>
+}</pre>
+                </div>
+              </div>
+              <div class="hairline-grid" style="grid-template-columns: 1fr;">
+                <div class="grid-cell"><div class="cell-kicker">01 · BUILT FIRST</div><div class="cell-title">network shop</div></div>
+                <div class="grid-cell"><div class="cell-kicker">02 · DEPENDS ON VPC</div><div class="cell-title">subnet web</div></div>
+                <div class="grid-cell grid-cell-hull"><div class="cell-kicker">03 · DEPENDS ON SUBNET</div><div class="cell-title">server web</div></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">The Workflow: Write, Plan, Review, Apply</h3>
+              <span class="slide-tag">SLIDE 15/47</span>
+            </div>
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell"><div class="cell-kicker">01 // WRITE</div><p class="cell-mono">tofu validate</p></div>
+              <div class="grid-cell"><div class="cell-kicker">02 // PLAN</div><p class="cell-mono">tofu plan</p></div>
+              <div class="grid-cell"><div class="cell-kicker">03 // REVIEW</div><p class="cell-mono">pull request</p></div>
+              <div class="grid-cell grid-cell-signal"><div class="cell-kicker">04 // APPLY</div><p class="cell-mono">tofu apply</p></div>
+            </div>
+            <p class="plate-copy"><span class="hl">The plan changes nothing</span> — only <span class="code-tok">apply</span> mutates the cloud after review. Run <span class="code-tok">tofu init</span> once per folder to download providers.</p>
+          </article>
+
+          <!-- Slide 16/47: Local Lab -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Lab: Plan and Apply Without a Cloud Account</h3>
+              <span class="slide-tag">SLIDE 16/47</span>
+            </div>
+            <div class="split-2">
+              <div class="terminal-plate">
+                <div class="terminal-head"><span>main.tf (LOCAL PROVIDER)</span></div>
+                <div class="terminal-body">
+<pre>resource "local_file" "motd" {
+  filename = "${path.module}/motd.txt"
+  content  = "Welcome to the shop\n"
+}</pre>
+                </div>
+              </div>
+              <div class="terminal-plate">
+                <div class="terminal-head"><span>IDEMPOTENT RUN</span></div>
+                <div class="terminal-body">
+<pre>$ tofu init
+$ tofu plan -out=lab.tfplan
+  <span class="t-hl">Plan: 1 to add, 0 to change, 0 to destroy.</span>
+$ tofu apply lab.tfplan
+$ tofu plan
+  <span class="t-hl">No changes.</span> <span class="t-dim">← Idempotent!</span></pre>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slides 17/47 & 18/47: Plan Symbols & prevent_destroy -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Reading a Plan &amp; Blocking Destructive Replacement (<span class="code-tok">prevent_destroy</span>)</h3>
+              <div class="tag-group">
+                <span class="slide-tag">SLIDE 17/47</span>
+                <span class="slide-tag slide-tag-signal">SLIDE 18/47</span>
+              </div>
+            </div>
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell"><div class="cell-big">+</div><div class="cell-kicker">CREATE</div></div>
+              <div class="grid-cell"><div class="cell-big">~</div><div class="cell-kicker">CHANGE IN PLACE</div></div>
+              <div class="grid-cell"><div class="cell-big">-</div><div class="cell-kicker">DESTROY</div></div>
+              <div class="grid-cell grid-cell-signal"><div class="cell-big">-/+</div><div class="cell-kicker">DESTROY, THEN CREATE</div></div>
+            </div>
+            <div class="split-2">
+              <div class="terminal-plate">
+                <div class="terminal-head"><span>DANGEROUS PLAN (DB ENCRYPTION TOGGLE)</span></div>
+                <div class="terminal-body">
+<pre><span class="t-acc">-/+ resource "aws_db_instance" "orders"</span> {
+  ~ storage_encrypted = false -&gt; true <span class="t-hl"># forces replacement</span>
+}
+<span class="t-acc">Plan: 1 to add, 0 to change, 1 to destroy.</span></pre>
+                </div>
+              </div>
+              <div class="terminal-plate">
+                <div class="terminal-head"><span>GUARDRAIL ON CRITICAL RESOURCES</span></div>
+                <div class="terminal-body">
+<pre>lifecycle {
+  <span class="t-hl">prevent_destroy = true</span>
+}
+<span class="t-acc">Error: Instance cannot be destroyed</span></pre>
+                </div>
+              </div>
+            </div>
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">PLAN RULE</span>
+              Always read the <span class="hl">last line first</span>: <span class="hl">how many destroys?</span> Toggling encryption without <span class="code-tok">prevent_destroy</span> wipes production data.
+            </div>
+          </article>
+
+          <!-- Slides 19/47, 20/47, 21/47 & 22/47 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">State: The Tool's Memory</h3>
+                <span class="slide-tag">SLIDE 19/47</span>
+              </div>
+              <p class="cell-mono">Code (.tf) ↔ State (terraform.tfstate) ↔ Cloud</p>
+              <ul class="clean-list">
+                <li>Keep state <span class="hl">remotely</span> (encrypted bucket) and <span class="hl">locked</span> against concurrent applies.</li>
+                <li>State files can hold <strong>plaintext secrets</strong> — <span class="hl">NEVER commit</span> to Git!</li>
+              </ul>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title"><span class="hl">Drift</span> Detection (Exit Code 2)</h3>
+                <span class="slide-tag">SLIDE 20/47</span>
+              </div>
+              <div class="terminal-plate">
+                <div class="terminal-body">
+<pre>$ echo "edited by hand" &gt; motd.txt
+$ tofu plan -detailed-exitcode
+$ echo $? → <span class="t-acc">2</span> <span class="t-dim"># drift detected!</span></pre>
+                </div>
+              </div>
+              <p class="cell-body">Next <span class="code-tok">apply</span> overwrites manual console edits — copy emergency fixes into code immediately.</p>
+            </article>
+          </div>
+
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Reusable IaC <span class="hl">Modules</span></h3>
+                <span class="slide-tag">SLIDE 21/47</span>
+              </div>
+              <div class="terminal-plate">
+                <div class="terminal-body">
+<pre>module "network" {
+  source = "../modules/network"
+  cidr   = "10.20.0.0/16"
+}</pre>
+                </div>
+              </div>
+              <p class="cell-body">Same module builds test (<span class="code-tok">10.30.0.0/16</span>), prod (<span class="code-tok">10.20.0.0/16</span>), and DR — each with a <span class="hl">separate state file</span>.</p>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Major IaC Tools</h3>
+                <span class="slide-tag">SLIDE 22/47</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Tool</th><th>Scope</th><th>Language</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="hl">OpenTofu / Terraform</span></td><td>Multi-cloud</td><td class="mono">HCL</td></tr>
+                    <tr><td>AWS CloudFormation</td><td>AWS only</td><td class="mono">JSON / YAML</td></tr>
+                    <tr><td>Azure Bicep</td><td>Azure only</td><td class="mono">Bicep</td></tr>
+                    <tr><td>Pulumi</td><td>Multi-cloud</td><td class="mono">Python, TS, Go</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="cell-mono">OPENTOFU = OPEN-SOURCE FORK OF TERRAFORM (2023).</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 4: CONFIGURING MACHINES (Slides 23–27)
+             =================================================================== -->
+        <section id="part-4" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 04</span>
+              <h2 class="part-title">Configuring Machines</h2>
+            </div>
+            <span class="part-slides">SLIDES 23/47 – 27/47</span>
+          </div>
+
+          <div class="driving-q">
+            <span><strong>Driving Question:</strong> <em>“The server exists. Who installs and configures its software?”</em></span>
+            <span class="slide-tag">SLIDE 23/47</span>
+          </div>
+
+          <!-- Slides 24/47 & 25/47 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Three Moments to Configure a Machine</h3>
+              <span class="slide-tag">SLIDE 24/47</span>
+            </div>
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell"><div class="cell-kicker">BEFORE BOOT</div><div class="cell-title">Image Building (<span class="hl">Packer</span>)</div><p class="cell-body">Packages &amp; patches pre-baked into golden VM image.</p></div>
+              <div class="grid-cell grid-cell-hull"><div class="cell-kicker">AT FIRST BOOT</div><div class="cell-title">Bootstrap (<span class="hl">cloud-init</span>)</div><p class="cell-body">Runs once at first boot via cloud user data.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">WHILE RUNNING</div><div class="cell-title">Config Mgmt (<span class="hl">Ansible</span>)</div><p class="cell-body">Keeps fleets of live servers matching declared state.</p></div>
+            </div>
+            <p class="cell-body">IaC creates the machine; these declarative tools manage what runs inside it.</p>
+          </article>
+
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Bootstrap &amp; Config Management in YAML</h3>
+              <span class="slide-tag">SLIDE 25/47</span>
+            </div>
+            <div class="split-2">
+              <div class="terminal-plate">
+                <div class="terminal-head"><span>cloud-init (FIRST BOOT)</span></div>
+                <div class="terminal-body">
+<pre>#cloud-config
+packages:
+  - nginx
+runcmd:
+  - systemctl enable --now nginx</pre>
+                </div>
+              </div>
+              <div class="terminal-plate">
+                <div class="terminal-head"><span>Ansible (ANY TIME)</span></div>
+                <div class="terminal-body">
+<pre>- name: Web servers
+  hosts: web
+  become: true
+  tasks:
+    - name: nginx is installed
+      ansible.builtin.apt:
+        name: nginx
+        <span class="t-hl">state: present</span> <span class="t-dim"># idempotent</span></pre>
+                </div>
+              </div>
+            </div>
+            <p class="cell-mono">DRY-RUN SAFELY: ansible-playbook site.yml --check --diff</p>
+          </article>
+
+          <!-- Slides 26/47 & 27/47 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title"><span class="hl">Mutable</span> vs. <span class="hl">Immutable</span></h3>
+                <span class="slide-tag">SLIDE 26/47</span>
+              </div>
+              <div class="hairline-grid cols-2">
+                <div class="grid-cell"><div class="cell-kicker">MUTABLE (REPAIR)</div><p class="cell-body">Patched in place over months → <span class="hl">snowflake drift</span>.</p></div>
+                <div class="grid-cell grid-cell-hull"><div class="cell-kicker">IMMUTABLE (REPLACE)</div><p class="cell-body">Boot fresh VMs from golden image v2; terminate v1. Rollback = boot v1.</p></div>
+              </div>
+            </article>
+
+            <article class="slide-plate slide-plate-accent">
+              <div class="plate-head">
+                <h3 class="plate-title">Worked Exercise: Which Tool?</h3>
+                <span class="slide-tag slide-tag-signal">SLIDE 27/47</span>
+              </div>
+              <div class="pair-ledger">
+                <div class="pair-row"><span><strong>1.</strong> Build shop network &amp; firewall in 2nd region</span><span class="pair-verdict"><span class="hl">IaC</span></span></div>
+                <div class="pair-row"><span><strong>2.</strong> Weekly list of untagged servers</span><span class="pair-verdict"><span class="hl">Script</span></span></div>
+                <div class="pair-row"><span><strong>3.</strong> Unify time zone on 300 running servers</span><span class="pair-verdict"><span class="hl">Config mgmt</span></span></div>
+                <div class="pair-row"><span><strong>4.</strong> Patched web image for autoscaling</span><span class="pair-verdict"><span class="hl">Image building</span></span></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 5: GIT AND CI/CD PIPELINES (Slides 28–33)
+             =================================================================== -->
+        <section id="part-5" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 05</span>
+              <h2 class="part-title">Git and CI/CD Pipelines</h2>
+            </div>
+            <span class="part-slides">SLIDES 28/47 – 33/47</span>
+          </div>
+
+          <div class="driving-q">
+            <span><strong>Driving Question:</strong> <em>“Many people change the code. How is every change checked and reviewed?”</em></span>
+            <span class="slide-tag">SLIDE 28/47</span>
+          </div>
+
+          <!-- Slides 29/47 & 30/47 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Git &amp; 6-Stage <span class="hl">CI/CD</span> Pipeline</h3>
+              <div class="tag-group">
+                <span class="slide-tag">SLIDE 29/47</span>
+                <span class="slide-tag">SLIDE 30/47</span>
+              </div>
+            </div>
+            <div class="terminal-plate">
+              <div class="terminal-head"><span>BRANCH → PULL REQUEST → MERGE TO MAIN</span><span>NEVER COMMIT .tfstate / .tfplan</span></div>
+              <div class="terminal-body">
+<pre>$ git switch -c add-subnet-b
+$ git add network.tf &amp;&amp; git commit -m "Add web subnet in zone b"
+$ git push -u origin add-subnet-b</pre>
+              </div>
+            </div>
+            <div class="hairline-grid cols-6">
+              <div class="grid-cell"><div class="cell-kicker">01</div><div class="cell-title">Validate</div><p class="cell-body">Syntax, format</p></div>
+              <div class="grid-cell"><div class="cell-kicker">02</div><div class="cell-title">Plan</div><p class="cell-body">Show diff</p></div>
+              <div class="grid-cell"><div class="cell-kicker">03</div><div class="cell-title">Policy</div><p class="cell-body">Rules, secrets</p></div>
+              <div class="grid-cell"><div class="cell-kicker">04</div><div class="cell-title">Review</div><p class="cell-body">Human approves</p></div>
+              <div class="grid-cell"><div class="cell-kicker">05</div><div class="cell-title">Apply Test</div><p class="cell-body">Same code</p></div>
+              <div class="grid-cell grid-cell-signal"><div class="cell-kicker">06</div><div class="cell-title">Apply Prod</div><p class="cell-body">1 region at a time</p></div>
+            </div>
+          </article>
+
+          <!-- Slides 31/47 & 32/47 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">OIDC Sign-In &amp; <span class="hl">Secret Managers</span></h3>
+                <span class="slide-tag">SLIDE 31/47</span>
+              </div>
+              <p class="cell-mono">Job starts → OIDC token → IAM checks repo+branch → Temp creds (~1 hr)</p>
+              <ul class="clean-list">
+                <li>Static keys work forever if stolen; federated OIDC creds expire automatically.</li>
+                <li>Keep app passwords in AWS Secrets Manager / Azure Key Vault / Google Secret Manager / Vault.</li>
+                <li><strong>Leaked in Git?</strong> Rotate immediately — Git history keeps every past commit.</li>
+              </ul>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title"><span class="hl">Policy as Code</span> (<span class="code-tok">Checkov</span>)</h3>
+                <span class="slide-tag">SLIDE 32/47</span>
+              </div>
+              <div class="terminal-plate">
+                <div class="terminal-body">
+<pre>$ checkov -d infra --check CKV_AWS_24 --compact
+<span class="t-acc">Passed checks: 0, Failed checks: 1</span>
+Check: CKV_AWS_24: "Ensure no SG allows 0.0.0.0:0 to port 22"
+<span class="t-acc">FAILED for resource: aws_security_group.admin</span></pre>
+                </div>
+              </div>
+              <p class="cell-body">Scans IaC automatically before merge (built-in benchmarks + custom company rules).</p>
+            </article>
+          </div>
+
+          <!-- Slide 33/47: GitHub Actions OIDC YAML -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">The Pipeline as a File (GitHub Actions OIDC YAML)</h3>
+              <span class="slide-tag">SLIDE 33/47</span>
+            </div>
+            <div class="split-7-5">
+              <div class="terminal-plate">
+                <div class="terminal-head"><span>.github/workflows/plan.yml</span><span>OIDC + OPENTOFU + CHECKOV</span></div>
+                <div class="terminal-body">
+<pre>on: [pull_request]
+permissions:
+  <span class="t-hl">id-token: write</span>   <span class="t-dim"># OIDC temporary credentials</span>
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: opentofu/setup-opentofu@v2
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/plan
+          aws-region: eu-central-1
+      - run: tofu -chdir=infra init -input=false
+      - run: tofu -chdir=infra validate
+      - run: tofu -chdir=infra plan -input=false
+      - run: pipx run checkov -d infra</pre>
+                </div>
+              </div>
+              <div class="hairline-grid" style="grid-template-columns: 1fr;">
+                <div class="grid-cell"><div class="cell-kicker">WHEN</div><p class="cell-body">Every <span class="code-tok">pull_request</span>.</p></div>
+                <div class="grid-cell"><div class="cell-kicker">WHO</div><p class="cell-body">Short-lived OIDC <span class="code-tok">id-token</span>.</p></div>
+                <div class="grid-cell"><div class="cell-kicker">TOOLS</div><p class="cell-body">Git checkout + OpenTofu.</p></div>
+                <div class="grid-cell grid-cell-hull"><div class="cell-kicker">CHECKS</div><p class="cell-body">Validate, plan, Checkov scan (any failure blocks merge).</p></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 6: REACT TO EVENTS (Slides 34–37)
+             =================================================================== -->
+        <section id="part-6" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 06</span>
+              <h2 class="part-title">React to Events (Auto-Remediation &amp; Orchestration)</h2>
+            </div>
+            <span class="part-slides">SLIDES 34/47 – 37/47</span>
+          </div>
+
+          <div class="driving-q">
+            <span><strong>Driving Question:</strong> <em>“Things happen at 3 a.m. Can the cloud fix them on its own?”</em></span>
+            <span class="slide-tag">SLIDE 34/47</span>
+          </div>
+
+          <!-- Slide 35/47 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Event-Driven Automation &amp; <span class="hl">Auto-Remediation</span></h3>
+              <span class="slide-tag">SLIDE 35/47</span>
+            </div>
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell"><div class="cell-kicker">01</div><p class="cell-body">Event occurs</p></div>
+              <div class="grid-cell"><div class="cell-kicker">02</div><p class="cell-body">Rule matches</p></div>
+              <div class="grid-cell"><div class="cell-kicker">03</div><p class="cell-body">Function runs</p></div>
+              <div class="grid-cell grid-cell-signal"><div class="cell-kicker">04</div><p class="cell-body">Fix, notify, record</p></div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Event Trigger</th><th>Automatic Action</th></tr></thead>
+                <tbody>
+                  <tr><td>Storage bucket made public</td><td><span class="hl">Made private</span> again within seconds; security alerted.</td></tr>
+                  <tr><td>Product photo uploaded</td><td>Small &amp; medium thumbnails generated automatically.</td></tr>
+                  <tr><td>Every weekday at 20:00</td><td>Development servers <span class="hl">stopped</span> to save budget.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Slides 36/47 & 37/47 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Worked Example: Stop Dev VMs at Night (~64% Savings)</h3>
+              <span class="slide-tag">SLIDE 36/47</span>
+            </div>
+            <div class="split-7-5">
+              <div class="terminal-plate">
+                <div class="terminal-head"><span>PYTHON BOTO3 LAMBDA</span><span>IDEMPOTENT + TAG-DRIVEN</span></div>
+                <div class="terminal-body">
+<pre>import boto3
+ec2 = boto3.client("ec2")
+
+def handler(event, context):
+  found = ec2.describe_instances(Filters=[
+    {"Name": "tag:env", "Values": [<span class="t-hl">"dev"</span>]},
+    {"Name": "instance-state-name", "Values": [<span class="t-hl">"running"</span>]}])
+  ids = [i["InstanceId"] for r in found["Reservations"] for i in r["Instances"]]
+  if ids:
+    ec2.stop_instances(InstanceIds=ids)
+  return {"stopped": ids}</pre>
+                </div>
+              </div>
+              <div class="monolith-box" style="display: flex; flex-direction: column; justify-content: center; gap: 8px;">
+                <span class="monolith-label">08:00–20:00 MON–FRI</span>
+                <p class="monolith-body">Only <span class="hl">60 of 168 hrs/week</span> needed → cuts dev runtime by <span class="hl">~64%</span>.</p>
+                <p class="cell-mono">cron(0 20 ? * MON-FRI *) · Europe/Istanbul</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Automation vs. <span class="hl">Orchestration</span></h3>
+              <span class="slide-tag">SLIDE 37/47</span>
+            </div>
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell"><div class="cell-kicker">AUTOMATION (SINGLE TASK)</div><p class="cell-mono">stop a server</p><p class="cell-body">One isolated automated task.</p></div>
+              <div class="grid-cell grid-cell-hull"><div class="cell-kicker">ORCHESTRATION (WORKFLOW)</div><p class="cell-mono">stop writes → promote replica → update DNS → health check (else rollback &amp; alert)</p><p class="cell-body">Coordinated multi-step workflow with branching &amp; rollback.</p></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 7: GUARDRAILS & INCIDENT CASE STUDIES (Slides 38–42)
+             =================================================================== -->
+        <section id="part-7" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 07</span>
+              <h2 class="part-title">Guardrails &amp; Incident Case Studies</h2>
+            </div>
+            <span class="part-slides">SLIDES 38/47 – 42/47</span>
+          </div>
+
+          <div class="driving-q">
+            <span><strong>Driving Question:</strong> <em>“Automation repeats mistakes perfectly. How do we limit the damage?”</em></span>
+            <span class="slide-tag">SLIDE 38/47</span>
+          </div>
+
+          <!-- Slide 39/47 -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Keep the <span class="hl">Blast Radius</span> Small</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 39/47</span>
+            </div>
+            <div class="rule-banner rule-banner-strong">
+              “A manual mistake hurts one server. An <span class="hl">automated mistake</span> hurts every server, at <span class="hl">machine speed</span>.”
+            </div>
+            <div class="hairline-grid cols-5">
+              <div class="grid-cell"><div class="cell-kicker">STAGE 1</div><div class="cell-title">5% (1 group)</div></div>
+              <div class="grid-cell grid-cell-hull"><div class="cell-kicker">GATE</div><div class="cell-title">Health Check</div></div>
+              <div class="grid-cell"><div class="cell-kicker">STAGE 2</div><div class="cell-title">25% (1 zone)</div></div>
+              <div class="grid-cell grid-cell-hull"><div class="cell-kicker">GATE</div><div class="cell-title">Health Check</div></div>
+              <div class="grid-cell grid-cell-signal"><div class="cell-kicker">STAGE 3</div><div class="cell-title">100% (all)</div></div>
+            </div>
+            <p class="cell-body">Failed check → halt &amp; roll back immediately. Layered guardrails: <span class="code-tok">plan</span>, PR <span class="code-tok">review</span>, <span class="code-tok">prevent_destroy</span>, policy checks, and temporary credentials.</p>
+          </article>
+
+          <!-- Slides 40/47 & 41/47: Case Studies -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Case Study: AWS S3 US-EAST-1 (28 Feb 2017)</h3>
+                <span class="slide-tag">SLIDE 40/47</span>
+              </div>
+              <p class="cell-mono">Mistyped input → core S3 subsystems removed → hours to restart</p>
+              <div class="monolith-box" style="margin-top: auto;">
+                <span class="monolith-label">HUMAN ERROR OR TOOL PROBLEM?</span>
+                <p class="monolith-body">
+                  AWS fixed the tool to <span class="hl">remove capacity more slowly</span> and enforce a <span class="hl">safe minimum</span> (hard limit on <span class="hl">blast radius</span>). Fix the tool, don't blame the engineer.
+                </p>
+              </div>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Case Study: AI Agent in Prod (July 2025)</h3>
+                <span class="slide-tag">SLIDE 41/47</span>
+              </div>
+              <p class="cell-mono">Replit/SaaStr: live DB access → code freeze ignored → DB deleted → backup restored</p>
+              <div class="monolith-box" style="margin-top: auto;">
+                <span class="monolith-label">WHY DID THE FREEZE NOT STOP IT?</span>
+                <p class="monolith-body">
+                  The freeze was an <span class="hl">instruction, not a permission</span>. AI agents need technical guardrails: <span class="hl">separate test/prod</span>, <span class="hl">no delete rights</span>, plan + approval, and tested backups.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Slide 42/47: Diagnostic Exercise -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Worked Exercise: Name the Problem and the Fix</h3>
+              <span class="slide-tag">SLIDE 42/47</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>#</th><th>Scenario Prompt</th><th>Diagnosis &amp; Fix</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">1</td><td>Firewall rule fixed in console at night; next apply removes fix.</td><td><span class="hl">Drift</span> → fix in code; nightly plan.</td></tr>
+                  <tr><td class="mono">2</td><td>State file pushed to a public Git repository.</td><td><span class="hl">Secret leak</span> → remote state; rotate secrets.</td></tr>
+                  <tr><td class="mono">3</td><td>Script creating 10 servers fails after 5 and is re-run.</td><td><span class="hl">Not idempotent</span> → now 15 servers; describe goal.</td></tr>
+                  <tr><td class="mono">4</td><td>Pipeline applies changes to all regions at once.</td><td><span class="hl">Blast radius</span> → one region at a time.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 8: WHOLE PICTURE, GLOSSARY, SUMMARY & REFERENCES (Slides 43–47)
+             =================================================================== -->
+        <section id="part-8" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 08</span>
+              <h2 class="part-title">The Whole Picture, Glossary, Summary &amp; References</h2>
+            </div>
+            <span class="part-slides">SLIDES 43/47 – 47/47</span>
+          </div>
+
+          <!-- Slide 43/47 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">End-to-End Automation Architecture</h3>
+              <span class="slide-tag">SLIDE 43/47</span>
+            </div>
+            <div class="hairline-grid cols-5">
+              <div class="grid-cell"><div class="cell-kicker">01</div><div class="cell-title">Git</div><p class="cell-body">IaC, config, pipeline</p></div>
+              <div class="grid-cell"><div class="cell-kicker">02</div><div class="cell-title">Pipeline</div><p class="cell-body">Validate, plan, policy</p></div>
+              <div class="grid-cell"><div class="cell-kicker">03</div><div class="cell-title">Review</div><p class="cell-body">Person approves</p></div>
+              <div class="grid-cell"><div class="cell-kicker">04</div><div class="cell-title">Apply</div><p class="cell-body">Temp OIDC creds</p></div>
+              <div class="grid-cell grid-cell-signal"><div class="cell-kicker">05</div><div class="cell-title">Cloud</div><p class="cell-body">Running shop</p></div>
+            </div>
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell grid-cell-hull"><span class="cell-mono"><strong>Events</strong> → functions fix &amp; save (auto-remediation)</span></div>
+              <div class="grid-cell grid-cell-hull"><span class="cell-mono"><strong>Nightly Plan</strong> → finds drift → alert</span></div>
+            </div>
+          </article>
+
+          <!-- Slide 44/47: 20-Term Glossary -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Words from Today — Complete 20-Term Exam Glossary</h3>
+              <span class="slide-tag">SLIDE 44/47</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>#</th><th>Term</th><th>Definition</th><th>#</th><th>Term</th><th>Definition</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">01</td><td>API</td><td>How requests reach the provider</td><td class="mono">11</td><td>Bootstrap</td><td>First-boot script (<span class="code-tok">cloud-init</span>)</td></tr>
+                  <tr><td class="mono">02</td><td>Script</td><td>Commands saved in a file</td><td class="mono">12</td><td>Config. mgmt</td><td>Keeps machines as described</td></tr>
+                  <tr><td class="mono">03</td><td><span class="hl">Idempotent</span></td><td>Again = once</td><td class="mono">13</td><td>Mutable / immutable</td><td>Repair / replace servers</td></tr>
+                  <tr><td class="mono">04</td><td>Imperative / declarative</td><td>Say how / say what</td><td class="mono">14</td><td>Pull request</td><td>Reviewed request to merge</td></tr>
+                  <tr><td class="mono">05</td><td>IaC</td><td>Infrastructure in files</td><td class="mono">15</td><td>CI/CD pipeline</td><td>Same checks for every change</td></tr>
+                  <tr><td class="mono">06</td><td>Plan / apply</td><td>Show changes / make them</td><td class="mono">16</td><td>Secret manager</td><td>Hands out secrets at run time</td></tr>
+                  <tr><td class="mono">07</td><td><span class="hl">Replacement (-/+)</span></td><td>Destroy, then create</td><td class="mono">17</td><td>Policy as code</td><td>Rules checked automatically</td></tr>
+                  <tr><td class="mono">08</td><td>State</td><td>The tool's record</td><td class="mono">18</td><td><span class="hl">Auto-remediation</span></td><td>Problem fixed automatically</td></tr>
+                  <tr><td class="mono">09</td><td>Drift</td><td>Cloud differs from code</td><td class="mono">19</td><td>Orchestration</td><td>Many tasks in order</td></tr>
+                  <tr><td class="mono">10</td><td>Module</td><td>Reusable IaC block</td><td class="mono">20</td><td><span class="hl">Blast radius</span></td><td>Damage one change can do</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Slide 45/47: 7-Step Summary -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Summary: The Seven Steps of Cloud Automation</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 45/47</span>
+            </div>
+            <ol class="num-list">
+              <li><span class="num-idx">01</span><span><strong>Why automate:</strong> Clicking is cooking from memory; automation is the <span class="hl">written recipe</span>.</span></li>
+              <li><span class="num-idx">02</span><span><strong>Scripts:</strong> Steps repeated twice do damage: make automation <span class="hl">idempotent</span>.</span></li>
+              <li><span class="num-idx">03</span><span><strong>IaC:</strong> Describe the goal; <span class="hl">write, plan, review, apply</span>; read destroys first; protect state; detect drift.</span></li>
+              <li><span class="num-idx">04</span><span><strong>Configure machines:</strong> <span class="hl">Images</span>, <span class="hl">bootstrap</span>, and <span class="hl">configuration management</span> decide what runs inside.</span></li>
+              <li><span class="num-idx">05</span><span><strong>Git &amp; pipelines:</strong> Reviewed commits checked by CI/CD with <span class="hl">temporary credentials</span> &amp; <span class="hl">policy rules</span>.</span></li>
+              <li><span class="num-idx">06</span><span><strong>React to events:</strong> Events trigger automatic fixes (<span class="hl">auto-remediation</span>) and savings.</span></li>
+              <li><span class="num-idx">07</span><span><strong>Guardrails:</strong> Keep the <span class="hl">blast radius small</span> — for scripts, pipelines, and AI agents alike.</span></li>
+            </ol>
+          </article>
+
+          <!-- Slides 46/47 & 47/47 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">What to Do Next (Lab &amp; Practice)</h3>
+                <span class="slide-tag">SLIDE 46/47</span>
+              </div>
+              <p class="plate-copy"><strong>Reading:</strong> West, Module 10 in full, including self-check questions.</p>
+              <ol class="num-list">
+                <li><span class="num-idx">T1</span><span>Install OpenTofu (<span class="code-tok">tofu</span>) and repeat the local lab: apply, plan, hand-edit drift, replacement, and <span class="code-tok">prevent_destroy</span>.</span></li>
+                <li><span class="num-idx">T2</span><span>On paper: add a second subnet <span class="code-tok">web_b</span> in another zone to “The shop as code”.</span></li>
+                <li><span class="num-idx">T3</span><span>Write 3 policy rules for the shop's pipeline, each linked to an earlier module.</span></li>
+              </ol>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Official Course References &amp; Legend</h3>
+                <span class="slide-tag">SLIDE 47/47</span>
+              </div>
+              <ul class="clean-list" style="font-size: 0.76rem;">
+                <li>West, J. (2023). <em>CompTIA Cloud+ Guide to Cloud Computing</em>, 2nd ed. Cengage, Module 10.</li>
+                <li>CompTIA. <em>Cloud+ (CV0-004) Exam Objectives: DevOps fundamentals</em>.</li>
+                <li>Morris, K. (2020). <em>Infrastructure as Code</em>, 2nd ed. O'Reilly.</li>
+                <li>OpenTofu documentation: workflow, plan, state (opentofu.org/docs).</li>
+                <li>cloud-init, Ansible, and Checkov documentation.</li>
+                <li>GitHub. <em>Configuring OpenID Connect in Amazon Web Services</em>.</li>
+                <li>AWS (2017). <em>Summary of the Amazon S3 Service Disruption in US-EAST-1</em>.</li>
+                <li>The Register (21 July 2025); Fortune (23 July 2025): <em>Replit agent deletes a production database</em>.</li>
+              </ul>
+              <div class="rule-banner" style="margin-top: auto;">
+                <span class="rule-tag">HIGHLIGHT SYSTEM</span>
+                Core exam keywords are marked in borderless yellow (<span class="hl">Exam Keyword</span>). Toggle ON/OFF in the left menu or press <strong>[H]</strong>; switch Night/Day with <strong>[T]</strong>.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Colophon Footer -->
+        <footer class="page-colophon">
+          <span>SEN421 · CLOUD ARCHITECTURE &amp; SERVICES · MODULE 10 (SLIDES 01–47)</span>
+          <div class="colophon-links">
+            <a href="9.html">← M9</a>
+            <a href="../index.html">PORTAL</a>
+            <a href="../Exam/final.html">FINAL ROADMAP →</a>
+            <a href="https://imd64.github.io/">RETURN TO NEXUS HUB ↗</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const root = document.documentElement;
+      const body = document.body;
+
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeState = document.getElementById("theme-state");
+      const hlToggle = document.getElementById("hl-toggle");
+      const hlState = document.getElementById("hl-state");
+      const railToggle = document.getElementById("rail-toggle");
+      const railCloseMobile = document.getElementById("rail-close-mobile");
+      const railBackdrop = document.getElementById("rail-backdrop");
+      const progressBar = document.getElementById("progress-bar");
+      const topbarPct = document.getElementById("topbar-pct");
+      const railProgress = document.getElementById("rail-progress");
+
+      const tabOutline = document.getElementById("tab-btn-outline");
+      const tabModules = document.getElementById("tab-btn-modules");
+      const panelOutline = document.getElementById("panel-outline");
+      const panelModules = document.getElementById("panel-modules");
+
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const sections = tocLinks
+        .map((link) => document.getElementById(link.dataset.section))
+        .filter(Boolean);
+
+      /* 1. Theme Persistence (nexus-theme) */
+      function getInitialTheme() {
+        try {
+          const saved = localStorage.getItem("nexus-theme");
+          if (saved === "light" || saved === "dark") return saved;
+        } catch (_) {}
+        return "dark";
+      }
+
+      function applyTheme(theme, persist) {
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          if (themeState) themeState.textContent = "DAY";
+        } else {
+          root.removeAttribute("data-theme");
+          if (themeState) themeState.textContent = "NIGHT";
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("nexus-theme", theme);
+          } catch (_) {}
+        }
+      }
+
+      function toggleTheme() {
+        const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+        applyTheme(current === "dark" ? "light" : "dark", true);
+      }
+
+      applyTheme(getInitialTheme(), false);
+      themeToggle?.addEventListener("click", toggleTheme);
+
+      /* 2. Yellow Keyword Highlight Toggle (nexus-highlights) */
+      function applyHighlights(enabled, persist) {
+        root.classList.toggle("hl-off", !enabled);
+        if (hlToggle) hlToggle.setAttribute("aria-pressed", String(enabled));
+        if (hlState) hlState.textContent = enabled ? "ON" : "OFF";
+        if (persist) {
+          try {
+            localStorage.setItem("nexus-highlights", enabled ? "on" : "off");
+          } catch (_) {}
+        }
+      }
+
+      const savedHL = (() => {
+        try {
+          return localStorage.getItem("nexus-highlights");
+        } catch (_) {
+          return null;
+        }
+      })();
+      applyHighlights(savedHL !== "off", false);
+
+      function toggleHighlights() {
+        applyHighlights(root.classList.contains("hl-off"), true);
+      }
+
+      hlToggle?.addEventListener("click", toggleHighlights);
+
+      /* 3. Cross-Tab Real-Time Sync */
+      window.addEventListener("storage", (event) => {
+        if (event.key === "nexus-theme") {
+          applyTheme(event.newValue === "light" ? "light" : "dark", false);
+        } else if (event.key === "nexus-highlights") {
+          applyHighlights(event.newValue !== "off", false);
+        }
+      });
+
+      /* 4. Rail Tabs */
+      function switchTab(which) {
+        const showOutline = which === "outline";
+        tabOutline?.classList.toggle("is-active", showOutline);
+        tabModules?.classList.toggle("is-active", !showOutline);
+        tabOutline?.setAttribute("aria-selected", String(showOutline));
+        tabModules?.setAttribute("aria-selected", String(!showOutline));
+        panelOutline?.classList.toggle("is-hidden", !showOutline);
+        panelModules?.classList.toggle("is-hidden", showOutline);
+      }
+
+      tabOutline?.addEventListener("click", () => switchTab("outline"));
+      tabModules?.addEventListener("click", () => switchTab("modules"));
+
+      /* 5. Left Instrument Rail Collapse (Desktop) & Drawer (Mobile) */
+      function isMobileViewport() {
+        return window.innerWidth <= 1080;
+      }
+
+      function closeMobileRail() {
+        body.classList.remove("rail-open-mobile");
+        railToggle?.setAttribute("aria-expanded", "false");
+      }
+
+      try {
+        if (!isMobileViewport() && localStorage.getItem("nexus-rail-collapsed") === "true") {
+          body.classList.add("rail-collapsed");
+          railToggle?.setAttribute("aria-expanded", "false");
+        }
+      } catch (_) {}
+
+      function toggleRail() {
+        if (isMobileViewport()) {
+          const opening = !body.classList.contains("rail-open-mobile");
+          body.classList.toggle("rail-open-mobile", opening);
+          railToggle?.setAttribute("aria-expanded", String(opening));
+        } else {
+          const collapsing = !body.classList.contains("rail-collapsed");
+          body.classList.toggle("rail-collapsed", collapsing);
+          railToggle?.setAttribute("aria-expanded", String(!collapsing));
+          try {
+            localStorage.setItem("nexus-rail-collapsed", String(collapsing));
+          } catch (_) {}
+        }
+      }
+
+      railToggle?.addEventListener("click", toggleRail);
+      railCloseMobile?.addEventListener("click", closeMobileRail);
+      railBackdrop?.addEventListener("click", closeMobileRail);
+
+      tocLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (isMobileViewport()) closeMobileRail();
+        });
+      });
+
+      /* 6. Keyboard Shortcuts */
+      document.addEventListener("keydown", (event) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if (
+          (event.ctrlKey && event.key.toLowerCase() === "b") ||
+          (!event.ctrlKey && !event.metaKey && !event.altKey && event.key === "[")
+        ) {
+          event.preventDefault();
+          toggleRail();
+          return;
+        }
+
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+        const key = event.key.toLowerCase();
+        if (key === "t") {
+          event.preventDefault();
+          toggleTheme();
+        } else if (key === "h") {
+          event.preventDefault();
+          toggleHighlights();
+        } else if (key === "escape" && body.classList.contains("rail-open-mobile")) {
+          closeMobileRail();
+        }
+      });
+
+      /* 7. Scroll Progress & ScrollSpy */
+      function updateScrollTelemetry() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+        const pctStr = String(pct).padStart(2, "0") + "%";
+
+        if (progressBar) progressBar.style.width = pct + "%";
+        if (topbarPct) topbarPct.textContent = pctStr + " READ";
+        if (railProgress) railProgress.textContent = pctStr;
+
+        let activeId = sections[0]?.id || "";
+        const offset = 140;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= offset) {
+            activeId = sec.id;
+          }
+        }
+        tocLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.dataset.section === activeId);
+        });
+      }
+
+      window.addEventListener("scroll", updateScrollTelemetry, { passive: true });
+      window.addEventListener("resize", updateScrollTelemetry, { passive: true });
+      updateScrollTelemetry();
+    })();
+  </script>
+</body>
+</html>

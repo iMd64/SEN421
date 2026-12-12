@@ -1,0 +1,3229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEN421 · M04 — Cloud Networking | NEXUS Study Core</title>
+  <meta name="description" content="Complete exam study notes for SEN421 Cloud Architecture and Services Module 4: Cloud Networking (Slides 01/34–34/34). Istanbul Aydın University, Dept. of Computer Engineering." />
+
+  <!-- Distinctive Editorial & Technical Typefaces: Syne, IBM Plex Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Inline SVG Orbital Crosshair Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2307080A'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23ECE9E2' stroke-width='1.5'/><line x1='16' y1='2' x2='16' y2='30' stroke='%23646B78' stroke-width='1'/><line x1='2' y1='16' x2='30' y2='16' stroke='%23646B78' stroke-width='1'/><rect x='13.5' y='13.5' width='5' height='5' fill='%23FF4D00'/></svg>" />
+
+  <!-- Instant Anti-FOUC Theme & Highlight Hydration -->
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("nexus-theme") || localStorage.getItem("ca_theme");
+        if (theme === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+        var hl = localStorage.getItem("nexus-highlights") || localStorage.getItem("ca_highlights");
+        if (hl === "off") {
+          document.documentElement.classList.add("hl-off");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       NEXUS STUDY CORE — SEN421 // MODULE 04: CLOUD NETWORKING
+       Art Direction: Orbital Flight-Manual Brutalism
+       Zero gradients · Zero glassmorphism · Zero drop shadows · Strict 0px radii
+       ========================================================================== */
+
+    :root {
+      /* Orbital Night Deck (Default) */
+      --void: #07080a;
+      --hull: #0f1115;
+      --hull-elevated: #15181f;
+      --ink: #ece9e2;
+      --ink-secondary: #9aa0ac;
+      --ink-dim: #646b78;
+      --rule: #232730;
+      --rule-strong: #3d4454;
+
+      /* Aerospace Signal & Crimson Accents */
+      --signal: #ff4d00;
+      --on-signal: #07080a;
+      --titanium: #c8bfa8;
+      --crimson: #e11d48;
+      --crimson-soft: rgba(225, 29, 72, 0.14);
+      --on-crimson: #ffffff;
+
+      /* Single Borderless Yellow Keyword Highlight */
+      --hl-bg: rgba(250, 204, 21, 0.22);
+      --hl-ink: #fef08a;
+
+      /* Typography — Strictly Syne, IBM Plex Sans, IBM Plex Mono */
+      --font-display: "Syne", "Arial Black", sans-serif;
+      --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+      --rail-width: 288px;
+      --topbar-height: 54px;
+      --ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      /* Lunar Daylight Flight Manual */
+      --void: #eae6dc;
+      --hull: #e1ddd2;
+      --hull-elevated: #d6d1c4;
+      --ink: #111317;
+      --ink-secondary: #414650;
+      --ink-dim: #6b707a;
+      --rule: #c2bcb1;
+      --rule-strong: #111317;
+
+      --signal: #d43800;
+      --on-signal: #faf8f2;
+      --titanium: #6e6146;
+      --crimson: #be123c;
+      --crimson-soft: rgba(190, 18, 60, 0.10);
+      --on-crimson: #ffffff;
+
+      --hl-bg: #fde047;
+      --hl-ink: #111317;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--void);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--void);
+      color: var(--ink);
+      line-height: 1.62;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    ::selection {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: -2px;
+    }
+
+    /* ==========================================================================
+       SINGLE BORDERLESS YELLOW KEYWORD HIGHLIGHTER (.hl)
+       ========================================================================== */
+    .hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      padding: 0.04em 0.28em;
+      margin: 0 0.02em;
+      border: none;
+      border-bottom: none;
+      border-radius: 0;
+      font-weight: 600;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    html.hl-off .hl {
+      background-color: transparent !important;
+      color: inherit !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-bottom: none !important;
+      font-weight: inherit !important;
+    }
+
+    /* Inline Technical Code Token */
+    .code-tok {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      padding: 0.08em 0.35em;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       APP SHELL: LEFT INSTRUMENT RAIL + MAIN STUDY STREAM
+       ========================================================================== */
+    .app-layout {
+      display: grid;
+      grid-template-columns: var(--rail-width) minmax(0, 1fr);
+      min-height: 100vh;
+      transition: grid-template-columns 0.2s var(--ease-mech);
+    }
+
+    body.rail-collapsed .app-layout {
+      grid-template-columns: 0px minmax(0, 1fr);
+    }
+
+    .left-rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background-color: var(--hull);
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 90;
+      transition: transform 0.2s var(--ease-mech), opacity 0.15s ease;
+    }
+
+    body.rail-collapsed .left-rail {
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+      border-right: none;
+    }
+
+    .rail-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: var(--topbar-height);
+      flex-shrink: 0;
+    }
+
+    .hub-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+    }
+
+    .hub-back:hover {
+      color: var(--signal);
+    }
+
+    .rail-close-mobile {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    /* Course Dossier Block */
+    .rail-course {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      border-left: 3px solid var(--signal);
+      flex-shrink: 0;
+    }
+
+    .rail-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .rail-code {
+      color: var(--signal);
+      font-weight: 600;
+    }
+
+    .rail-week {
+      color: var(--titanium);
+    }
+
+    .rail-course-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .rail-course-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-dim);
+      margin-top: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Pinned Crimson Final Exam Shortcut */
+    .rail-final-wrap {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--crimson-soft);
+      flex-shrink: 0;
+    }
+
+    .rail-final-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+      border: 1px solid var(--crimson);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .rail-final-link:hover {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--void);
+    }
+
+    /* Controls Cluster inside Left Menu */
+    .rail-controls {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .rail-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .control-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.07em;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .control-btn:hover {
+      border-color: var(--ink);
+      background-color: var(--hull-elevated);
+    }
+
+    .control-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .keycap {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--rule-strong);
+      font-size: 0.63rem;
+      color: var(--titanium);
+      flex-shrink: 0;
+    }
+
+    .state-pill {
+      padding: 2px 6px;
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-secondary);
+    }
+
+    .control-btn[aria-pressed="true"] .state-pill-hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      border-color: transparent;
+    }
+
+    /* Rail Switcher Tabs (OUTLINE / MODULES (9)) */
+    .rail-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      flex-shrink: 0;
+    }
+
+    .rail-tab-btn {
+      padding: 10px 8px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      color: var(--ink-dim);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .rail-tab-btn:first-child {
+      border-right: 1px solid var(--rule);
+    }
+
+    .rail-tab-btn:hover {
+      color: var(--ink);
+      background-color: var(--hull);
+    }
+
+    .rail-tab-btn.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--signal);
+      background-color: var(--hull);
+    }
+
+    .rail-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rail-panel.is-hidden {
+      display: none;
+    }
+
+    /* TOC Index in Left Rail */
+    .rail-nav {
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rail-nav .rail-section-label {
+      padding: 0 6px 6px;
+    }
+
+    .toc-link {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+      padding: 7px 8px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.78rem;
+      line-height: 1.28;
+      border-left: 2px solid transparent;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .toc-link:hover {
+      background-color: var(--void);
+      color: var(--ink);
+    }
+
+    .toc-link.is-active {
+      background-color: var(--void);
+      color: var(--ink);
+      border-left-color: var(--signal);
+      font-weight: 600;
+    }
+
+    .toc-slide {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc-link.is-active .toc-slide {
+      color: var(--signal);
+    }
+
+    /* Modules Directory List */
+    .mod-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mod-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 10px;
+      background-color: var(--void);
+      border: 1px solid var(--rule);
+      text-decoration: none;
+      color: var(--ink-secondary);
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .mod-link:hover {
+      border-color: var(--rule-strong);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-current {
+      border-color: var(--signal);
+      border-left: 3px solid var(--signal);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-crimson {
+      border-color: var(--crimson);
+      background-color: var(--crimson-soft);
+    }
+
+    .mod-link.is-crimson:hover {
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+    }
+
+    .mod-link.is-crimson:hover .mod-name,
+    .mod-link.is-crimson:hover .mod-badge,
+    .mod-link.is-crimson:hover .mod-slides {
+      color: var(--on-crimson);
+    }
+
+    .mod-link-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+    }
+
+    .mod-badge {
+      color: var(--titanium);
+      font-weight: 600;
+    }
+
+    .mod-link.is-current .mod-badge {
+      color: var(--signal);
+    }
+
+    .mod-link.is-crimson .mod-badge {
+      color: var(--crimson);
+    }
+
+    .mod-slides {
+      color: var(--ink-dim);
+    }
+
+    .mod-name {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    /* Fast Exam Cheat Ledger in Left Rail */
+    .rail-cheat {
+      margin-top: auto;
+      padding: 14px 18px;
+      border-top: 1px solid var(--rule);
+      background-color: var(--void);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cheat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cheat-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cheat-key {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--titanium);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .rail-footer {
+      padding: 11px 18px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.07em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       TOP STICKY TELEMETRY BAR
+       ========================================================================== */
+    .main-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      height: var(--topbar-height);
+      background-color: var(--void);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 clamp(16px, 3vw, 40px);
+    }
+
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      pointer-events: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--signal);
+      transition: width 0.08s linear;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .rail-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 10px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rail-toggle-btn:hover {
+      background-color: var(--ink);
+      color: var(--void);
+      border-color: var(--ink);
+    }
+
+    .breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb strong {
+      color: var(--signal);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-secondary);
+    }
+
+    .status-square {
+      width: 6px;
+      height: 6px;
+      background-color: var(--signal);
+      display: inline-block;
+    }
+
+    .rail-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(7, 8, 10, 0.74);
+      z-index: 85;
+    }
+
+    /* ==========================================================================
+       CONTENT STREAM & STRUCTURAL PRIMITIVES
+       ========================================================================== */
+    .study-stream {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 48px) clamp(16px, 3.5vw, 44px) 96px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(44px, 5.5vw, 68px);
+    }
+
+    .part-block {
+      scroll-margin-top: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding-top: 10px;
+      padding-bottom: 14px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .part-header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .part-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+    }
+
+    .part-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .part-slides {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial Masthead Hero */
+    .dossier-hero {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(24px, 3.5vw, 38px) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1.05fr);
+      gap: 28px;
+      align-items: end;
+    }
+
+    .hero-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--titanium);
+      margin-bottom: 14px;
+    }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      background-color: var(--ink);
+      color: var(--void);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      white-space: nowrap;
+    }
+
+    .slide-tag-signal {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .dossier-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .dossier-meta {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .dossier-meta strong {
+      color: var(--ink);
+    }
+
+    /* Machined 12px 45-degree Chamfered Monolith Box */
+    .monolith-box {
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      padding: 18px 20px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .monolith-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.13em;
+      color: var(--signal);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .monolith-body {
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .monolith-body strong {
+      color: var(--ink);
+    }
+
+    /* Slide Plate Card (Flat Matte, Sharp Hairlines) */
+    .slide-plate {
+      border: 1px solid var(--rule);
+      background-color: var(--void);
+      padding: clamp(20px, 2.8vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .slide-plate-accent {
+      border-top: 2px solid var(--signal);
+    }
+
+    .plate-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .plate-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 1.9vw, 1.38rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .tag-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .plate-copy {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .plate-copy strong {
+      color: var(--ink);
+    }
+
+    /* Hairline Grids (1px structural grid, zero rounded cards) */
+    .hairline-grid {
+      display: grid;
+      gap: 1px;
+      background-color: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+    .grid-cell {
+      background-color: var(--void);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .grid-cell-hull {
+      background-color: var(--hull);
+    }
+
+    .grid-cell-signal {
+      background-color: var(--hull-elevated);
+      border-top: 2px solid var(--signal);
+    }
+
+    .cell-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--signal);
+      text-transform: uppercase;
+    }
+
+    .cell-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .cell-body {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .cell-body strong {
+      color: var(--ink);
+    }
+
+    .cell-mono {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--titanium);
+      line-height: 1.5;
+    }
+
+    /* Rule Banners */
+    .rule-banner {
+      padding: 14px 18px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--signal);
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .rule-banner strong {
+      color: var(--ink);
+    }
+
+    .rule-banner-strong {
+      background-color: var(--hull-elevated);
+      border-color: var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      color: var(--ink);
+    }
+
+    .rule-tag {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+      text-transform: uppercase;
+      margin-right: 8px;
+    }
+
+    /* Clean Bullet & Numbered Lists */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .clean-list li {
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.56;
+    }
+
+    .clean-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--signal);
+      font-family: var(--font-mono);
+    }
+
+    .clean-list strong {
+      color: var(--ink);
+    }
+
+    .num-list {
+      list-style: none;
+      border: 1px solid var(--rule);
+      background-color: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .num-list li {
+      background-color: var(--void);
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+    }
+
+    .num-list strong {
+      color: var(--ink);
+    }
+
+    .num-idx {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--signal);
+    }
+
+    /* Worked Exercise Pair Ledger */
+    .pair-ledger {
+      border: 1px solid var(--rule);
+      background-color: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .pair-row {
+      background-color: var(--void);
+      padding: 13px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 20px;
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+    }
+
+    .pair-row strong {
+      color: var(--ink);
+    }
+
+    .pair-verdict {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      padding: 3px 8px;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--hull);
+    }
+
+    /* Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule-strong);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.84rem;
+    }
+
+    .data-table thead {
+      background-color: var(--hull);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .data-table th {
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--titanium);
+    }
+
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-secondary);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover {
+      background-color: var(--hull);
+    }
+
+    .data-table td strong,
+    .data-table td:first-child {
+      color: var(--ink);
+    }
+
+    .data-table .mono {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Architectural Diagram Plates */
+    .diagram-frame {
+      background-color: var(--hull);
+      border: 1px solid var(--rule);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .diagram-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Latency Architectural Bar (0px radius) */
+    .lat-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--hull-elevated);
+      border: 1px solid var(--rule-strong);
+    }
+
+    .lat-fill {
+      height: 100%;
+      background-color: var(--titanium);
+    }
+
+    .lat-fill-signal {
+      background-color: var(--signal);
+    }
+
+    /* Formula Display */
+    .formula-main {
+      font-family: var(--font-mono);
+      font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .formula-sub {
+      padding: 10px 12px;
+      background-color: var(--void);
+      border: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--titanium);
+      line-height: 1.55;
+    }
+
+    /* Asymmetric Splits */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .split-5-7 {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Colophon Footer */
+    .page-colophon {
+      margin-top: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-strong);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+    }
+
+    .colophon-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .colophon-links a {
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--rule-strong);
+      padding: 6px 12px;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .colophon-links a:hover {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .app-layout,
+      body.rail-collapsed .app-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .left-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(304px, 88vw);
+        transform: translateX(-100%);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      body.rail-open-mobile .left-rail {
+        transform: translateX(0);
+      }
+
+      body.rail-open-mobile .rail-backdrop {
+        display: block;
+      }
+
+      .rail-close-mobile {
+        display: inline-block;
+      }
+
+      .dossier-hero,
+      .split-5-7 {
+        grid-template-columns: 1fr;
+      }
+
+      .cols-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .split-2,
+      .cols-2,
+      .cols-3,
+      .cols-4,
+      .cols-5 {
+        grid-template-columns: 1fr;
+      }
+
+      .code-tok {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .topbar-right .hide-sm {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="rail-backdrop" id="rail-backdrop" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <!-- =====================================================================
+         LEFT INSTRUMENT RAIL (Navigation + Highlight Toggle + Theme Toggle)
+         ===================================================================== -->
+    <aside class="left-rail" id="left-rail" aria-label="Course navigation and study controls">
+      <div class="rail-header">
+        <a href="https://imd64.github.io/" class="hub-back" title="Return to NEXUS Hub">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <line x1="0" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <rect x="9.5" y="9.5" width="5" height="5" fill="var(--signal)" />
+          </svg>
+          <span>NEXUS HUB</span>
+        </a>
+        <button type="button" class="rail-close-mobile" id="rail-close-mobile" aria-label="Close navigation menu">CLOSE</button>
+      </div>
+
+      <!-- Course Dossier Block -->
+      <div class="rail-course">
+        <div class="rail-code-row">
+          <span class="rail-code">SEN421</span>
+          <span class="rail-week">MODULE 04 / 10</span>
+        </div>
+        <div class="rail-course-title">Cloud Networking</div>
+        <div class="rail-course-sub">SLIDES 01–34 · EXAM NOTES</div>
+      </div>
+
+      <!-- Pinned Crimson Final Exam Roadmap Shortcut -->
+      <div class="rail-final-wrap">
+        <a href="../Exam/final.html" class="rail-final-link">
+          <span>FINAL // Final Exam Roadmap</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Instrument Controls Inside Left Menu -->
+      <div class="rail-controls">
+        <div class="rail-section-label">INSTRUMENT CONTROLS</div>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="hl-toggle"
+          aria-pressed="true"
+          title="Toggle yellow keyword highlights (Shortcut: H)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">H</span>
+            <span>HIGHLIGHTS</span>
+          </span>
+          <span class="state-pill state-pill-hl" id="hl-state">ON</span>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="theme-toggle"
+          title="Toggle Night Deck / Day Manual theme (Shortcut: T)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">T</span>
+            <span>THEME</span>
+          </span>
+          <span class="state-pill" id="theme-state">NIGHT</span>
+        </button>
+      </div>
+
+      <!-- Two-Tab Switcher: OUTLINE / MODULES (9) -->
+      <div class="rail-tabs" role="tablist" aria-label="Sidebar views">
+        <button type="button" class="rail-tab-btn is-active" id="tab-btn-outline" role="tab" aria-selected="true" aria-controls="panel-outline">OUTLINE</button>
+        <button type="button" class="rail-tab-btn" id="tab-btn-modules" role="tab" aria-selected="false" aria-controls="panel-modules">MODULES (9)</button>
+      </div>
+
+      <!-- TAB 1: MODULE 4 OUTLINE + FAST EXAM CHEAT LEDGER -->
+      <div class="rail-panel" id="panel-outline" role="tabpanel" aria-labelledby="tab-btn-outline">
+        <nav class="rail-nav" aria-label="Module 4 outline">
+          <div class="rail-section-label">MODULE 04 INDEX (34 SLIDES)</div>
+          <a href="#overview" class="toc-link is-active" data-section="overview">
+            <span class="toc-slide">01–02</span>
+            <span>0. Title &amp; Objectives</span>
+          </a>
+          <a href="#part-1" class="toc-link" data-section="part-1">
+            <span class="toc-slide">03–05</span>
+            <span>1. What a Network Has to Do</span>
+          </a>
+          <a href="#part-2" class="toc-link" data-section="part-2">
+            <span class="toc-slide">06–08</span>
+            <span>2. Layers, Ports, TCP &amp; UDP</span>
+          </a>
+          <a href="#part-3" class="toc-link" data-section="part-3">
+            <span class="toc-slide">09–15</span>
+            <span>3. IP Addresses &amp; CIDR</span>
+          </a>
+          <a href="#part-4" class="toc-link" data-section="part-4">
+            <span class="toc-slide">16–22</span>
+            <span>4. Virtual Networks in Cloud</span>
+          </a>
+          <a href="#part-5" class="toc-link" data-section="part-5">
+            <span class="toc-slide">23–25</span>
+            <span>5. Filtering Traffic</span>
+          </a>
+          <a href="#part-6" class="toc-link" data-section="part-6">
+            <span class="toc-slide">26–28</span>
+            <span>6. DHCP, DNS &amp; Load Balancing</span>
+          </a>
+          <a href="#part-7" class="toc-link" data-section="part-7">
+            <span class="toc-slide">29–30</span>
+            <span>7. Under the Hood &amp; Distance</span>
+          </a>
+          <a href="#part-8" class="toc-link" data-section="part-8">
+            <span class="toc-slide">31–34</span>
+            <span>8. Glossary &amp; Summary</span>
+          </a>
+        </nav>
+
+        <div class="rail-cheat">
+          <div class="rail-section-label">FAST EXAM CHEAT LEDGER</div>
+          <div class="cheat-row">
+            <span class="cheat-key">CIDR Count</span>
+            <span><span class="code-tok">2^(32 - n)</span></span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">Reserved IPs</span>
+            <span>AWS/Azure <span class="hl">-5</span> · GCP <span class="hl">-4</span></span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">AWS /24 Usable</span>
+            <span><span class="hl">251</span> (256 − 5)</span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">Public IPv4 Cost</span>
+            <span><span class="hl">$0.005/hr</span> (~$3.65/mo)</span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">Fiber RTT</span>
+            <span><span class="code-tok">2 × dist ÷ 200,000 km/s</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: COMPLETE COURSE DIRECTORY (9 MODULES + EXAM HUBS) -->
+      <div class="rail-panel is-hidden" id="panel-modules" role="tabpanel" aria-labelledby="tab-btn-modules">
+        <div class="mod-list">
+          <div class="rail-section-label">SEN421 COURSE DIRECTORY</div>
+          <a href="../index.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">PORTAL</span><span class="mod-slides">HUB</span></div>
+            <div class="mod-name">Master Study Portal</div>
+          </a>
+          <a href="../Exam/final.html" class="mod-link is-crimson">
+            <div class="mod-link-top"><span class="mod-badge">FINAL EXAM</span><span class="mod-slides">380 SLIDES</span></div>
+            <div class="mod-name">Final Exam Roadmap &amp; Vault</div>
+          </a>
+          <a href="../Exam/midterm.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">MIDTERM</span><span class="mod-slides">42 Qs</span></div>
+            <div class="mod-name">Master Midterm Revision</div>
+          </a>
+          <a href="1_2.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M1 &amp; 2</span><span class="mod-slides">53 Slides</span></div>
+            <div class="mod-name">Cloud Computing &amp; Virtual Hardware</div>
+          </a>
+          <a href="3.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M3</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Migration to the Cloud</div>
+          </a>
+          <a href="4.html" class="mod-link is-current" aria-current="page">
+            <div class="mod-link-top"><span class="mod-badge">M4</span><span class="mod-slides">ACTIVE · 34</span></div>
+            <div class="mod-name">Cloud Networking</div>
+          </a>
+          <a href="5.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M5</span><span class="mod-slides">42 Slides</span></div>
+            <div class="mod-name">Cloud Connectivity &amp; Troubleshooting</div>
+          </a>
+          <a href="6.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M6</span><span class="mod-slides">38 Slides</span></div>
+            <div class="mod-name">Securing Cloud Resources</div>
+          </a>
+          <a href="7.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M7</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Identity and Access Management</div>
+          </a>
+          <a href="8.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M8</span><span class="mod-slides">43 Slides</span></div>
+            <div class="mod-name">Cloud Storage</div>
+          </a>
+          <a href="9.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M9</span><span class="mod-slides">49 Slides</span></div>
+            <div class="mod-name">Managing Cloud Performance</div>
+          </a>
+          <a href="10.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M10</span><span class="mod-slides">47 Slides</span></div>
+            <div class="mod-name">Cloud Automation</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        <span>[T] THEME · [H] HL</span>
+        <span id="rail-progress">00%</span>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         MAIN STUDY STREAM
+         ===================================================================== -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="rail-toggle-btn" id="rail-toggle" aria-expanded="true" aria-controls="left-rail">
+            <span aria-hidden="true">☰</span>
+            <span>MENU</span>
+          </button>
+          <div class="breadcrumb">
+            SEN421 <strong>//</strong> MODULE 04: CLOUD NETWORKING
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="status-indicator hide-sm">
+            <span class="status-square" aria-hidden="true"></span>
+            <span>34 SLIDES INDEXED</span>
+          </span>
+          <span id="topbar-pct">00% READ</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </header>
+
+      <main class="study-stream">
+        <!-- ===================================================================
+             OVERVIEW: HERO MASTHEAD, OBJECTIVES & 8-PART PLAN (Slides 1–2)
+             =================================================================== -->
+        <section id="overview" class="part-block">
+          <div class="dossier-hero">
+            <div>
+              <div class="hero-kicker">
+                <span class="slide-tag">SLIDE 01/34</span>
+                <span class="slide-tag">SLIDE 02/34</span>
+                <span>ISTANBUL AYDIN UNIVERSITY · COMPUTER ENGINEERING</span>
+              </div>
+
+              <h1 class="dossier-title">Cloud Networking</h1>
+
+              <p class="dossier-meta">
+                <strong>Instructor:</strong> Dr. Hazm Talab · <strong>Semester:</strong> Fall Semester<br />
+                <strong>Reading:</strong> West, J. <em>CompTIA Cloud+ Guide to Cloud Computing</em>, 2nd ed., Cengage, 2023, <span class="hl">Module 4</span>.
+              </p>
+            </div>
+
+            <div class="monolith-box">
+              <span class="monolith-label">SLIDE 02/34 // BY THE END OF TODAY YOU CAN</span>
+              <ul class="clean-list">
+                <li>Read <span class="hl">CIDR notation</span> and count usable addresses in a subnet;</li>
+                <li>Explain what makes a subnet <span class="hl">public or private</span> — and why that alone does not decide reachability;</li>
+                <li>Distinguish <span class="hl">stateful</span> from <span class="hl">stateless</span> filters and write basic three-tier rules.</li>
+              </ul>
+            </div>
+          </div>
+
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h2 class="plate-title">Today's Plan — 8 Core Parts</h2>
+              <span class="slide-tag">SLIDE 02/34</span>
+            </div>
+
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell"><span class="cell-mono">01 · Starting simple: what a network has to do</span></div>
+              <div class="grid-cell"><span class="cell-mono">02 · Network basics you need for the cloud</span></div>
+              <div class="grid-cell"><span class="cell-mono">03 · IP addresses and CIDR</span></div>
+              <div class="grid-cell"><span class="cell-mono">04 · Virtual networks in the cloud</span></div>
+              <div class="grid-cell"><span class="cell-mono">05 · Filtering traffic</span></div>
+              <div class="grid-cell"><span class="cell-mono">06 · Network services: addresses, names, LB</span></div>
+              <div class="grid-cell"><span class="cell-mono">07 · Under the hood, and why distance matters</span></div>
+              <div class="grid-cell"><span class="cell-mono">08 · Wrap-up and assignment</span></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 1: STARTING SIMPLE — WHAT A NETWORK HAS TO DO (Slides 3–5)
+             =================================================================== -->
+        <section id="part-1" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 01</span>
+              <h2 class="part-title">Starting Simple: What a Network Has to Do</h2>
+            </div>
+            <span class="part-slides">SLIDES 03/34 – 05/34</span>
+          </div>
+
+          <!-- Slide 3/34 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Where We Are &amp; Today's Core Networking Question</h3>
+              <span class="slide-tag">SLIDE 03/34</span>
+            </div>
+            <ul class="clean-list">
+              <li>Migration moves workloads to the cloud: assess, plan, migrate, test, operate.</li>
+              <li><span class="hl">Cutover</span> usually switches a <span class="hl">DNS entry</span>, <span class="hl">load-balancer targets</span>, or <span class="hl">routes</span>.</li>
+              <li>Large data moves over the network, and the network is often the slowest part.</li>
+            </ul>
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">TODAY'S QUESTION</span>
+              You have moved a web server and its database to the cloud. <strong>Who can reach them, how do they reach each other, and how do you keep everyone else out?</strong> Every answer is a networking decision.
+            </div>
+          </article>
+
+          <!-- Slide 4/34 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">The University Campus Analogy</h3>
+              <span class="slide-tag">SLIDE 04/34</span>
+            </div>
+
+            <div class="hairline-grid cols-5">
+              <div class="grid-cell">
+                <div class="cell-kicker">01 // ROOM NUMBER</div>
+                <div class="cell-title"><span class="hl">Addresses</span></div>
+                <p class="cell-body">Every room has a number so mail and people can find it.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">02 // BUILDINGS</div>
+                <div class="cell-title"><span class="hl">Subnets</span></div>
+                <p class="cell-body">Group rooms; some open to the public, others staff only.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">03 // CROSSING SIGNS</div>
+                <div class="cell-title"><span class="hl">Routes</span></div>
+                <p class="cell-body">Signs at each crossing tell which path leads where.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">04 // GATE SECURITY</div>
+                <div class="cell-title"><span class="hl">Firewalls</span></div>
+                <p class="cell-body">Security at the gate decides who may enter.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">05 // DIRECTORY</div>
+                <div class="cell-title"><span class="hl">DNS</span></div>
+                <p class="cell-body">Turns “Computer Engineering office” into building and room.</p>
+              </div>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">MAPPING</span>
+              A cloud network has the exact same parts: addresses, subnets, routes, firewalls, and DNS.
+            </div>
+          </article>
+
+          <!-- Slide 5/34 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">The Four Jobs of Any Network</h3>
+              <span class="slide-tag">SLIDE 05/34</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 18%;">Job</th>
+                    <th style="width: 44%;">Question It Answers</th>
+                    <th style="width: 38%;">In Today's Session</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="hl">Address</span></td>
+                    <td>Where is each machine?</td>
+                    <td>IP addresses, CIDR, subnets</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Route</span></td>
+                    <td>Which way should a message go to reach it?</td>
+                    <td>Route tables, gateways</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Filter</span></td>
+                    <td>Is this message allowed at all?</td>
+                    <td>Firewall rules</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Name</span></td>
+                    <td>What address belongs to this name?</td>
+                    <td>DNS</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="plate-copy">
+              On-premises, physical devices (routers, switches, firewalls) perform these jobs. In the cloud, you configure them as software settings carried out by the provider (though <strong>virtual appliances</strong>—such as a firewall running on a VM—also exist).
+            </p>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 2: NETWORK BASICS YOU NEED FOR THE CLOUD (Slides 6–8)
+             =================================================================== -->
+        <section id="part-2" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 02</span>
+              <h2 class="part-title">Network Basics You Need for the Cloud</h2>
+            </div>
+            <span class="part-slides">SLIDES 06/34 – 08/34</span>
+          </div>
+
+          <!-- Slide 6/34 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Layers: Who Does What (OSI Numbers in the Cloud)</h3>
+              <span class="slide-tag">SLIDE 06/34</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 22%;">OSI Layer</th>
+                    <th style="width: 30%;">Examples</th>
+                    <th style="width: 48%;">Where You Meet It in the Cloud</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono"><span class="hl">7 · Application</span></td>
+                    <td>HTTP, HTTPS (HTTP over TLS), DNS, SSH</td>
+                    <td>A <span class="hl">Layer 7 load balancer</span> reads host and path (for HTTPS, after decrypting TLS).</td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><span class="hl">4 · Transport</span></td>
+                    <td>TCP, UDP, port numbers</td>
+                    <td>A firewall rule: “allow TCP port 443”.</td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><span class="hl">3 · Network</span></td>
+                    <td>IP addresses, routing</td>
+                    <td>Subnets and route tables.</td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><span class="hl">2 · Data link</span></td>
+                    <td>MAC addresses, switches, VLANs</td>
+                    <td>The virtual switch inside each host.</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">1 · Physical</td>
+                    <td>Cables, fiber, signals</td>
+                    <td>Operated by provider inside the cloud; still yours in the office and on hybrid links.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">OSI VS. TCP/IP</span>
+              OSI also defines layers <strong>5 (session)</strong> and <strong>6 (presentation)</strong>; the <span class="hl">TCP/IP model</span> merges layers 5–7 into a single application layer.
+            </div>
+          </article>
+
+          <!-- Slide 7/34 -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Addresses and Ports (Default Ports Reference)</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 07/34</span>
+            </div>
+
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">THE ROOM</div>
+                <div class="cell-title"><span class="hl">IP address</span></div>
+                <p class="cell-body">Identifies a <strong>network interface</strong> — usually one per machine.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">THE COUNTER INSIDE</div>
+                <div class="cell-title"><span class="hl">Port</span> (with TCP or UDP)</div>
+                <p class="cell-body">Identifies a specific <strong>service endpoint</strong> on that machine.</p>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Port</th>
+                    <th>Protocol</th>
+                    <th>Default Service</th>
+                    <th>Port</th>
+                    <th>Protocol</th>
+                    <th>Default Service</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono"><span class="hl">22</span></td>
+                    <td class="mono">TCP</td>
+                    <td><strong>SSH</strong> (Linux remote login)</td>
+                    <td class="mono"><span class="hl">3306</span></td>
+                    <td class="mono">TCP</td>
+                    <td><strong>MySQL</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><span class="hl">3389</span></td>
+                    <td class="mono">TCP, also UDP</td>
+                    <td><strong>RDP</strong> (Windows remote desktop)</td>
+                    <td class="mono"><span class="hl">5432</span></td>
+                    <td class="mono">TCP</td>
+                    <td><strong>PostgreSQL</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><span class="hl">80 / 443</span></td>
+                    <td class="mono">TCP; 443 also UDP</td>
+                    <td><strong>HTTP / HTTPS</strong> (UDP: <span class="code-tok">HTTP/3</span>)</td>
+                    <td class="mono"><span class="hl">1433</span></td>
+                    <td class="mono">TCP</td>
+                    <td><strong>SQL Server</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><span class="hl">53</span></td>
+                    <td class="mono">UDP and TCP</td>
+                    <td><strong>DNS</strong></td>
+                    <td class="mono">—</td>
+                    <td class="mono">—</td>
+                    <td>—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="plate-copy">
+              Memorize these defaults—most firewall rules name one of them. Because any service can be configured on a custom port, always verify the actual configuration.
+            </p>
+          </article>
+
+          <!-- Slide 8/34 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">TCP vs. UDP</h3>
+              <span class="slide-tag">SLIDE 08/34</span>
+            </div>
+
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">CONNECTION-ORIENTED</div>
+                <div class="cell-title"><span class="hl">TCP</span></div>
+                <p class="cell-body">Sets up a connection first, acknowledges arrivals, and resends lost pieces. If the path fails too long, the connection breaks with an error.</p>
+                <ul class="clean-list">
+                  <li><strong>Reliable, in-order delivery</strong> while connected.</li>
+                  <li>Used by: <strong>web, SSH, databases</strong>.</li>
+                </ul>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">CONNECTIONLESS</div>
+                <div class="cell-title"><span class="hl">UDP</span></div>
+                <p class="cell-body">Sends each piece with no built-in delivery or ordering check. Apps may add their own (<span class="hl">QUIC</span> used by <span class="code-tok">HTTP/3</span> does).</p>
+                <ul class="clean-list">
+                  <li><strong>No connection setup</strong>, lower overhead.</li>
+                  <li>Used by: <strong>DNS queries, video calls, games</strong>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">FIREWALL TRAP</span>
+              Firewall rules specify <strong>protocol AND port</strong>: <span class="code-tok">TCP 443</span> is not <span class="code-tok">UDP 443</span>. Allowing the wrong protocol causes silent <span class="hl">timeouts</span>.
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 3: IP ADDRESSES AND CIDR (Slides 9–15)
+             =================================================================== -->
+        <section id="part-3" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 03</span>
+              <h2 class="part-title">IP Addresses and CIDR</h2>
+            </div>
+            <span class="part-slides">SLIDES 09/34 – 15/34</span>
+          </div>
+
+          <!-- Slide 9/34 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Public and Private IPv4 Addresses (RFC 1918)</h3>
+              <span class="slide-tag">SLIDE 09/34</span>
+            </div>
+
+            <p class="plate-copy">
+              An IPv4 address is <span class="hl">32 bits</span> written as four octets from <span class="code-tok">0</span> to <span class="code-tok">255</span> (e.g., <span class="code-tok">192.168.1.20</span>).
+            </p>
+
+            <ul class="clean-list">
+              <li><span class="hl">Public address</span> — globally unique and routed on the internet; actual reachability still depends on routes and firewalls.</li>
+              <li><span class="hl">Private address</span> — not routed on the internet; reused across homes and companies.</li>
+            </ul>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Private Range (RFC 1918)</th>
+                    <th>From – To</th>
+                    <th>Total Addresses</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono"><span class="hl">10.0.0.0/8</span></td>
+                    <td class="mono">10.0.0.0 – 10.255.255.255</td>
+                    <td class="mono">16,777,216</td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><span class="hl">172.16.0.0/12</span></td>
+                    <td class="mono">172.16.0.0 – 172.31.255.255</td>
+                    <td class="mono">1,048,576</td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><span class="hl">192.168.0.0/16</span></td>
+                    <td class="mono">192.168.0.0 – 192.168.255.255</td>
+                    <td class="mono">65,536</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="plate-copy">
+              In the standard IPv4 cloud design, machines receive private addresses by default; a public address is added only where the internet must reach the machine. (IPv6 and managed services follow other patterns.)
+            </p>
+          </article>
+
+          <!-- Slide 10/34: Reading CIDR Notation + 32-Bit SVG Schematic -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Reading CIDR Notation</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 10/34</span>
+            </div>
+
+            <p class="plate-copy">
+              <span class="hl">CIDR</span> (classless inter-domain routing) writes a block as <strong>starting address / fixed bits</strong>. In <span class="code-tok">10.0.0.0/16</span>, the first 16 bits (<span class="code-tok">10.0</span>) are fixed and the last 16 bits are free.
+            </p>
+
+            <!-- Inline SVG 32-bit CIDR Split Schematic -->
+            <div class="diagram-frame">
+              <div class="diagram-caption">
+                <span>SLIDE 10 SCHEMATIC // 32-BIT CIDR SPLIT</span>
+                <span>10.0.0.0/16 (8 BITS PER OCTET)</span>
+              </div>
+              <svg viewBox="0 0 760 106" class="diagram-svg" role="img" aria-label="32-bit CIDR split for 10.0.0.0/16 showing first 16 bits fixed and last 16 bits free">
+                <!-- Fixed Octets -->
+                <rect x="6" y="10" width="176" height="86" fill="var(--void)" stroke="var(--signal)" stroke-width="1.6" />
+                <text x="94" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--signal)" font-weight="600">OCTET 1 · 8 BITS FIXED</text>
+                <text x="94" y="66" text-anchor="middle" font-family="Syne, sans-serif" font-size="24" font-weight="800" fill="var(--ink)">10</text>
+
+                <rect x="196" y="10" width="176" height="86" fill="var(--void)" stroke="var(--signal)" stroke-width="1.6" />
+                <text x="284" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--signal)" font-weight="600">OCTET 2 · 8 BITS FIXED</text>
+                <text x="284" y="66" text-anchor="middle" font-family="Syne, sans-serif" font-size="24" font-weight="800" fill="var(--ink)">0</text>
+
+                <!-- Free Octets -->
+                <rect x="388" y="10" width="176" height="86" fill="var(--hull-elevated)" stroke="var(--titanium)" stroke-width="1.4" stroke-dasharray="5 3" />
+                <text x="476" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--titanium)" font-weight="600">OCTET 3 · 8 BITS FREE</text>
+                <text x="476" y="66" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="20" font-weight="600" fill="var(--ink)">0 – 255</text>
+
+                <rect x="578" y="10" width="176" height="86" fill="var(--hull-elevated)" stroke="var(--titanium)" stroke-width="1.4" stroke-dasharray="5 3" />
+                <text x="666" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--titanium)" font-weight="600">OCTET 4 · 8 BITS FREE</text>
+                <text x="666" y="66" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="20" font-weight="600" fill="var(--ink)">0 – 255</text>
+              </svg>
+            </div>
+
+            <div class="split-5-7">
+              <div class="monolith-box">
+                <span class="monolith-label">THE ONE RULE TO REMEMBER</span>
+                <div class="formula-main">addresses in /n = <span class="hl">2<sup>32 − n</sup></span></div>
+                <p class="monolith-body">
+                  For <span class="code-tok">0 ≤ n ≤ 32</span>. A <strong>bigger number</strong> after the slash means a <strong>smaller block</strong>. Starting address has all free bits set to zero.
+                </p>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Prefix</th>
+                      <th>Addresses</th>
+                      <th>Typical Use</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="mono"><span class="hl">/16</span></td><td class="mono">65,536</td><td>A whole cloud network</td></tr>
+                    <tr><td class="mono"><span class="hl">/20</span></td><td class="mono">4,096</td><td>A large subnet</td></tr>
+                    <tr><td class="mono"><span class="hl">/24</span></td><td class="mono">256</td><td>A common subnet</td></tr>
+                    <tr><td class="mono"><span class="hl">/28</span></td><td class="mono">16</td><td>A very small subnet</td></tr>
+                    <tr><td class="mono"><span class="hl">/32</span></td><td class="mono">1</td><td>One single address</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slides 11/34 & 12/34 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Worked Example: Reading a /23 Block</h3>
+                <span class="slide-tag">SLIDE 11/34</span>
+              </div>
+              <p class="plate-copy">
+                <strong>Question:</strong> Which addresses belong to <span class="code-tok">10.0.0.0/23</span>? Is <span class="code-tok">10.0.2.5</span> one of them?
+              </p>
+              <ol class="num-list">
+                <li><span class="num-idx">01</span><span><strong>Free bits:</strong> 32 − 23 = 9 → <span class="hl">2<sup>9</sup> = 512 addresses</span>.</span></li>
+                <li><span class="num-idx">02</span><span>512 = two groups of 256, so the third octet takes <span class="code-tok">0</span> and <span class="code-tok">1</span>.</span></li>
+                <li><span class="num-idx">03</span><span>Range: <span class="hl">10.0.0.0 – 10.0.1.255</span>.</span></li>
+                <li><span class="num-idx">04</span><span><span class="code-tok">10.0.2.5</span> has 2 in the third octet → <strong>NOT in the block</strong>.</span></li>
+              </ol>
+              <p class="cell-mono">RULE: /23 STARTS ON AN EVEN THIRD NUMBER (10.0.2.0/23 = 10.0.2.0–10.0.3.255).</p>
+            </article>
+
+            <article class="slide-plate slide-plate-accent">
+              <div class="plate-head">
+                <h3 class="plate-title">Subnets &amp; Reserved Addresses</h3>
+                <span class="slide-tag slide-tag-signal">SLIDE 12/34</span>
+              </div>
+              <p class="plate-copy">
+                A <span class="hl">subnet</span> is a smaller block cut from the network's block (<span class="code-tok">10.0.0.0/16</span> yields 256 subnets of <span class="code-tok">/24</span>).
+              </p>
+              <div class="monolith-box" style="margin-top: auto;">
+                <span class="monolith-label">PROVIDER RESERVED ADDRESSES</span>
+                <ul class="clean-list">
+                  <li>Providers keep network address, router, DNS, and broadcast addresses.</li>
+                  <li>AWS &amp; Azure reserve <span class="hl">5</span>; Google Cloud reserves <span class="hl">4</span> in a primary range.</li>
+                  <li>AWS/Azure <span class="code-tok">/24</span> = 256 − 5 = <span class="hl">251 usable</span> (not 256).</li>
+                  <li>AWS/Azure <span class="code-tok">/28</span> = 16 − 5 = <span class="hl">11 usable</span> (small subnets exhaust fast).</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- Slide 13/34: Worked Exercise -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Worked Exercise: Subnetting 10.20.0.0/16 Across 2 Availability Zones</h3>
+              <span class="slide-tag">SLIDE 13/34</span>
+            </div>
+
+            <p class="plate-copy">
+              <strong>Scenario:</strong> A company gets <span class="code-tok">10.20.0.0/16</span> and needs three tiers — <strong>web, application, database</strong> — across <strong>2 availability zones</strong>, each a <span class="code-tok">/24</span> (AWS IPv4).
+            </p>
+
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">01 // SIX SUBNETS</div>
+                <div class="cell-mono">
+                  Web: <span class="hl">10.20.0.0/24</span> (Zone A) · <span class="hl">10.20.1.0/24</span> (Zone B)<br />
+                  App: <span class="hl">10.20.2.0/24</span> (Zone A) · <span class="hl">10.20.3.0/24</span> (Zone B)<br />
+                  DB:  <span class="hl">10.20.4.0/24</span> (Zone A) · <span class="hl">10.20.5.0/24</span> (Zone B)
+                </div>
+                <p class="cell-body">(Any non-overlapping layout is valid.)</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">02 // LOCATE 10.20.3.77</div>
+                <p class="cell-body">Belongs to the Zone-B Application subnet: <span class="hl">10.20.3.0/24</span>.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">03 // USABLE ADDRESSES PER SUBNET (AWS)</div>
+                <p class="cell-body">256 − 5 = <span class="hl">251 usable addresses</span> per <span class="code-tok">/24</span>.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">04 // REMAINING /24 SUBNETS</div>
+                <p class="cell-body">256 − 6 = <span class="hl">250 subnets</span> left for future growth.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slides 14/34 & 15/34 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Plan Non-Overlapping Ranges</h3>
+                <span class="slide-tag">SLIDE 14/34</span>
+              </div>
+              <p class="plate-copy">Joining two networks directly (routing or peering) normally requires <span class="hl">non-overlapping</span> blocks.</p>
+              <div class="hairline-grid cols-2">
+                <div class="grid-cell">
+                  <div class="cell-kicker">BAD PLAN (OVERLAP)</div>
+                  <p class="cell-body">Office <span class="code-tok">10.0.0.0/16</span> + Cloud <span class="code-tok">10.0.0.0/16</span> (tutorial default). <span class="code-tok">10.0.1.5</span> exists in both → ambiguous routing.</p>
+                </div>
+                <div class="grid-cell grid-cell-hull">
+                  <div class="cell-kicker">GOOD PLAN (DISJOINT)</div>
+                  <p class="cell-body">Office <span class="code-tok">10.0.0.0/16</span>, Cloud <span class="code-tok">10.20.0.0/16</span>, Test <span class="code-tok">10.30.0.0/16</span> → direct peering works.</p>
+                </div>
+              </div>
+              <p class="cell-body">Fixing overlap later is slow and risky (re-addressing or NAT); avoiding it today costs nothing.</p>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">IPv4 Scarcity, Cost &amp; IPv6</h3>
+                <span class="slide-tag">SLIDE 15/34</span>
+              </div>
+              <ul class="clean-list">
+                <li><strong>IPv4:</strong> <span class="code-tok">2<sup>32</sup></span> ≈ 4.3 billion addresses (nearly exhausted, traded like property).</li>
+                <li><strong>AWS Public IPv4 fee (since Feb 1, 2024):</strong> <span class="hl">$0.005/hr</span> in use or idle ≈ <span class="hl">$3.65/mo</span> ($43.80/yr) per address.</li>
+                <li><strong>IPv6:</strong> <span class="hl">128-bit</span> (<span class="code-tok">2<sup>128</sup></span> ≈ 3.4 × 10<sup>38</sup>), hex notation e.g. <span class="code-tok">2001:db8::1</span>.</li>
+              </ul>
+              <div class="rule-banner" style="margin-top: auto;">
+                <span class="rule-tag">DESIGN RULE</span>
+                Give public IPs only to internet-facing entry points (usually the load balancer), while comparing total cost including NAT gateway charges.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 4: VIRTUAL NETWORKS IN THE CLOUD (Slides 16–22)
+             =================================================================== -->
+        <section id="part-4" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 04</span>
+              <h2 class="part-title">Virtual Networks in the Cloud</h2>
+            </div>
+            <span class="part-slides">SLIDES 16/34 – 22/34</span>
+          </div>
+
+          <!-- Slide 16/34 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">VPC / Virtual Network Scope by Provider</h3>
+              <span class="slide-tag">SLIDE 16/34</span>
+            </div>
+
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">AWS</div>
+                <div class="cell-title"><span class="hl">VPC</span></div>
+                <p class="cell-body"><strong>Network:</strong> One region.<br /><strong>Subnet:</strong> One availability zone.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">AZURE</div>
+                <div class="cell-title"><span class="hl">Virtual Network (VNet)</span></div>
+                <p class="cell-body"><strong>Network:</strong> One region.<br /><strong>Subnet:</strong> Covers all zones in that region.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">GOOGLE CLOUD</div>
+                <div class="cell-title"><span class="hl">VPC network</span></div>
+                <p class="cell-body"><strong>Network:</strong> Global.<br /><strong>Subnet:</strong> One region with its own address range.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 17/34 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Similar Ideas Under Different Names (AWS vs. Azure vs. GCP)</h3>
+              <span class="slide-tag">SLIDE 17/34</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Concept</th>
+                    <th>AWS</th>
+                    <th>Azure</th>
+                    <th>Google Cloud</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Your own network</td>
+                    <td>VPC</td>
+                    <td>Virtual Network (VNet)</td>
+                    <td>VPC network</td>
+                  </tr>
+                  <tr>
+                    <td>Main traffic filter</td>
+                    <td><span class="hl">Security group</span> (NIC; allow-only; stateful)</td>
+                    <td><span class="hl">Network security group</span> (subnet or NIC; allow &amp; deny; stateful)</td>
+                    <td><span class="hl">VPC firewall rules</span> (network-level targeting instances; allow &amp; deny; stateful)</td>
+                  </tr>
+                  <tr>
+                    <td>Extra subnet filter</td>
+                    <td><span class="hl">Network ACL</span> (allow &amp; deny; stateless)</td>
+                    <td>—</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td>Outbound-only internet</td>
+                    <td>NAT gateway (in public subnet)</td>
+                    <td>NAT Gateway (attached to subnets)</td>
+                    <td>Cloud NAT (on Cloud Router)</td>
+                  </tr>
+                  <tr>
+                    <td>Spreading traffic</td>
+                    <td>Elastic Load Balancing</td>
+                    <td>Load Balancer, Application Gateway</td>
+                    <td>Cloud Load Balancing</td>
+                  </tr>
+                  <tr>
+                    <td>DNS</td>
+                    <td>Route 53</td>
+                    <td>Azure DNS</td>
+                    <td>Cloud DNS</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">PORTABILITY WARNING</span>
+              Names map roughly; <strong>scope and behavior</strong> do not. Always verify attachment point and statefulness before porting rules.
+            </div>
+          </article>
+
+          <!-- Slides 18/34 & 19/34 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Route Tables (AWS Example)</h3>
+                <span class="slide-tag">SLIDE 18/34</span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Destination</th>
+                      <th>Target</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono"><strong>10.20.0.0/16</strong></td>
+                      <td><span class="hl">local</span> (stay inside network)</td>
+                    </tr>
+                    <tr>
+                      <td class="mono"><strong>0.0.0.0/0</strong></td>
+                      <td><span class="hl">internet gateway</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <ul class="clean-list">
+                <li><span class="code-tok">0.0.0.0/0</span> = <span class="hl">default route</span> (“every address”).</li>
+                <li><strong>Most specific match wins</strong> (largest prefix number): <span class="code-tok">10.20.4.9</span> matches both, so <span class="code-tok">/16</span> beats <span class="code-tok">/0</span> and stays local.</li>
+                <li>Replies are routed too: every path needs a <strong>route back</strong>.</li>
+              </ul>
+            </article>
+
+            <article class="slide-plate slide-plate-accent">
+              <div class="plate-head">
+                <h3 class="plate-title">Public &amp; Private Subnets (AWS, IPv4)</h3>
+                <span class="slide-tag slide-tag-signal">SLIDE 19/34</span>
+              </div>
+
+              <div class="hairline-grid cols-2">
+                <div class="grid-cell">
+                  <div class="cell-kicker">ROUTE TO IGW</div>
+                  <div class="cell-title"><span class="hl">Public subnet</span></div>
+                  <p class="cell-body">Sends <span class="code-tok">0.0.0.0/0</span> to the <span class="hl">internet gateway</span> (load balancers, web front ends).</p>
+                </div>
+                <div class="grid-cell grid-cell-hull">
+                  <div class="cell-kicker">NO ROUTE TO IGW</div>
+                  <div class="cell-title"><span class="hl">Private subnet</span></div>
+                  <p class="cell-body">No direct internet ingress (app servers, databases; public LB forwards to private machines).</p>
+                </div>
+              </div>
+
+              <div class="monolith-box" style="margin-top: auto;">
+                <span class="monolith-label">3 NETWORK CONDITIONS (NECESSARY, NOT SUFFICIENT)</span>
+                <p class="monolith-body">
+                  <strong>1.</strong> Public address + <strong>2.</strong> Route to internet gateway + <strong>3.</strong> Allowing firewall rules. The program must still listen and accept the request.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Slide 20/34: NAT Gateway + Inline SVG Flow Diagram -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Going Out Without Letting Anyone In: NAT Gateway</h3>
+              <span class="slide-tag">SLIDE 20/34</span>
+            </div>
+
+            <div class="diagram-frame">
+              <div class="diagram-caption">
+                <span>SLIDE 20 FLOW SCHEMATIC // NAT GATEWAY</span>
+                <span>OUTBOUND-ONLY INTERNET ACCESS</span>
+              </div>
+              <svg viewBox="0 0 780 128" class="diagram-svg" role="img" aria-label="NAT Gateway flow allowing outbound requests and replies from private subnet while blocking unsolicited inbound connections">
+                <!-- Private Machine -->
+                <rect x="6" y="14" width="210" height="100" fill="var(--void)" stroke="var(--rule-strong)" stroke-width="1.5" />
+                <text x="111" y="40" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Private Subnet VM</text>
+                <text x="111" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--titanium)">Route: 0.0.0.0/0 → NAT</text>
+                <text x="111" y="84" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">Private IP only</text>
+
+                <!-- Arrows Left -->
+                <line x1="226" y1="46" x2="294" y2="46" stroke="var(--ink)" stroke-width="1.6" />
+                <polygon points="294,41 304,46 294,51" fill="var(--ink)" />
+                <text x="265" y="38" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="var(--ink)">OUTBOUND</text>
+
+                <line x1="304" y1="80" x2="236" y2="80" stroke="var(--titanium)" stroke-width="1.4" stroke-dasharray="4 3" />
+                <polygon points="236,75 226,80 236,85" fill="var(--titanium)" />
+                <text x="265" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="var(--titanium)">REPLY</text>
+
+                <!-- NAT Gateway -->
+                <rect x="312" y="14" width="206" height="100" fill="var(--hull-elevated)" stroke="var(--signal)" stroke-width="1.8" />
+                <text x="415" y="40" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">NAT Gateway</text>
+                <text x="415" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--signal)">In Public Subnet (AWS)</text>
+                <text x="415" y="84" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">Holds Public IP</text>
+
+                <!-- Arrows Right -->
+                <line x1="528" y1="46" x2="594" y2="46" stroke="var(--ink)" stroke-width="1.6" />
+                <polygon points="594,41 604,46 594,51" fill="var(--ink)" />
+                <text x="566" y="38" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="var(--ink)">NAT IP OUT</text>
+
+                <line x1="604" y1="80" x2="544" y2="80" stroke="var(--crimson)" stroke-width="1.6" />
+                <line x1="538" y1="73" x2="548" y2="87" stroke="var(--crimson)" stroke-width="2" />
+                <line x1="548" y1="73" x2="538" y2="87" stroke="var(--crimson)" stroke-width="2" />
+                <text x="566" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="var(--crimson)">INBOUND BLOCKED</text>
+
+                <!-- Internet -->
+                <rect x="614" y="14" width="160" height="100" fill="var(--void)" stroke="var(--rule-strong)" stroke-width="1.5" />
+                <text x="694" y="56" text-anchor="middle" font-family="Syne, sans-serif" font-size="14" font-weight="700" fill="var(--ink)">Internet</text>
+                <text x="694" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">Update servers, APIs</text>
+              </svg>
+            </div>
+
+            <p class="plate-copy">
+              A <span class="hl">NAT gateway</span> translates private outbound traffic to its own public IP and delivers matching replies back; unsolicited internet-initiated connections find no translation and fail. Azure attaches NAT Gateway to subnets; GCP Cloud NAT runs on a Cloud Router. Billed <strong>hourly + per GB</strong> (alternative: <em>private endpoints</em>).
+            </p>
+          </article>
+
+          <!-- Slide 21/34: Three-Tier Multi-AZ Architecture SVG -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Putting It Together: Three-Tier Network (AWS 10.20.0.0/16)</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 21/34</span>
+            </div>
+
+            <div class="diagram-frame">
+              <div class="diagram-caption">
+                <span>SLIDE 21 ARCHITECTURE // MULTI-AZ THREE-TIER VPC</span>
+                <span>10.20.0.0/16 ACROSS ZONE A &amp; ZONE B</span>
+              </div>
+              <svg viewBox="0 0 780 410" class="diagram-svg" role="img" aria-label="Three-tier AWS VPC 10.20.0.0/16 across Availability Zone A and Availability Zone B">
+                <!-- Internet & IGW -->
+                <rect x="295" y="8" width="190" height="34" fill="var(--void)" stroke="var(--rule-strong)" stroke-width="1.4" />
+                <text x="390" y="29" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Internet (Users)</text>
+                <line x1="390" y1="42" x2="390" y2="66" stroke="var(--signal)" stroke-width="1.6" />
+                <text x="450" y="58" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--signal)">HTTPS (TCP 443)</text>
+
+                <rect x="295" y="66" width="190" height="32" fill="var(--signal)" />
+                <text x="390" y="86" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--on-signal)">INTERNET GATEWAY</text>
+
+                <!-- VPC Outer Boundary -->
+                <rect x="10" y="114" width="760" height="288" fill="var(--void)" stroke="var(--rule-strong)" stroke-width="1.5" />
+                <text x="24" y="134" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--titanium)">CLOUD NETWORK 10.20.0.0/16</text>
+
+                <!-- Connectors from IGW to AZ A & AZ B -->
+                <path d="M390,98 L390,114 M390,114 L200,114 L200,164 M390,114 L580,114 L580,164" fill="none" stroke="var(--signal)" stroke-width="1.4" />
+
+                <!-- AZ A Box -->
+                <rect x="28" y="146" width="344" height="240" fill="var(--hull)" stroke="var(--rule-strong)" stroke-width="1.2" stroke-dasharray="5 3" />
+                <text x="200" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--ink)">AVAILABILITY ZONE A</text>
+
+                <rect x="52" y="176" width="296" height="46" fill="var(--void)" stroke="var(--signal)" stroke-width="1.4" />
+                <text x="200" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--signal)">Public · 10.20.0.0/24</text>
+                <text x="200" y="213" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--ink-secondary)">load-balancer node, NAT</text>
+
+                <line x1="200" y1="222" x2="200" y2="244" stroke="var(--ink-secondary)" stroke-width="1.4" />
+                <text x="210" y="237" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--titanium)">TCP 8080</text>
+
+                <rect x="52" y="244" width="296" height="46" fill="var(--void)" stroke="var(--rule-strong)" stroke-width="1.3" />
+                <text x="200" y="264" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ink)">Application · 10.20.2.0/24</text>
+                <text x="200" y="281" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--ink-secondary)">app servers</text>
+
+                <line x1="200" y1="290" x2="200" y2="312" stroke="var(--ink-secondary)" stroke-width="1.4" />
+                <text x="210" y="305" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--titanium)">TCP 5432</text>
+
+                <rect x="52" y="312" width="296" height="46" fill="var(--hull-elevated)" stroke="var(--titanium)" stroke-width="1.4" />
+                <text x="200" y="332" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--titanium)">Database · 10.20.4.0/24</text>
+                <text x="200" y="349" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--ink)">primary database</text>
+
+                <!-- AZ B Box -->
+                <rect x="408" y="146" width="344" height="240" fill="var(--hull)" stroke="var(--rule-strong)" stroke-width="1.2" stroke-dasharray="5 3" />
+                <text x="580" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--ink)">AVAILABILITY ZONE B</text>
+
+                <rect x="432" y="176" width="296" height="46" fill="var(--void)" stroke="var(--signal)" stroke-width="1.4" />
+                <text x="580" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--signal)">Public · 10.20.1.0/24</text>
+                <text x="580" y="213" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--ink-secondary)">load-balancer node, NAT</text>
+
+                <line x1="580" y1="222" x2="580" y2="244" stroke="var(--ink-secondary)" stroke-width="1.4" />
+                <text x="590" y="237" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--titanium)">TCP 8080</text>
+
+                <rect x="432" y="244" width="296" height="46" fill="var(--void)" stroke="var(--rule-strong)" stroke-width="1.3" />
+                <text x="580" y="264" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ink)">Application · 10.20.3.0/24</text>
+                <text x="580" y="281" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--ink-secondary)">app servers</text>
+
+                <line x1="580" y1="290" x2="580" y2="312" stroke="var(--ink-secondary)" stroke-width="1.4" />
+                <text x="590" y="305" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--titanium)">TCP 5432</text>
+
+                <rect x="432" y="312" width="296" height="46" fill="var(--hull-elevated)" stroke="var(--titanium)" stroke-width="1.4" />
+                <text x="580" y="332" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--titanium)">Database · 10.20.5.0/24</text>
+                <text x="580" y="349" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--ink)">standby database</text>
+
+                <!-- Cross-AZ DB Replication Line -->
+                <line x1="348" y1="335" x2="432" y2="335" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="4 3" />
+                <text x="390" y="376" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--signal)">DASHED: DB REPLICATION</text>
+              </svg>
+            </div>
+
+            <div class="split-2">
+              <ul class="clean-list">
+                <li><strong>Requests:</strong> internet → load balancer → app servers (<span class="code-tok">TCP 8080</span>) → database (<span class="code-tok">TCP 5432</span>).</li>
+                <li><strong>Updates:</strong> app servers go outbound via the NAT gateway in their zone.</li>
+              </ul>
+              <ul class="clean-list">
+                <li><strong>Database:</strong> primary in A, standby in B; reached only from application subnets.</li>
+                <li><strong>Zone loss:</strong> survives only if the remaining zone has <strong>enough capacity</strong> and the DB fails over.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Slide 22/34 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Worked Exercise: Public or Private Subnet, and Public Address?</h3>
+              <span class="slide-tag">SLIDE 22/34</span>
+            </div>
+
+            <div class="pair-ledger">
+              <div class="pair-row">
+                <span><strong>1.</strong> Internet-facing load balancer for course registration website.</span>
+                <span class="pair-verdict"><span class="hl">Public subnet</span> + public IP</span>
+              </div>
+              <div class="pair-row">
+                <span><strong>2.</strong> PostgreSQL database behind it.</span>
+                <span class="pair-verdict"><span class="hl">Private subnet</span> · no public IP</span>
+              </div>
+              <div class="pair-row">
+                <span><strong>3.</strong> App server downloading nightly security updates.</span>
+                <span class="pair-verdict"><span class="hl">Private subnet</span> · NAT route</span>
+              </div>
+              <div class="pair-row">
+                <span><strong>4.</strong> Machine reading cloud storage hourly and writing reports.</span>
+                <span class="pair-verdict"><span class="hl">Private subnet</span> · private endpoint / NAT</span>
+              </div>
+            </div>
+
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">GOLDEN RULE</span>
+              Public only when the internet must <span class="hl">start the conversation</span>.
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 5: FILTERING TRAFFIC (Slides 23–25)
+             =================================================================== -->
+        <section id="part-5" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 05</span>
+              <h2 class="part-title">Filtering Traffic</h2>
+            </div>
+            <span class="part-slides">SLIDES 23/34 – 25/34</span>
+          </div>
+
+          <!-- Slide 23/34 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Two Levels of Filtering: Stateful vs. Stateless</h3>
+              <span class="slide-tag">SLIDE 23/34</span>
+            </div>
+
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">MACHINE / NIC LEVEL</div>
+                <div class="cell-title"><span class="hl">Security group</span> (Stateful)</div>
+                <p class="cell-body">Lists only <strong>allow rules</strong> (everything else denied). If a request is allowed in, its <strong>reply is allowed out automatically</strong>.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">SUBNET LEVEL</div>
+                <div class="cell-title"><span class="hl">Network ACL</span> (Stateless)</div>
+                <p class="cell-body"><strong>Allow and deny</strong> rules evaluated in numbered order. Every packet checked independently — <strong>replies need their own rule</strong>.</p>
+              </div>
+            </div>
+
+            <!-- Inline SVG Ephemeral Reply Port Schematic -->
+            <div class="diagram-frame">
+              <div class="diagram-caption">
+                <span>SLIDE 23 SCHEMATIC // STATELESS EPHEMERAL REPLY PORTS</span>
+                <span>AWS SUGGESTS OUTBOUND 1024–65535</span>
+              </div>
+              <svg viewBox="0 0 760 112" class="diagram-svg" role="img" aria-label="Browser on ephemeral port 53000 sending request to web server port 443 and receiving reply on port 53000">
+                <rect x="8" y="14" width="220" height="84" fill="var(--void)" stroke="var(--rule-strong)" stroke-width="1.4" />
+                <text x="118" y="46" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Browser</text>
+                <text x="118" y="70" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--titanium)">Ephemeral Port 53000</text>
+
+                <line x1="240" y1="38" x2="510" y2="38" stroke="var(--ink)" stroke-width="1.6" />
+                <polygon points="510,33 520,38 510,43" fill="var(--ink)" />
+                <text x="380" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink)">REQUEST → DEST PORT 443</text>
+
+                <line x1="520" y1="74" x2="250" y2="74" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="5 3" />
+                <polygon points="250,69 240,74 250,79" fill="var(--signal)" />
+                <text x="380" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--signal)">REPLY → DEST PORT 53000 (EPHEMERAL)</text>
+
+                <rect x="532" y="14" width="220" height="84" fill="var(--hull-elevated)" stroke="var(--signal)" stroke-width="1.5" />
+                <text x="642" y="46" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Web Server</text>
+                <text x="642" y="70" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--signal)">Listening Port 443</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Slides 24/34 & 25/34 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Three-Tier Security Group Rules</h3>
+                <span class="slide-tag">SLIDE 24/34</span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Firewall Of</th>
+                      <th>Allow In</th>
+                      <th>From</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Load balancer</td>
+                      <td class="mono"><span class="hl">TCP 443</span></td>
+                      <td class="mono">0.0.0.0/0</td>
+                    </tr>
+                    <tr>
+                      <td>App servers</td>
+                      <td class="mono"><span class="hl">TCP 8080</span></td>
+                      <td>LB's firewall group only</td>
+                    </tr>
+                    <tr>
+                      <td>Database</td>
+                      <td class="mono"><span class="hl">TCP 5432</span></td>
+                      <td>App servers' firewall group only</td>
+                    </tr>
+                    <tr>
+                      <td>Linux app (SSH)</td>
+                      <td class="mono"><span class="hl">TCP 22</span></td>
+                      <td>Admin VPN / bastion (better: managed session, no open port)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="cell-body">
+                Referencing another firewall group stays valid as machines scale. Open only what is needed: <span class="hl">least privilege</span>.
+              </p>
+            </article>
+
+            <article class="slide-plate slide-plate-accent">
+              <div class="plate-head">
+                <h3 class="plate-title">Common Firewall Mistakes</h3>
+                <span class="slide-tag slide-tag-signal">SLIDE 25/34</span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Mistake</th>
+                      <th>Consequence</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="hl">SSH (22)</span> / <span class="hl">RDP (3389)</span> open to <span class="code-tok">0.0.0.0/0</span></td>
+                      <td>Automated scanners find it quickly &amp; brute-force passwords.</td>
+                    </tr>
+                    <tr>
+                      <td>Database port open to internet</td>
+                      <td>Direct login attempts &amp; exploits bypassing app checks.</td>
+                    </tr>
+                    <tr>
+                      <td>Reply ports omitted in stateless filter</td>
+                      <td>Connections hang; looks like a dead/slow network.</td>
+                    </tr>
+                    <tr>
+                      <td>Temporary “testing” rules left behind</td>
+                      <td>A year later nobody knows why it's open or dares close it.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 6: NETWORK SERVICES — DHCP, DNS, LOAD BALANCING (Slides 26–28)
+             =================================================================== -->
+        <section id="part-6" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 06</span>
+              <h2 class="part-title">Network Services: Addresses, Names, Load Balancing</h2>
+            </div>
+            <span class="part-slides">SLIDES 26/34 – 28/34</span>
+          </div>
+
+          <!-- Slides 26/34 & 27/34 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">DHCP &amp; Static Public IPs</h3>
+                <span class="slide-tag">SLIDE 26/34</span>
+              </div>
+              <ul class="clean-list">
+                <li><span class="hl">DHCP</span> assigns private addresses automatically from the subnet.</li>
+                <li>A machine's <strong>private IP</strong> stays until the VM/NIC is deleted; auto-assigned <strong>public IPs</strong> usually change on stop/start.</li>
+                <li>Reserve a <span class="hl">static public IP</span> (AWS: <span class="hl">Elastic IP</span>) if it must never change — billed accordingly.</li>
+              </ul>
+              <div class="rule-banner" style="margin-top: auto;">
+                <span class="rule-tag">PRACTICAL RULE</span>
+                Prefer a <strong>stable DNS name</strong> over hard-coded IP addresses.
+              </div>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">DNS in the Cloud</h3>
+                <span class="slide-tag">SLIDE 27/34</span>
+              </div>
+              <p class="plate-copy">
+                <span class="hl">TTL</span> sets cache duration. <span class="hl">Public zones</span> resolve globally (<span class="code-tok">www.example.com</span>); <span class="hl">private zones</span> resolve only inside linked networks (<span class="code-tok">db.internal.example.com</span>).
+              </p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Record</th>
+                      <th>Points To</th>
+                      <th>Example</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="mono"><span class="hl">A</span></td><td>IPv4</td><td class="mono">db.internal → 10.20.4.15</td></tr>
+                    <tr><td class="mono"><span class="hl">AAAA</span></td><td>IPv6</td><td class="mono">www → 2001:db8::1</td></tr>
+                    <tr><td class="mono"><span class="hl">CNAME</span></td><td>Another name</td><td class="mono">shop → lb-123.provider.net</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="cell-mono">SECURITY: RESOLVING A NAME GRANTS ZERO ACCESS.</p>
+            </article>
+          </div>
+
+          <!-- Slide 28/34 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Load Balancers: Layer 4 vs. Layer 7</h3>
+              <span class="slide-tag">SLIDE 28/34</span>
+            </div>
+
+            <p class="plate-copy">
+              A <span class="hl">load balancer</span> is a single service endpoint spreading requests across healthy machines and dropping any node that fails its <span class="hl">health check</span>.
+            </p>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 18%;">Feature</th>
+                    <th style="width: 41%;"><span class="hl">Layer 4</span> (Network) Load Balancer</th>
+                    <th style="width: 41%;"><span class="hl">Layer 7</span> (Application) Load Balancer</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Inspects</td>
+                    <td>Addresses and ports only</td>
+                    <td>Web request: host, path, headers (after TLS decrypt)</td>
+                  </tr>
+                  <tr>
+                    <td>Routing</td>
+                    <td>“Send connection to a healthy machine”</td>
+                    <td>“Send <span class="code-tok">/api</span> here and <span class="code-tok">/images</span> there”</td>
+                  </tr>
+                  <tr>
+                    <td>Best for</td>
+                    <td>High-speed TCP and UDP services</td>
+                    <td>Websites and web APIs</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="plate-copy">
+              Surviving a zone outage requires healthy targets and <strong>spare capacity</strong> in each zone. Internet-facing LBs hold a public IP; internal LBs hold private IPs only.
+            </p>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 7: UNDER THE HOOD & WHY DISTANCE MATTERS (Slides 29–30)
+             =================================================================== -->
+        <section id="part-7" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 07</span>
+              <h2 class="part-title">Under the Hood, and Why Distance Matters</h2>
+            </div>
+            <span class="part-slides">SLIDES 29/34 – 30/34</span>
+          </div>
+
+          <!-- Slide 29/34 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Millions of Isolated Networks: VLAN vs. VXLAN &amp; SDN</h3>
+              <span class="slide-tag">SLIDE 29/34</span>
+            </div>
+
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">01 // 12-BIT ID</div>
+                <div class="cell-title"><span class="hl">VLAN</span></div>
+                <p class="cell-body">2<sup>12</sup> = 4,096 values (<strong>4,094 usable</strong> per switched network) — far too few for cloud scale.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">02 // 24-BIT OVERLAY</div>
+                <div class="cell-title"><span class="hl">VXLAN</span></div>
+                <p class="cell-body">Wraps customer packets inside host traffic with a 24-bit VNI → <strong>2<sup>24</sup> ≈ 16.7 million</strong> networks.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">03 // SOFTWARE DEFINED</div>
+                <div class="cell-title"><span class="hl">SDN</span></div>
+                <p class="cell-body">Central software computes rules (<span class="hl">control plane</span>); hosts enforce and forward (<span class="hl">data plane</span>). Instant creation without touching cables.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 30/34 -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Distance Still Matters (Speed of Light in Optical Fiber)</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 30/34</span>
+            </div>
+
+            <div class="monolith-box">
+              <span class="monolith-label">IDEALIZED FIBER ROUND-TRIP FORMULA (200,000 KM/S)</span>
+              <div class="formula-main">round trip = <span class="hl">2 × distance ÷ 200,000 km/s</span></div>
+              <div class="formula-sub">Example (Istanbul → Frankfurt): 2 × 1,870 ÷ 200,000 = 0.0187 s ≈ <strong>19 ms</strong></div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>From Istanbul To</th>
+                    <th>Straight-Line Distance</th>
+                    <th>Idealized RTT</th>
+                    <th style="width: 34%;">Relative Latency Scale</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Ankara</td>
+                    <td class="mono">~350 km</td>
+                    <td class="mono"><span class="hl">~3.5 ms</span></td>
+                    <td><div class="lat-track"><div class="lat-fill" style="width: 4%;"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Frankfurt</td>
+                    <td class="mono">~1,870 km</td>
+                    <td class="mono"><span class="hl">~19 ms</span></td>
+                    <td><div class="lat-track"><div class="lat-fill" style="width: 21%;"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Northern Virginia</td>
+                    <td class="mono">~8,420 km</td>
+                    <td class="mono"><span class="hl">~84 ms</span></td>
+                    <td><div class="lat-track"><div class="lat-fill lat-fill-signal" style="width: 93%;"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Tokyo</td>
+                    <td class="mono">~8,950 km</td>
+                    <td class="mono"><span class="hl">~90 ms</span></td>
+                    <td><div class="lat-track"><div class="lat-fill lat-fill-signal" style="width: 100%;"></div></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">REGION SELECTION</span>
+              Real RTT is often <strong>50%+ higher</strong> (non-straight fiber + router hops). Place workloads near users and colocate chatty tiers (app + DB) in the <strong>same region</strong>.
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 8: WRAP-UP, GLOSSARY, SUMMARY & ASSIGNMENT (Slides 31–34)
+             =================================================================== -->
+        <section id="part-8" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 08</span>
+              <h2 class="part-title">Wrap-Up, Revision Glossary, Summary &amp; Assignment</h2>
+            </div>
+            <span class="part-slides">SLIDES 31/34 – 34/34</span>
+          </div>
+
+          <!-- Slide 31/34: 15-Row Revision Glossary -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Words from the Networking Topic (15-Row Revision Glossary)</h3>
+              <span class="slide-tag">SLIDE 31/34</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 34%;">Term</th>
+                    <th>One-Line Definition</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="hl">Public / private address</span></td><td>Routed on the internet / not routed; reachability still needs routes and rules.</td></tr>
+                  <tr><td><span class="hl">CIDR, /n</span></td><td>A block of 2<sup>32 − n</sup> addresses; bigger n means smaller block.</td></tr>
+                  <tr><td><span class="hl">VPC / virtual network</span></td><td>Your own private network inside the provider.</td></tr>
+                  <tr><td><span class="hl">Subnet</span></td><td>A smaller block cut from the network's addresses.</td></tr>
+                  <tr><td><span class="hl">Route table / default route</span></td><td>Where each destination is sent / 0.0.0.0/0, everything else.</td></tr>
+                  <tr><td><span class="hl">Internet gateway</span></td><td>The network's door to the internet.</td></tr>
+                  <tr><td><span class="hl">Public / private subnet</span></td><td>(AWS, IPv4) Has / has no route to the internet gateway.</td></tr>
+                  <tr><td><span class="hl">NAT gateway</span></td><td>Lets private machines start outbound connections; replies return, inbound starts blocked.</td></tr>
+                  <tr><td><span class="hl">Stateful / stateless filter</span></td><td>Replies allowed automatically / every message checked independently.</td></tr>
+                  <tr><td><span class="hl">Least privilege</span></td><td>Open only what is needed, only to those who need it.</td></tr>
+                  <tr><td><span class="hl">DHCP</span></td><td>Hands out addresses automatically.</td></tr>
+                  <tr><td><span class="hl">Public / private DNS zone</span></td><td>Names anyone can resolve / only from linked networks.</td></tr>
+                  <tr><td><span class="hl">Layer 4 / Layer 7 LB</span></td><td>Routes by address &amp; port / by web request (host, path, headers).</td></tr>
+                  <tr><td><span class="hl">VLAN / VXLAN</span></td><td>4,094 usable IDs per switched network / ~16.7 million overlay IDs.</td></tr>
+                  <tr><td><span class="hl">SDN</span></td><td>Network decisions computed centrally (control plane), enforced by hosts (data plane).</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Slide 32/34: 8-Point Lecture Summary -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">8-Point Lecture Summary</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 32/34</span>
+            </div>
+
+            <ol class="num-list">
+              <li><span class="num-idx">01</span><span>A network has four jobs: <span class="hl">address</span>, <span class="hl">route</span>, <span class="hl">filter</span>, <span class="hl">name</span>. In the cloud each is a setting.</span></li>
+              <li><span class="num-idx">02</span><span>A <span class="code-tok">/n</span> IPv4 block holds 2<sup>32 − n</sup> addresses; AWS/Azure reserve <span class="hl">5</span>, Google Cloud <span class="hl">4</span>.</span></li>
+              <li><span class="num-idx">03</span><span>Choose <span class="hl">non-overlapping</span> ranges so networks can be joined directly later.</span></li>
+              <li><span class="num-idx">04</span><span>(AWS) Public subnets route to the internet gateway; private subnets reach out via <span class="hl">NAT</span> or endpoints.</span></li>
+              <li><span class="num-idx">05</span><span>First network check: public address + route + firewall rule — then the program itself.</span></li>
+              <li><span class="num-idx">06</span><span><span class="hl">Stateful</span> filters remember replies; <span class="hl">stateless</span> filters do not.</span></li>
+              <li><span class="num-idx">07</span><span>Prefer names to addresses; multi-AZ load balancers help only with sufficient spare capacity in each zone.</span></li>
+              <li><span class="num-idx">08</span><span><span class="hl">Distance</span> adds physical latency no provider can remove.</span></li>
+            </ol>
+          </article>
+
+          <!-- Slides 33/34 & 34/34 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">What to Do Next (Paper Design Task)</h3>
+                <span class="slide-tag">SLIDE 33/34</span>
+              </div>
+              <p class="plate-copy">
+                <strong>Reading:</strong> Module 4 in full + self-check questions. Preview Module 5, <em>Cloud Connectivity and Troubleshooting</em>.
+              </p>
+              <ol class="num-list">
+                <li><span class="num-idx">T1</span><span>Design a small online shop network: load balancer, app servers, and managed DB across 2 AZs.</span></li>
+                <li><span class="num-idx">T2</span><span>Choose the address block and every subnet; label each subnet's zone and public/private status.</span></li>
+                <li><span class="num-idx">T3</span><span>Write one public and one private route table, plus firewall rules per tier (protocol, port, source).</span></li>
+                <li><span class="num-idx">T4</span><span>Explain how app servers get updates, and in two sentences what happens if one zone fails.</span></li>
+              </ol>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">References &amp; Study Legend</h3>
+                <span class="slide-tag">SLIDE 34/34</span>
+              </div>
+              <ul class="clean-list">
+                <li>West, J. (2023). <em>CompTIA Cloud+ Guide to Cloud Computing</em>, 2nd ed. Cengage, Module 4.</li>
+                <li>RFC 1918 (Private Internets), RFC 4632 (CIDR), RFC 7348 (VXLAN).</li>
+                <li>AWS VPC User Guide &amp; IPv4 Pricing; Microsoft NSG Overview; Google Cloud VPC Firewall Rules.</li>
+                <li>CompTIA <em>Cloud+ (CV0-004) Exam Objectives</em>.</li>
+              </ul>
+              <div class="rule-banner" style="margin-top: auto;">
+                <span class="rule-tag">HIGHLIGHT SYSTEM</span>
+                Core exam keywords are marked in borderless yellow (<span class="hl">Exam Keyword</span>). Toggle ON/OFF from the left menu or press <strong>[H]</strong>; switch Night/Day with <strong>[T]</strong>.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Colophon Footer -->
+        <footer class="page-colophon">
+          <span>SEN421 · CLOUD ARCHITECTURE &amp; SERVICES · MODULE 04 (SLIDES 01–34)</span>
+          <div class="colophon-links">
+            <a href="3.html">← M3</a>
+            <a href="../index.html">PORTAL</a>
+            <a href="5.html">M5 →</a>
+            <a href="https://imd64.github.io/">NEXUS HUB ↗</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const root = document.documentElement;
+      const body = document.body;
+
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeState = document.getElementById("theme-state");
+      const hlToggle = document.getElementById("hl-toggle");
+      const hlState = document.getElementById("hl-state");
+      const railToggle = document.getElementById("rail-toggle");
+      const railCloseMobile = document.getElementById("rail-close-mobile");
+      const railBackdrop = document.getElementById("rail-backdrop");
+      const progressBar = document.getElementById("progress-bar");
+      const topbarPct = document.getElementById("topbar-pct");
+      const railProgress = document.getElementById("rail-progress");
+
+      const tabOutline = document.getElementById("tab-btn-outline");
+      const tabModules = document.getElementById("tab-btn-modules");
+      const panelOutline = document.getElementById("panel-outline");
+      const panelModules = document.getElementById("panel-modules");
+
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const sections = tocLinks
+        .map((link) => document.getElementById(link.dataset.section))
+        .filter(Boolean);
+
+      /* --------------------------------------------------------------------
+         1. Theme Persistence (Synced with nexus-theme & ca_theme)
+         -------------------------------------------------------------------- */
+      function getInitialTheme() {
+        try {
+          const saved = localStorage.getItem("nexus-theme") || localStorage.getItem("ca_theme");
+          if (saved === "light" || saved === "dark") return saved;
+        } catch (_) {}
+        return "dark";
+      }
+
+      function applyTheme(theme, persist) {
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          if (themeState) themeState.textContent = "DAY";
+        } else {
+          root.removeAttribute("data-theme");
+          if (themeState) themeState.textContent = "NIGHT";
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("nexus-theme", theme);
+            localStorage.setItem("ca_theme", theme);
+          } catch (_) {}
+        }
+      }
+
+      function toggleTheme() {
+        const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+        applyTheme(current === "dark" ? "light" : "dark", true);
+      }
+
+      applyTheme(getInitialTheme(), false);
+      themeToggle?.addEventListener("click", toggleTheme);
+
+      /* --------------------------------------------------------------------
+         2. Yellow Keyword Highlight Toggle (Synced with nexus-highlights)
+         -------------------------------------------------------------------- */
+      function applyHighlights(enabled, persist) {
+        root.classList.toggle("hl-off", !enabled);
+        if (hlToggle) hlToggle.setAttribute("aria-pressed", String(enabled));
+        if (hlState) hlState.textContent = enabled ? "ON" : "OFF";
+        if (persist) {
+          try {
+            const val = enabled ? "on" : "off";
+            localStorage.setItem("nexus-highlights", val);
+            localStorage.setItem("ca_highlights", val);
+          } catch (_) {}
+        }
+      }
+
+      const savedHL = (() => {
+        try {
+          return localStorage.getItem("nexus-highlights") || localStorage.getItem("ca_highlights");
+        } catch (_) {
+          return null;
+        }
+      })();
+      applyHighlights(savedHL !== "off", false);
+
+      function toggleHighlights() {
+        applyHighlights(root.classList.contains("hl-off"), true);
+      }
+
+      hlToggle?.addEventListener("click", toggleHighlights);
+
+      /* --------------------------------------------------------------------
+         3. Cross-Tab Real-Time Sync (storage event)
+         -------------------------------------------------------------------- */
+      window.addEventListener("storage", (event) => {
+        if (event.key === "nexus-theme" || event.key === "ca_theme") {
+          applyTheme(event.newValue === "light" ? "light" : "dark", false);
+        } else if (event.key === "nexus-highlights" || event.key === "ca_highlights") {
+          applyHighlights(event.newValue !== "off", false);
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         4. Rail Tabs (OUTLINE / MODULES (9))
+         -------------------------------------------------------------------- */
+      function switchTab(which) {
+        const showOutline = which === "outline";
+        tabOutline?.classList.toggle("is-active", showOutline);
+        tabModules?.classList.toggle("is-active", !showOutline);
+        tabOutline?.setAttribute("aria-selected", String(showOutline));
+        tabModules?.setAttribute("aria-selected", String(!showOutline));
+        panelOutline?.classList.toggle("is-hidden", !showOutline);
+        panelModules?.classList.toggle("is-hidden", showOutline);
+      }
+
+      tabOutline?.addEventListener("click", () => switchTab("outline"));
+      tabModules?.addEventListener("click", () => switchTab("modules"));
+
+      /* --------------------------------------------------------------------
+         5. Left Instrument Rail Collapse (Desktop) & Drawer (Mobile)
+         -------------------------------------------------------------------- */
+      function isMobileViewport() {
+        return window.innerWidth <= 1080;
+      }
+
+      function closeMobileRail() {
+        body.classList.remove("rail-open-mobile");
+        railToggle?.setAttribute("aria-expanded", "false");
+      }
+
+      try {
+        if (!isMobileViewport() && localStorage.getItem("nexus-rail-collapsed") === "true") {
+          body.classList.add("rail-collapsed");
+          railToggle?.setAttribute("aria-expanded", "false");
+        }
+      } catch (_) {}
+
+      function toggleRail() {
+        if (isMobileViewport()) {
+          const opening = !body.classList.contains("rail-open-mobile");
+          body.classList.toggle("rail-open-mobile", opening);
+          railToggle?.setAttribute("aria-expanded", String(opening));
+        } else {
+          const collapsing = !body.classList.contains("rail-collapsed");
+          body.classList.toggle("rail-collapsed", collapsing);
+          railToggle?.setAttribute("aria-expanded", String(!collapsing));
+          try {
+            localStorage.setItem("nexus-rail-collapsed", String(collapsing));
+          } catch (_) {}
+        }
+      }
+
+      railToggle?.addEventListener("click", toggleRail);
+      railCloseMobile?.addEventListener("click", closeMobileRail);
+      railBackdrop?.addEventListener("click", closeMobileRail);
+
+      tocLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (isMobileViewport()) closeMobileRail();
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         6. Keyboard Shortcuts: [T] Theme, [H] Highlights, [Ctrl+B / [] Rail, [Esc]
+         -------------------------------------------------------------------- */
+      document.addEventListener("keydown", (event) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if (
+          (event.ctrlKey && event.key.toLowerCase() === "b") ||
+          (!event.ctrlKey && !event.metaKey && !event.altKey && event.key === "[")
+        ) {
+          event.preventDefault();
+          toggleRail();
+          return;
+        }
+
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+        const key = event.key.toLowerCase();
+        if (key === "t") {
+          event.preventDefault();
+          toggleTheme();
+        } else if (key === "h") {
+          event.preventDefault();
+          toggleHighlights();
+        } else if (key === "escape" && body.classList.contains("rail-open-mobile")) {
+          closeMobileRail();
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         7. Scroll Progress & Real-Time Section ScrollSpy
+         -------------------------------------------------------------------- */
+      function updateScrollTelemetry() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+        const pctStr = String(pct).padStart(2, "0") + "%";
+
+        if (progressBar) progressBar.style.width = pct + "%";
+        if (topbarPct) topbarPct.textContent = pctStr + " READ";
+        if (railProgress) railProgress.textContent = pctStr;
+
+        let activeId = sections[0]?.id || "";
+        const offset = 140;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= offset) {
+            activeId = sec.id;
+          }
+        }
+        tocLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.dataset.section === activeId);
+        });
+      }
+
+      window.addEventListener("scroll", updateScrollTelemetry, { passive: true });
+      window.addEventListener("resize", updateScrollTelemetry, { passive: true });
+      updateScrollTelemetry();
+    })();
+  </script>
+</body>
+</html>

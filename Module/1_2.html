@@ -1,0 +1,3683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEN421 · M01–02 — Cloud Computing & Virtual Hardware | NEXUS Study Core</title>
+  <meta name="description" content="Complete exam study notes for SEN421 Cloud Architecture and Services Modules 1 & 2 (Slides 01/53–53/53). Istanbul Aydın University, Dept. of Computer Engineering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2307080A'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23ECE9E2' stroke-width='1.5'/><rect x='13.5' y='13.5' width='5' height='5' fill='%23FF4D00'/></svg>" />
+
+  <!-- Instant Anti-FOUC Theme & Highlight Hydration -->
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("nexus-theme") || localStorage.getItem("ca_theme");
+        if (theme === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+        var hl = localStorage.getItem("nexus-highlights") || localStorage.getItem("ca_highlights");
+        if (hl === "off") {
+          document.documentElement.classList.add("hl-off");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       NEXUS STUDY CORE — SEN421 // MODULES 01 & 02
+       Art Direction: Orbital Flight-Manual Brutalism
+       Zero gradients · Zero glassmorphism · Zero drop shadows · Strict 0px radii
+       ========================================================================== */
+
+    :root {
+      /* Orbital Night Deck (Default) */
+      --void: #07080a;
+      --hull: #0f1115;
+      --hull-elevated: #15181f;
+      --ink: #ece9e2;
+      --ink-secondary: #9aa0ac;
+      --ink-dim: #646b78;
+      --rule: #232730;
+      --rule-strong: #3d4454;
+
+      /* Strict 2-Accent System + Crimson Exam Accent */
+      --signal: #ff4d00;
+      --on-signal: #07080a;
+      --titanium: #c8bfa8;
+      --crimson: #be123c;
+      --crimson-hover: #e11d48;
+      --on-crimson: #ffffff;
+
+      /* Single Borderless Yellow Keyword Highlight */
+      --hl-bg: rgba(250, 204, 21, 0.22);
+      --hl-ink: #fef08a;
+
+      /* Typography — Zero Inter / Roboto / Poppins / system-ui */
+      --font-display: "Syne", "Arial Black", sans-serif;
+      --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+      --rail-width: 288px;
+      --topbar-height: 54px;
+      --ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      /* Lunar Daylight Flight Manual */
+      --void: #eae6dc;
+      --hull: #e1ddd2;
+      --hull-elevated: #d6d1c4;
+      --ink: #111317;
+      --ink-secondary: #414650;
+      --ink-dim: #6b707a;
+      --rule: #c2bcb1;
+      --rule-strong: #111317;
+
+      --signal: #d43800;
+      --on-signal: #faf8f2;
+      --titanium: #6e6146;
+      --crimson: #9f1239;
+      --crimson-hover: #be123c;
+      --on-crimson: #ffffff;
+
+      --hl-bg: #fde047;
+      --hl-ink: #111317;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--void);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--void);
+      color: var(--ink);
+      line-height: 1.62;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    ::selection {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: -2px;
+    }
+
+    /* ==========================================================================
+       SINGLE BORDERLESS YELLOW KEYWORD HIGHLIGHTER
+       ========================================================================== */
+    .hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      padding: 0.04em 0.28em;
+      margin: 0 0.02em;
+      border: none;
+      border-bottom: none;
+      border-radius: 0;
+      font-weight: 600;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    html.hl-off .hl {
+      background-color: transparent !important;
+      color: inherit !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-bottom: none !important;
+      font-weight: inherit !important;
+    }
+
+    /* ==========================================================================
+       APP SHELL: LEFT INSTRUMENT RAIL + MAIN STUDY STREAM
+       ========================================================================== */
+    .app-layout {
+      display: grid;
+      grid-template-columns: var(--rail-width) minmax(0, 1fr);
+      min-height: 100vh;
+      transition: grid-template-columns 0.2s var(--ease-mech);
+    }
+
+    body.rail-collapsed .app-layout {
+      grid-template-columns: 0px minmax(0, 1fr);
+    }
+
+    .left-rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background-color: var(--hull);
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 90;
+      transition: transform 0.2s var(--ease-mech), opacity 0.15s ease;
+    }
+
+    body.rail-collapsed .left-rail {
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+      border-right: none;
+    }
+
+    .rail-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: var(--topbar-height);
+      flex-shrink: 0;
+    }
+
+    .hub-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+    }
+
+    .hub-back:hover {
+      color: var(--signal);
+    }
+
+    .rail-close-mobile {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    .rail-course {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      border-left: 3px solid var(--signal);
+      flex-shrink: 0;
+    }
+
+    .rail-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .rail-code {
+      color: var(--signal);
+      font-weight: 600;
+    }
+
+    .rail-week {
+      color: var(--titanium);
+    }
+
+    .rail-course-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .rail-course-sub {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--ink-dim);
+      margin-top: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Pinned Crimson Final Exam Shortcut */
+    .rail-final-wrap {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--hull-elevated);
+      flex-shrink: 0;
+    }
+
+    .rail-final-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+      border: 1px solid var(--crimson);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .rail-final-link:hover {
+      background-color: var(--crimson-hover);
+      border-color: var(--crimson-hover);
+    }
+
+    .rail-final-badge {
+      padding: 1px 5px;
+      background-color: var(--void);
+      color: var(--ink);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      margin-right: 6px;
+    }
+
+    /* Controls Cluster inside Left Menu */
+    .rail-controls {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .rail-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .control-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.07em;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .control-btn:hover {
+      border-color: var(--ink);
+      background-color: var(--hull-elevated);
+    }
+
+    .control-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .keycap {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--rule-strong);
+      font-size: 0.63rem;
+      color: var(--titanium);
+      flex-shrink: 0;
+    }
+
+    .state-pill {
+      padding: 2px 6px;
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-secondary);
+    }
+
+    .control-btn[aria-pressed="true"] .state-pill-hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      border-color: transparent;
+    }
+
+    /* Rail Switcher Tabs (OUTLINE / MODULES (9)) */
+    .rail-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      flex-shrink: 0;
+    }
+
+    .rail-tab-btn {
+      padding: 10px 8px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      color: var(--ink-dim);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .rail-tab-btn:first-child {
+      border-right: 1px solid var(--rule);
+    }
+
+    .rail-tab-btn:hover {
+      color: var(--ink);
+      background-color: var(--hull);
+    }
+
+    .rail-tab-btn.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--signal);
+      background-color: var(--hull);
+    }
+
+    .rail-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rail-panel.is-hidden {
+      display: none;
+    }
+
+    /* TOC Index in Left Rail */
+    .rail-nav {
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .rail-nav .rail-section-label {
+      padding: 0 6px 6px;
+    }
+
+    .toc-link {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+      padding: 6px 8px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.77rem;
+      line-height: 1.28;
+      border-left: 2px solid transparent;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .toc-link:hover {
+      background-color: var(--void);
+      color: var(--ink);
+    }
+
+    .toc-link.is-active {
+      background-color: var(--void);
+      color: var(--ink);
+      border-left-color: var(--signal);
+      font-weight: 600;
+    }
+
+    .toc-slide {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc-link.is-active .toc-slide {
+      color: var(--signal);
+    }
+
+    /* Modules Directory List */
+    .mod-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mod-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 10px;
+      background-color: var(--void);
+      border: 1px solid var(--rule);
+      text-decoration: none;
+      color: var(--ink-secondary);
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .mod-link:hover {
+      border-color: var(--rule-strong);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-current {
+      border-color: var(--signal);
+      border-left: 3px solid var(--signal);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-crimson {
+      border-color: var(--crimson);
+      border-left: 3px solid var(--crimson);
+    }
+
+    .mod-link.is-crimson:hover {
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+    }
+
+    .mod-link.is-crimson:hover .mod-name,
+    .mod-link.is-crimson:hover .mod-badge,
+    .mod-link.is-crimson:hover .mod-slides {
+      color: var(--on-crimson);
+    }
+
+    .mod-link-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+    }
+
+    .mod-badge {
+      color: var(--titanium);
+      font-weight: 600;
+    }
+
+    .mod-link.is-current .mod-badge {
+      color: var(--signal);
+    }
+
+    .mod-link.is-crimson .mod-badge {
+      color: var(--crimson-hover);
+    }
+
+    .mod-slides {
+      color: var(--ink-dim);
+    }
+
+    .mod-name {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    /* Fast Exam Cheat Ledger in Left Rail */
+    .rail-cheat {
+      margin-top: auto;
+      padding: 14px 18px;
+      border-top: 1px solid var(--rule);
+      background-color: var(--void);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cheat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cheat-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cheat-key {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--titanium);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .rail-footer {
+      padding: 11px 18px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.07em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Top Telemetry Strip */
+    .main-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      height: var(--topbar-height);
+      background-color: var(--void);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 clamp(16px, 3vw, 40px);
+    }
+
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      pointer-events: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--signal);
+      transition: width 0.08s linear;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .rail-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 10px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rail-toggle-btn:hover {
+      background-color: var(--ink);
+      color: var(--void);
+      border-color: var(--ink);
+    }
+
+    .breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb strong {
+      color: var(--ink);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-secondary);
+    }
+
+    .status-square {
+      width: 6px;
+      height: 6px;
+      background-color: var(--signal);
+      display: inline-block;
+    }
+
+    .rail-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(7, 8, 10, 0.74);
+      z-index: 85;
+    }
+
+    /* ==========================================================================
+       CONTENT STREAM & STRUCTURAL PRIMITIVES
+       ========================================================================== */
+    .study-stream {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 48px) clamp(16px, 3.5vw, 44px) 96px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(44px, 5.5vw, 68px);
+    }
+
+    .part-block {
+      scroll-margin-top: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding-top: 10px;
+      padding-bottom: 14px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .part-header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .part-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+    }
+
+    .part-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .part-slides {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Masthead Hero (Part 0) */
+    .dossier-hero {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(24px, 3.5vw, 38px) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.95fr);
+      gap: 28px;
+      align-items: end;
+    }
+
+    .hero-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--titanium);
+      margin-bottom: 14px;
+    }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      background-color: var(--ink);
+      color: var(--void);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      white-space: nowrap;
+    }
+
+    .slide-tag-signal {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .dossier-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.4vw, 3.5rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .dossier-meta {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .dossier-meta strong {
+      color: var(--ink);
+    }
+
+    .monolith-box {
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      padding: 18px 20px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .monolith-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.13em;
+      color: var(--signal);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .monolith-body {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .monolith-body strong {
+      color: var(--ink);
+    }
+
+    /* Slide Plate Card (Flat Matte, Sharp Hairlines) */
+    .slide-plate {
+      border: 1px solid var(--rule);
+      background-color: var(--void);
+      padding: clamp(20px, 2.8vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .slide-plate-accent {
+      border-top: 2px solid var(--signal);
+    }
+
+    .plate-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .plate-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 1.9vw, 1.38rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .tag-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .plate-copy {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .plate-copy strong {
+      color: var(--ink);
+    }
+
+    /* Hairline Grids (1px structural grid, zero rounded cards) */
+    .hairline-grid {
+      display: grid;
+      gap: 1px;
+      background-color: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+    .grid-cell {
+      background-color: var(--void);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .grid-cell-hull {
+      background-color: var(--hull);
+    }
+
+    .cell-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--signal);
+      text-transform: uppercase;
+    }
+
+    .cell-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .cell-body {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .cell-body strong {
+      color: var(--ink);
+    }
+
+    .cell-mono {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--titanium);
+      line-height: 1.5;
+    }
+
+    .cell-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    /* Rule Banners & Blockquotes */
+    .rule-banner {
+      padding: 14px 18px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--signal);
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .rule-banner strong {
+      color: var(--ink);
+    }
+
+    .rule-banner-strong {
+      background-color: var(--hull-elevated);
+      border-color: var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      color: var(--ink);
+    }
+
+    .rule-tag {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+      text-transform: uppercase;
+      margin-right: 8px;
+    }
+
+    .quote-block {
+      padding: 16px 20px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--titanium);
+    }
+
+    .quote-text {
+      font-style: italic;
+      font-size: 0.93rem;
+      color: var(--ink);
+      line-height: 1.65;
+      margin: 8px 0 10px;
+    }
+
+    /* Clean Bullet & Numbered Lists */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .clean-list li {
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.56;
+    }
+
+    .clean-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--signal);
+      font-family: var(--font-mono);
+    }
+
+    .clean-list strong {
+      color: var(--ink);
+    }
+
+    .num-list {
+      list-style: none;
+      border: 1px solid var(--rule);
+      background-color: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .num-list li {
+      background-color: var(--void);
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+    }
+
+    .num-list strong {
+      color: var(--ink);
+    }
+
+    .num-idx {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--signal);
+    }
+
+    /* Exercise / Test Ledger Rows */
+    .pair-ledger {
+      border: 1px solid var(--rule);
+      background-color: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .pair-row {
+      background-color: var(--void);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 20px;
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+    }
+
+    .pair-row strong {
+      color: var(--ink);
+    }
+
+    .pair-verdict {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      padding: 3px 8px;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--hull);
+      white-space: nowrap;
+    }
+
+    /* Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule-strong);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.84rem;
+    }
+
+    .data-table thead {
+      background-color: var(--hull);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .data-table th {
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--titanium);
+    }
+
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-secondary);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover {
+      background-color: var(--hull);
+    }
+
+    .data-table td strong,
+    .data-table td:first-child {
+      color: var(--ink);
+    }
+
+    .data-table .center {
+      text-align: center;
+    }
+
+    .data-table .mono {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Shared Responsibility Ownership Badges */
+    .owner-you {
+      display: inline-block;
+      min-width: 72px;
+      padding: 2px 8px;
+      background-color: var(--signal);
+      color: var(--on-signal);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .owner-provider {
+      display: inline-block;
+      min-width: 72px;
+      padding: 2px 8px;
+      background-color: var(--hull-elevated);
+      color: var(--ink-secondary);
+      border: 1px solid var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .row-locked td {
+      background-color: var(--hull);
+    }
+
+    /* Architectural Diagram Plates */
+    .diagram-frame {
+      background-color: var(--hull);
+      border: 1px solid var(--rule);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .diagram-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Nested Architecture Wireframe (Slide 10 & Slide 37) */
+    .stack-shell {
+      border: 1px solid var(--rule-strong);
+      background-color: var(--void);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stack-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: var(--titanium);
+      text-transform: uppercase;
+    }
+
+    .stack-layer {
+      border: 1px solid var(--rule-strong);
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-align: center;
+      color: var(--ink);
+      background-color: var(--hull);
+    }
+
+    .stack-layer-signal {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+      font-weight: 600;
+    }
+
+    .stack-layer-solid {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--void);
+      font-weight: 600;
+    }
+
+    .stack-vms {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stack-vms-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vm-box {
+      border: 1px solid var(--rule-strong);
+      background-color: var(--void);
+      padding: 10px 8px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink);
+    }
+
+    .vm-box span {
+      display: block;
+      font-size: 0.64rem;
+      color: var(--ink-dim);
+      margin-top: 2px;
+    }
+
+    /* Asymmetric Splits */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .split-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Colophon */
+    .page-colophon {
+      margin-top: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-strong);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+    }
+
+    .colophon-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .colophon-links a,
+    .page-colophon a {
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--rule-strong);
+      padding: 6px 12px;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .colophon-links a:hover,
+    .page-colophon a:hover {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .app-layout,
+      body.rail-collapsed .app-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .left-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(304px, 88vw);
+        transform: translateX(-100%);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      body.rail-open-mobile .left-rail {
+        transform: translateX(0);
+      }
+
+      body.rail-open-mobile .rail-backdrop {
+        display: block;
+      }
+
+      .rail-close-mobile {
+        display: inline-block;
+      }
+
+      .dossier-hero,
+      .split-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .cols-6 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .cols-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .split-2,
+      .cols-2,
+      .cols-3,
+      .cols-4,
+      .cols-5,
+      .cols-6,
+      .stack-vms {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-right .hide-sm {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="rail-backdrop" id="rail-backdrop" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <!-- =====================================================================
+         LEFT INSTRUMENT RAIL (Navigation + Highlight Toggle + Theme Toggle)
+         ===================================================================== -->
+    <aside class="left-rail" id="left-rail" aria-label="Course navigation and study controls">
+      <div class="rail-header">
+        <a href="https://imd64.github.io/" class="hub-back" title="Return to NEXUS Hub">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <line x1="0" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <rect x="9.5" y="9.5" width="5" height="5" fill="var(--signal)" />
+          </svg>
+          <span>NEXUS HUB</span>
+        </a>
+        <button type="button" class="rail-close-mobile" id="rail-close-mobile" aria-label="Close navigation menu">CLOSE</button>
+      </div>
+
+      <div class="rail-course">
+        <div class="rail-code-row">
+          <span class="rail-code">SEN421</span>
+          <span class="rail-week">MODULES 01 &amp; 02</span>
+        </div>
+        <div class="rail-course-title">Cloud Computing &amp; Virtual Hardware</div>
+        <div class="rail-course-sub">SLIDES 01–53 · EXAM NOTES</div>
+      </div>
+
+      <!-- Pinned Crimson Final Exam Shortcut -->
+      <div class="rail-final-wrap">
+        <a href="../Exam/final.html" class="rail-final-link">
+          <span><span class="rail-final-badge">FINAL</span>Final Exam Roadmap</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Toggleable Controls Inside Left Menu -->
+      <div class="rail-controls">
+        <div class="rail-section-label">INSTRUMENT CONTROLS</div>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="hl-toggle"
+          aria-pressed="true"
+          title="Toggle yellow keyword highlights (Shortcut: H)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">H</span>
+            <span>HIGHLIGHTS</span>
+          </span>
+          <span class="state-pill state-pill-hl" id="hl-state">ON</span>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="theme-toggle"
+          title="Toggle Night Deck / Day Manual theme (Shortcut: T)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">T</span>
+            <span>THEME</span>
+          </span>
+          <span class="state-pill" id="theme-state">NIGHT</span>
+        </button>
+      </div>
+
+      <!-- Two-Tab Switcher: OUTLINE / MODULES (9) -->
+      <div class="rail-tabs" role="tablist" aria-label="Sidebar views">
+        <button type="button" class="rail-tab-btn is-active" id="tab-btn-outline" role="tab" aria-selected="true" aria-controls="panel-outline">OUTLINE</button>
+        <button type="button" class="rail-tab-btn" id="tab-btn-modules" role="tab" aria-selected="false" aria-controls="panel-modules">MODULES (9)</button>
+      </div>
+
+      <!-- TAB 1: MODULE 1 & 2 OUTLINE + FAST EXAM CHEAT LEDGER -->
+      <div class="rail-panel" id="panel-outline" role="tabpanel" aria-labelledby="tab-btn-outline">
+        <nav class="rail-nav" aria-label="SEN421 Module 1 and 2 index">
+          <div class="rail-section-label">MODULE INDEX (53 SLIDES)</div>
+          <a href="#part-0" class="toc-link is-active" data-section="part-0">
+            <span class="toc-slide">01–05</span>
+            <span>0. Course Information</span>
+          </a>
+          <a href="#part-1" class="toc-link" data-section="part-1">
+            <span class="toc-slide">06–12</span>
+            <span>1. What You Already Use</span>
+          </a>
+          <a href="#part-2" class="toc-link" data-section="part-2">
+            <span class="toc-slide">13–21</span>
+            <span>2. What Makes It Cloud</span>
+          </a>
+          <a href="#part-3" class="toc-link" data-section="part-3">
+            <span class="toc-slide">22–25</span>
+            <span>3. Deployment Models</span>
+          </a>
+          <a href="#part-4" class="toc-link" data-section="part-4">
+            <span class="toc-slide">26–30</span>
+            <span>4. Cloud Service Models</span>
+          </a>
+          <a href="#part-5" class="toc-link" data-section="part-5">
+            <span class="toc-slide">31–33</span>
+            <span>5. Cloud Providers &amp; Billing</span>
+          </a>
+          <a href="#part-6" class="toc-link" data-section="part-6">
+            <span class="toc-slide">34–35</span>
+            <span>6. Troubleshooting Method</span>
+          </a>
+          <a href="#part-7" class="toc-link" data-section="part-7">
+            <span class="toc-slide">36–38</span>
+            <span>7. 1 Computer → Many</span>
+          </a>
+          <a href="#part-8" class="toc-link" data-section="part-8">
+            <span class="toc-slide">39–40</span>
+            <span>8. Processors &amp; Memory</span>
+          </a>
+          <a href="#part-9" class="toc-link" data-section="part-9">
+            <span class="toc-slide">41–44</span>
+            <span>9. VMs in the Cloud</span>
+          </a>
+          <a href="#part-10" class="toc-link" data-section="part-10">
+            <span class="toc-slide">45–48</span>
+            <span>10. Alternatives to VMs</span>
+          </a>
+          <a href="#part-11" class="toc-link" data-section="part-11">
+            <span class="toc-slide">49–53</span>
+            <span>11. Glossaries &amp; Summary</span>
+          </a>
+        </nav>
+
+        <!-- Fast Exam Cheat Box -->
+        <div class="rail-cheat">
+          <div class="rail-section-label">FAST EXAM CHEAT LEDGER</div>
+          <div class="cheat-row">
+            <span class="cheat-key">NIST 800-145</span>
+            <span><span class="hl">5 chars</span> · <span class="hl">4 deploy</span> · <span class="hl">3 service</span></span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">Always Yours</span>
+            <span><span class="hl">Data</span> &amp; <span class="hl">access</span> control</span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">Egress</span>
+            <span>Data <span class="hl">leaving provider</span> (paid)</span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">Type 1 vs Type 2</span>
+            <span><span class="hl">Bare metal</span> vs <span class="hl">Hosted OS</span></span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">vCPU / Containers</span>
+            <span><span class="hl">Turn on real core</span> · <span class="hl">Shared kernel</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: COMPLETE COURSE DIRECTORY (9 MODULES + EXAM HUBS) -->
+      <div class="rail-panel is-hidden" id="panel-modules" role="tabpanel" aria-labelledby="tab-btn-modules">
+        <div class="mod-list">
+          <div class="rail-section-label">SEN421 COURSE DIRECTORY</div>
+          <a href="../index.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">PORTAL</span><span class="mod-slides">HUB</span></div>
+            <div class="mod-name">Master Study Portal</div>
+          </a>
+          <a href="../Exam/final.html" class="mod-link is-crimson">
+            <div class="mod-link-top"><span class="mod-badge">FINAL</span><span class="mod-slides">380 SLIDES</span></div>
+            <div class="mod-name">Final Exam Roadmap &amp; Vault</div>
+          </a>
+          <a href="../Exam/midterm.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">MIDTERM</span><span class="mod-slides">42 Qs</span></div>
+            <div class="mod-name">42 Scenario Questions</div>
+          </a>
+          <a href="1_2.html" class="mod-link is-current" aria-current="page">
+            <div class="mod-link-top"><span class="mod-badge">M1 &amp; 2</span><span class="mod-slides">ACTIVE · 53</span></div>
+            <div class="mod-name">Cloud Computing &amp; Virtual Hardware</div>
+          </a>
+          <a href="3.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M3</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Migration to the Cloud</div>
+          </a>
+          <a href="4.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M4</span><span class="mod-slides">34 Slides</span></div>
+            <div class="mod-name">Cloud Networking</div>
+          </a>
+          <a href="5.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M5</span><span class="mod-slides">42 Slides</span></div>
+            <div class="mod-name">Connectivity &amp; Troubleshooting</div>
+          </a>
+          <a href="6.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M6</span><span class="mod-slides">38 Slides</span></div>
+            <div class="mod-name">Securing Cloud Resources</div>
+          </a>
+          <a href="7.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M7</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Identity &amp; Access Management</div>
+          </a>
+          <a href="8.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M8</span><span class="mod-slides">43 Slides</span></div>
+            <div class="mod-name">Cloud Storage</div>
+          </a>
+          <a href="9.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M9</span><span class="mod-slides">49 Slides</span></div>
+            <div class="mod-name">Managing Cloud Performance</div>
+          </a>
+          <a href="10.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M10</span><span class="mod-slides">47 Slides</span></div>
+            <div class="mod-name">Cloud Automation</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        <span>[T] THEME · [H] HL · [Ctrl+B]</span>
+        <span id="rail-progress">00%</span>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         MAIN STUDY STREAM
+         ===================================================================== -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="rail-toggle-btn" id="rail-toggle" aria-expanded="true" aria-controls="left-rail">
+            <span aria-hidden="true">☰</span>
+            <span>MENU</span>
+          </button>
+          <div class="breadcrumb">
+            SEN421 <strong>//</strong> MODULES 01 &amp; 02: CLOUD COMPUTING &amp; VIRTUAL HARDWARE
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="status-indicator hide-sm">
+            <span class="status-square" aria-hidden="true"></span>
+            <span>53 SLIDES INDEXED</span>
+          </span>
+          <span id="topbar-pct">00% READ</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </header>
+
+      <main class="study-stream">
+        <!-- ===================================================================
+             PART 0: COURSE INFORMATION (Slides 1/53 – 5/53)
+             =================================================================== -->
+        <section id="part-0" class="part-block">
+          <div class="dossier-hero">
+            <div>
+              <div class="hero-kicker">
+                <span class="slide-tag">SLIDE 01/53</span>
+                <span class="slide-tag">SLIDE 02/53</span>
+                <span>ISTANBUL AYDIN UNIVERSITY · COMPUTER ENGINEERING</span>
+              </div>
+
+              <h1 class="dossier-title">Cloud Computing &amp; Virtual Hardware</h1>
+
+              <p class="dossier-meta">
+                <strong>Instructor:</strong> Dr. Hazm Talab · <strong>Semester:</strong> Fall Semester<br />
+                <strong>Reading:</strong> West, J. <em>CompTIA Cloud+ Guide to Cloud Computing</em>, 2nd ed., Cengage, 2024 — Module 1 (Sections 1-1 to 1-5) and Module 2 (Sections 2-1 to 2-4).
+              </p>
+            </div>
+
+            <div class="monolith-box">
+              <span class="monolith-label">SLIDE 03/53 // WHAT "ANALYZE" MEANS</span>
+              <p class="monolith-body">
+                Given a real system, you can explain <strong>why it was built that way</strong>, and <strong>what would break if you changed it</strong>. Listing service names is not analysis.
+              </p>
+            </div>
+          </div>
+
+          <!-- Today's 12-Part Plan (Slide 2/53) -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h2 class="plate-title">Today's Plan — 12 Lecture Sections</h2>
+              <span class="slide-tag">SLIDE 02/53</span>
+            </div>
+
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell"><span class="cell-mono">01 · Course information</span></div>
+              <div class="grid-cell"><span class="cell-mono">02 · Starting from what you already use</span></div>
+              <div class="grid-cell"><span class="cell-mono">03 · What makes something cloud computing</span></div>
+              <div class="grid-cell"><span class="cell-mono">04 · Cloud deployment models</span></div>
+              <div class="grid-cell"><span class="cell-mono">05 · Cloud service models</span></div>
+              <div class="grid-cell"><span class="cell-mono">06 · Cloud service providers</span></div>
+              <div class="grid-cell"><span class="cell-mono">07 · Troubleshooting method</span></div>
+              <div class="grid-cell"><span class="cell-mono">08 · How one computer becomes many</span></div>
+              <div class="grid-cell"><span class="cell-mono">09 · Processors and memory in VMs</span></div>
+              <div class="grid-cell"><span class="cell-mono">10 · Virtual machines in the cloud</span></div>
+              <div class="grid-cell"><span class="cell-mono">11 · Alternatives to virtual machines</span></div>
+              <div class="grid-cell"><span class="cell-mono">12 · Wrap-up and assignment</span></div>
+            </div>
+          </article>
+
+          <!-- Slides 3/53, 4/53, 5/53 -->
+          <div class="split-3">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Course Objectives</h3>
+                <span class="slide-tag">03/53</span>
+              </div>
+              <ul class="clean-list">
+                <li>Understand the core ideas and principles of cloud computing.</li>
+                <li>Understand the available techniques, platforms, and open problems.</li>
+                <li>Analyze the architecture and design of different cloud platforms.</li>
+                <li>Design and build cloud applications.</li>
+                <li>Design and build data and database services for the cloud.</li>
+              </ul>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Topics We Will Cover</h3>
+                <span class="slide-tag">04/53</span>
+              </div>
+              <div class="hairline-grid cols-2">
+                <div class="grid-cell grid-cell-hull"><span class="cell-mono">01 · Intro to cloud</span></div>
+                <div class="grid-cell grid-cell-hull"><span class="cell-mono">02 · Virtual hardware</span></div>
+                <div class="grid-cell"><span class="cell-mono">03 · Cloud migration</span></div>
+                <div class="grid-cell"><span class="cell-mono">04 · Cloud networking</span></div>
+                <div class="grid-cell"><span class="cell-mono">05 · Connectivity &amp; TS</span></div>
+                <div class="grid-cell"><span class="cell-mono">06 · Securing resources</span></div>
+                <div class="grid-cell"><span class="cell-mono">07 · IAM</span></div>
+                <div class="grid-cell"><span class="cell-mono">08 · Cloud storage</span></div>
+                <div class="grid-cell"><span class="cell-mono">09 · Performance</span></div>
+                <div class="grid-cell"><span class="cell-mono">10 · Cloud automation</span></div>
+              </div>
+              <p class="cell-body">
+                The first topics are the technical foundation; falling behind there makes later topics hard to follow.
+              </p>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Assessment</h3>
+                <span class="slide-tag">05/53</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Component</th>
+                      <th>Qty</th>
+                      <th>Weight</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Final exam</td>
+                      <td class="mono">1</td>
+                      <td class="mono"><span class="hl">40%</span></td>
+                    </tr>
+                    <tr>
+                      <td>Midterm exam</td>
+                      <td class="mono">1</td>
+                      <td class="mono"><span class="hl">30%</span></td>
+                    </tr>
+                    <tr>
+                      <td>Project assignment</td>
+                      <td class="mono">1</td>
+                      <td class="mono">20%</td>
+                    </tr>
+                    <tr>
+                      <td>Short exam (quiz)</td>
+                      <td class="mono">1</td>
+                      <td class="mono">10%</td>
+                    </tr>
+                    <tr class="row-locked">
+                      <td><strong>Total</strong></td>
+                      <td class="mono">—</td>
+                      <td class="mono"><strong>100%</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 1: STARTING FROM WHAT YOU ALREADY USE (Slides 6/53 – 12/53)
+             =================================================================== -->
+        <section id="part-1" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 01</span>
+              <h2 class="part-title">Starting From What You Already Use</h2>
+            </div>
+            <span class="part-slides">SLIDES 06/53 – 12/53</span>
+          </div>
+
+          <!-- Slides 6/53 & 7/53 -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">You Already Use the Cloud Every Day &amp; Where Your Photos Really Are</h3>
+              <div class="tag-group">
+                <span class="slide-tag">SLIDE 06/53</span>
+                <span class="slide-tag">SLIDE 07/53</span>
+              </div>
+            </div>
+
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">EVERYDAY EXAMPLES // SLIDE 06</div>
+                <ul class="clean-list">
+                  <li>Opened email in a web browser, not stored on your own disk.</li>
+                  <li>Took a photo on phone → appeared on laptop a minute later.</li>
+                  <li>Watched a video without downloading the file first.</li>
+                  <li>Bought a new phone, signed in, and messages came back.</li>
+                  <li>Two people edited the same document at the same time.</li>
+                </ul>
+                <div class="cell-foot">
+                  QUESTION: Your phone holds a few hundred GB, yet email, photos, and videos are much larger. Where is it all stored?
+                </div>
+              </div>
+
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">PHYSICAL REALITY // SLIDE 07</div>
+                <ul class="clean-list">
+                  <li>Files sit on <span class="hl">hard disks</span>, inside computers, inside a <span class="hl">large building</span>.</li>
+                  <li>The building belongs to a company such as Google, Amazon, Microsoft, or Apple.</li>
+                  <li>It may be in another city, or another country.</li>
+                  <li>Your phone holds a copy or small preview — it is a window onto the files, not where they live.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">WHAT "CLOUD" REALLY MEANS</span>
+              “The cloud” is not floating and invisible. It is <strong>other people's computers</strong>, in buildings, with electricity bills and security guards. You are renting space and time on them.
+            </div>
+          </article>
+
+          <!-- Slides 8/53 & 9/53 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Own vs. Rent Computing Power</h3>
+                <span class="slide-tag">SLIDE 08/53</span>
+              </div>
+
+              <div class="hairline-grid cols-2">
+                <div class="grid-cell">
+                  <div class="cell-kicker">OWN THE COMPUTERS</div>
+                  <ul class="clean-list">
+                    <li>Pay the <span class="hl">full price</span> at the start.</li>
+                    <li>Find room, power, and cooling.</li>
+                    <li>Install, update, and repair them.</li>
+                    <li>Yours whether you use them or not.</li>
+                  </ul>
+                </div>
+
+                <div class="grid-cell grid-cell-hull">
+                  <div class="cell-kicker">RENT (CLOUD)</div>
+                  <ul class="clean-list">
+                    <li>Someone else buys and keeps them.</li>
+                    <li>Use them <span class="hl">over the internet</span>.</li>
+                    <li>Pay only for the <span class="hl">hours you use</span>.</li>
+                    <li>Stop at any time.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Comparison: Electricity Utility</h3>
+                <span class="slide-tag">SLIDE 09/53</span>
+              </div>
+
+              <ul class="clean-list">
+                <li>Plug in a device and power is simply there.</li>
+                <li>Pay for the <span class="hl">units actually used</span>.</li>
+                <li>Plug in one lamp or twenty, and supply still works.</li>
+                <li>Somebody else builds and repairs the power stations.</li>
+              </ul>
+
+              <div class="rule-banner">
+                <span class="rule-tag">WHERE THE ANALOGY STOPS</span>
+                Electricity is all the same. Computing is not: your data must be kept <span class="hl">private</span>, kept <span class="hl">correct</span>, and kept under acceptable <span class="hl">laws</span>.
+              </div>
+            </article>
+          </div>
+
+          <!-- Slide 10/53: Four Foundational Words + Architecture Stack -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Four Words We Will Use All Semester</h3>
+              <span class="slide-tag">SLIDE 10/53</span>
+            </div>
+
+            <div class="diagram-frame">
+              <div class="diagram-caption">
+                <span>SLIDE 10 ARCHITECTURE STACK</span>
+                <span>DATA CENTER → SERVER → HYPERVISOR → VMS</span>
+              </div>
+
+              <div class="stack-shell">
+                <div class="stack-label">01 // DATA CENTER (Building: backup power, cooling, fire protection, fast network)</div>
+                <div class="stack-shell" style="background-color: var(--hull);">
+                  <div class="stack-label">02 // PHYSICAL SERVER (Rack-mounted hardware: real CPU, RAM, disk)</div>
+                  <div class="stack-layer stack-layer-signal">03 // HYPERVISOR (Software dividing CPU, memory &amp; disk across VMs)</div>
+                  <div class="stack-vms">
+                    <div class="vm-box">VM 01 · OWN OS<span>04 // Virtualization</span></div>
+                    <div class="vm-box">VM 02 · OWN OS<span>04 // Virtualization</span></div>
+                    <div class="vm-box">VM 03 · OWN OS<span>04 // Virtualization</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <ul class="clean-list">
+              <li><span class="hl">Server</span> — a computer that does work for other computers. Physically it is ordinary hardware mounted in a rack.</li>
+              <li><span class="hl">Data center</span> — a building made to hold servers, with backup power, cooling, fire protection, and fast network connections.</li>
+              <li><span class="hl">Virtualization</span> — software that splits one physical server into several separate <span class="hl">virtual machines (VMs)</span>, each running its own operating system.</li>
+              <li><span class="hl">Hypervisor</span> — the software that creates those virtual machines and shares the real CPU, memory, and disk among them.</li>
+            </ul>
+
+            <div class="rule-banner">
+              <span class="rule-tag">FOUNDATION</span>
+              Cloud computing is built on <span class="hl">virtualization</span>: one physical computer acts as many separate ones.
+            </div>
+          </article>
+
+          <!-- Slides 11/53 & 12/53 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Who Is Who in the Cloud</h3>
+              <span class="slide-tag">SLIDE 11/53</span>
+            </div>
+
+            <div class="hairline-grid cols-5">
+              <div class="grid-cell">
+                <div class="cell-kicker">01</div>
+                <div class="cell-title"><span class="hl">Cloud provider</span></div>
+                <p class="cell-body">Owns buildings &amp; servers, sells their use (<span class="hl">Amazon</span>, <span class="hl">Microsoft</span>, <span class="hl">Google</span>).</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">02</div>
+                <div class="cell-title"><span class="hl">Customer</span></div>
+                <p class="cell-body">Person or company renting from the provider. <strong>In this course, that is you.</strong></p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">03</div>
+                <div class="cell-title"><span class="hl">End user</span></div>
+                <p class="cell-body">The person using the application the customer built.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">04</div>
+                <div class="cell-title"><span class="hl">Account</span></div>
+                <p class="cell-body">Your relationship with the provider. Every resource and charge belongs to it.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">05</div>
+                <div class="cell-title"><span class="hl">Console</span></div>
+                <p class="cell-body">Provider's website to create/delete resources (also CLI &amp; programming API).</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Cloud Computing in One Sentence (and Why We Make It Precise)</h3>
+              <span class="slide-tag">SLIDE 12/53</span>
+            </div>
+
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">FIRST DEFINITION</span>
+              Using computers someone else owns and operates, reaching them <span class="hl">over a network</span>, paying for <span class="hl">what you use</span>.
+            </div>
+
+            <p class="plate-copy">
+              That sentence is <strong>too loose</strong>: renting one <span class="hl">fixed server</span> for a year also fits it, and that is <strong>not cloud computing</strong>. Precision comes in three steps:
+            </p>
+
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 01 // PART 2</div>
+                <p class="cell-body"><strong>What features</strong> make something cloud computing at all.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 02 // PART 3</div>
+                <p class="cell-body"><strong>Who owns it</strong> and who is allowed to use it (<span class="hl">Deployment models</span>).</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 03 // PART 4</div>
+                <p class="cell-body"><strong>How much of it</strong> you run yourself (<span class="hl">Service models</span>).</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 2: WHAT MAKES SOMETHING CLOUD COMPUTING (Slides 13/53 – 21/53)
+             =================================================================== -->
+        <section id="part-2" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 02</span>
+              <h2 class="part-title">What Makes Something Cloud Computing (NIST SP 800-145)</h2>
+            </div>
+            <span class="part-slides">SLIDES 13/53 – 21/53</span>
+          </div>
+
+          <!-- Slides 13/53, 14/53, 15/53 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">On-Premises vs. Capacity Guessing &amp; The 40× Registration Spike</h3>
+              <div class="tag-group">
+                <span class="slide-tag">SLIDE 13/53</span>
+                <span class="slide-tag">SLIDE 14/53</span>
+                <span class="slide-tag">SLIDE 15/53</span>
+              </div>
+            </div>
+
+            <p class="plate-copy">
+              <span class="hl">On-premises</span> means the organization owns and runs everything itself: building, power, cooling, door locks, servers, storage, network gear, cables, OS updates, and 3 a.m. repair staff. <strong>Consequence:</strong> you must buy computers before knowing real demand, and delivery takes <span class="hl">weeks or months</span>.
+            </p>
+
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">MISTAKE 01 // BUY TOO MANY</div>
+                <ul class="clean-list">
+                  <li>Enough capacity for the busiest day of the year.</li>
+                  <li>Every other day, most machines sit idle.</li>
+                  <li>Money is already spent and hardware depreciates yearly.</li>
+                </ul>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">MISTAKE 02 // BUY TOO FEW</div>
+                <ul class="clean-list">
+                  <li>Enough capacity for a normal day.</li>
+                  <li>On the busiest day, the system <span class="hl">slows down or stops</span>.</li>
+                  <li>Fails exactly when the most people need it.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">THE TRAP (SLIDE 14)</span>
+              When the number of computers is fixed, you only choose which mistake to make. Cloud computing removes the choice because capacity is <strong>not fixed</strong>.
+            </div>
+
+            <div class="monolith-box">
+              <span class="monolith-label">SLIDE 15/53 // WORKED DISCUSSION — 40× REGISTRATION SPIKE</span>
+              <p class="monolith-body">
+                <strong>Question:</strong> A university runs student registration on its own servers. During registration week, <strong>40× as many students</strong> use it as in a normal week. How many servers should it buy, and what do they do during the other 51 weeks?<br />
+                <strong>Answer:</strong> Pay for <span class="hl">what you actually use</span>, not the busiest week. On-premises, 39/40ths of the servers would sit idle for 51 weeks.
+              </p>
+            </div>
+          </article>
+
+          <!-- Slides 16/53 & 17/53: NIST SP 800-145 -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Standard Definition (NIST SP 800-145) &amp; The 5 Essential Characteristics</h3>
+              <div class="tag-group">
+                <span class="slide-tag slide-tag-signal">SLIDE 16/53</span>
+                <span class="slide-tag slide-tag-signal">SLIDE 17/53</span>
+              </div>
+            </div>
+
+            <div class="quote-block">
+              <span class="cell-kicker"><span class="hl">NIST SP 800-145</span> (<span class="hl">Mell &amp; Grance, 2011</span>)</span>
+              <p class="quote-text">
+                “Cloud computing is a model for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources (e.g. networks, servers, storage, applications, and services) that can be rapidly provisioned and released with minimal management effort or service provider interaction.”
+              </p>
+              <p class="cell-body">
+                <strong>In plainer words:</strong> get computing whenever you want it, over the network, from a shared supply, and give it back when done — without asking anyone.
+              </p>
+            </div>
+
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">PILLAR 01</div>
+                <div class="cell-title"><span class="hl">5 Essential Characteristics</span></div>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">PILLAR 02</div>
+                <div class="cell-title"><span class="hl">4 Deployment Models</span></div>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">PILLAR 03</div>
+                <div class="cell-title"><span class="hl">3 Service Models</span></div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 32%;">Characteristic (NIST SP 800-145)</th>
+                    <th>What it means in practice</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1. <span class="hl">On-demand self-service</span></td>
+                    <td>Create what you need yourself in seconds, without anyone at the provider approving it.</td>
+                  </tr>
+                  <tr>
+                    <td>2. <span class="hl">Broad network access</span></td>
+                    <td>Reach it over the network in a standard way from a phone, tablet, laptop, or workstation.</td>
+                  </tr>
+                  <tr>
+                    <td>3. <span class="hl">Resource pooling</span></td>
+                    <td>Provider's computers serve many customers at once; you usually do not know which physical machine you are on.</td>
+                  </tr>
+                  <tr>
+                    <td>4. <span class="hl">Rapid elasticity</span></td>
+                    <td>Add and remove capacity quickly, often automatically, so capacity appears unlimited.</td>
+                  </tr>
+                  <tr>
+                    <td>5. <span class="hl">Measured service</span></td>
+                    <td>Everything used is counted and reported — making hourly billing possible.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Slide 18/53: Multi-Tenancy -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Sharing One Computer Among Customers: Multi-Tenancy</h3>
+              <span class="slide-tag">SLIDE 18/53</span>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">DEFINITION</span>
+              <span class="hl">Multi-tenancy</span>: many customers use the same physical computer at the same time, <span class="hl">kept apart by software</span>.
+            </div>
+
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">WHY PROVIDERS DO IT</div>
+                <p class="cell-body">A shared machine stays busy, so each customer pays less — making cloud affordable.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">WHAT IT COSTS YOU</div>
+                <p class="cell-body">Another customer's heavy work can <span class="hl">slow yours down</span>, and separation depends on correct software.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">WHEN FORBIDDEN</div>
+                <p class="cell-body">Some <span class="hl">laws and contracts</span> forbid sharing a machine — one reason <strong>private clouds</strong> exist.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 19/53: Scalability vs Elasticity & Scale Up vs Scale Out -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Scalability vs. Elasticity &amp; Scaling Up vs. Scaling Out</h3>
+              <span class="slide-tag">SLIDE 19/53</span>
+            </div>
+
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">PLANNED BY A PERSON</div>
+                <div class="cell-title"><span class="hl">Scalability</span></div>
+                <p class="cell-body">The system can be made bigger when more people use it — usually a planned manual change.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">AUTOMATIC GROWTH &amp; SHRINKING</div>
+                <div class="cell-title"><span class="hl">Elasticity</span></div>
+                <p class="cell-body">Grows and shrinks by itself as demand changes. <strong>Shrinking is where the savings come from.</strong></p>
+              </div>
+            </div>
+
+            <div class="diagram-frame">
+              <div class="diagram-caption">
+                <span>SLIDE 19 ARCHITECTURE COMPARISON</span>
+                <span>VERTICAL VS HORIZONTAL SCALING</span>
+              </div>
+              <svg viewBox="0 0 760 120" class="diagram-svg" role="img" aria-label="Scaling up replaces one machine with a bigger one; scaling out adds more machines beside it">
+                <!-- Left: Scaling Up -->
+                <rect x="8" y="8" width="356" height="104" fill="var(--void)" stroke="var(--rule-strong)" stroke-width="1.2" />
+                <text x="24" y="29" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--titanium)" font-weight="600">SCALING UP (VERTICAL) — BIGGER MACHINE</text>
+                <rect x="44" y="54" width="76" height="36" fill="var(--hull)" stroke="var(--ink-secondary)" stroke-width="1.3" />
+                <text x="82" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink)">SMALL VM</text>
+                <line x1="132" y1="72" x2="188" y2="72" stroke="var(--signal)" stroke-width="1.6" />
+                <polygon points="188,67 198,72 188,77" fill="var(--signal)" />
+                <rect x="210" y="42" width="128" height="58" fill="var(--hull-elevated)" stroke="var(--ink)" stroke-width="1.6" />
+                <text x="274" y="75" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--ink)">HUGE VM</text>
+
+                <!-- Right: Scaling Out -->
+                <rect x="396" y="8" width="356" height="104" fill="var(--void)" stroke="var(--signal)" stroke-width="1.4" />
+                <text x="412" y="29" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--signal)" font-weight="600">SCALING OUT (HORIZONTAL) — CLOUD PREFERRED</text>
+                <rect x="424" y="52" width="76" height="40" fill="var(--hull)" stroke="var(--ink)" stroke-width="1.3" />
+                <text x="462" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink)">VM 01</text>
+                <text x="516" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="var(--signal)">+</text>
+                <rect x="532" y="52" width="76" height="40" fill="var(--hull-elevated)" stroke="var(--signal)" stroke-width="1.4" />
+                <text x="570" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink)">VM 02</text>
+                <text x="624" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="var(--signal)">+</text>
+                <rect x="640" y="52" width="76" height="40" fill="var(--hull-elevated)" stroke="var(--signal)" stroke-width="1.4" />
+                <text x="678" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink)">VM 03</text>
+              </svg>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">CLOUD PREFERENCE</span>
+              Cloud systems prefer <span class="hl">scaling out</span> over <span class="hl">scaling up</span>: one machine has a size limit, and if it stops, everything stops.
+            </div>
+          </article>
+
+          <!-- Slides 20/53 & 21/53 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Is It Really Cloud? Quick Test</h3>
+                <span class="slide-tag">SLIDE 20/53</span>
+              </div>
+
+              <p class="plate-copy">If even one of the <strong>five characteristics</strong> is missing, it is usually <strong>not cloud computing</strong>.</p>
+
+              <div class="pair-ledger">
+                <div class="pair-row">
+                  <span>Email IT office &amp; wait two days for a server</span>
+                  <span class="pair-verdict">NO <span class="hl">SELF-SERVICE</span></span>
+                </div>
+                <div class="pair-row">
+                  <span>Rented machine fixed at 4 CPUs / 8 GB all year</span>
+                  <span class="pair-verdict">NO <span class="hl">ELASTICITY</span></span>
+                </div>
+                <div class="pair-row">
+                  <span>Shared cluster where nobody counts usage</span>
+                  <span class="pair-verdict">NO <span class="hl">MEASURED SERVICE</span></span>
+                </div>
+              </div>
+
+              <div class="rule-banner rule-banner-strong">
+                <span class="rule-tag">EXAM TRAP</span>
+                Moving a program onto a VM in your own data center is <span class="hl">virtualization</span> — by itself, <strong>not cloud computing</strong>.
+              </div>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Trade-offs &amp; CapEx vs. OpEx</h3>
+                <span class="slide-tag">SLIDE 21/53</span>
+              </div>
+
+              <div class="hairline-grid cols-2">
+                <div class="grid-cell">
+                  <div class="cell-kicker">YOU GAIN</div>
+                  <ul class="clean-list">
+                    <li>No large upfront purchase.</li>
+                    <li>Machines ready in minutes.</li>
+                    <li>Capacity follows demand.</li>
+                    <li>Provider handles hardware repairs.</li>
+                  </ul>
+                </div>
+                <div class="grid-cell grid-cell-hull">
+                  <div class="cell-kicker">YOU GIVE UP / WATCH</div>
+                  <ul class="clean-list">
+                    <li>A bill that never stops if unchecked.</li>
+                    <li>Some control and visibility.</li>
+                    <li>Hard exit (<span class="hl">vendor lock-in</span>).</li>
+                    <li>Data location laws (<span class="hl">KVKK</span>, <span class="hl">GDPR</span>).</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="rule-banner">
+                <span class="rule-tag">FINANCE MODEL</span>
+                <span class="hl">CapEx</span> = one large upfront purchase of something you own. <span class="hl">OpEx</span> = regular payment for what you use (like rent). Cloud shifts CapEx → OpEx; for an unchanged multi-year workload, owning can still be cheaper.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 3: CLOUD DEPLOYMENT MODELS (Slides 22/53 – 25/53)
+             =================================================================== -->
+        <section id="part-3" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 03</span>
+              <h2 class="part-title">Cloud Deployment Models</h2>
+            </div>
+            <span class="part-slides">SLIDES 22/53 – 25/53</span>
+          </div>
+
+          <!-- Slide 22/53 -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Two Separate Questions About Any Cloud System</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 22/53</span>
+            </div>
+
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">QUESTION 01</div>
+                <div class="cell-title"><span class="hl">Deployment model</span></div>
+                <p class="cell-body"><strong>Who owns the computers, and who may use them?</strong></p>
+                <div class="cell-foot">Public · Private · Community · Hybrid · Multi-cloud</div>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">QUESTION 02</div>
+                <div class="cell-title"><span class="hl">Service model</span></div>
+                <p class="cell-body"><strong>How much of the system do you run yourself?</strong></p>
+                <div class="cell-foot">IaaS · PaaS · SaaS · FaaS</div>
+              </div>
+            </div>
+
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">EXAM RULE</span>
+              The two answers are <span class="hl">independent</span>: any service model can run on any deployment model. Never answer one with the other.
+            </div>
+          </article>
+
+          <!-- Slide 23/53 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">The 5 Deployment Models</h3>
+              <span class="slide-tag">SLIDE 23/53</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 18%;">Model</th>
+                    <th style="width: 38%;">Who uses it</th>
+                    <th style="width: 44%;">Typical reason to choose it</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="hl">Public</span></td>
+                    <td>Anyone who pays; provider owns everything.</td>
+                    <td>Start fast, no upfront purchase, unlimited growth.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Private</span></td>
+                    <td>One organization only.</td>
+                    <td>Laws or contracts forbid sharing; full control.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Community</span></td>
+                    <td>A group of organizations with the same rules.</td>
+                    <td>Hospitals, universities, or agencies sharing costs.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Hybrid</span></td>
+                    <td>A private and a public cloud, connected.</td>
+                    <td>Sensitive data stays inside; extra capacity outside when needed (<span class="hl">cloud bursting</span>).</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Multi-cloud</span></td>
+                    <td>Two or more public providers side by side.</td>
+                    <td>Avoid depending on one provider; pick each provider's best service.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">COST WARNING</span>
+              Hybrid and multi-cloud bring overhead: two sets of accounts, networks, and bills — plus a charge each time data moves between them.
+            </div>
+          </article>
+
+          <!-- Slides 24/53 & 25/53 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Public vs. Private</h3>
+                <span class="slide-tag">SLIDE 24/53</span>
+              </div>
+
+              <div class="hairline-grid cols-2">
+                <div class="grid-cell">
+                  <div class="cell-kicker">PUBLIC CLOUD</div>
+                  <ul class="clean-list">
+                    <li>Machines shared with other customers.</li>
+                    <li>Pay as you go; running in minutes.</li>
+                    <li>Best when demand is unknown or variable.</li>
+                  </ul>
+                </div>
+                <div class="grid-cell grid-cell-hull">
+                  <div class="cell-kicker">PRIVATE CLOUD</div>
+                  <ul class="clean-list">
+                    <li>Machines dedicated to one organization.</li>
+                    <li>Large purchase up front; full control.</li>
+                    <li>Best when rules forbid sharing or demand is steady.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="rule-banner">
+                <span class="rule-tag">MISCONCEPTION</span>
+                “<span class="hl">Public</span>” means anyone may buy the service — it does <strong>not</strong> mean your data is visible to others, provided separation is configured correctly.
+              </div>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Worked Exercise: Match the Model</h3>
+                <span class="slide-tag">SLIDE 25/53</span>
+              </div>
+
+              <div class="pair-ledger">
+                <div class="pair-row">
+                  <span><strong>1.</strong> Hospitals storing patient records under KVKK, steady use.</span>
+                  <span class="pair-verdict">→ <span class="hl">Private</span></span>
+                </div>
+                <div class="pair-row">
+                  <span><strong>2.</strong> Startup game: 10 users or 500,000 next month.</span>
+                  <span class="pair-verdict">→ <span class="hl">Public</span></span>
+                </div>
+                <div class="pair-row">
+                  <span><strong>3.</strong> Bank keeps accounts in-house, website outside.</span>
+                  <span class="pair-verdict">→ <span class="hl">Hybrid</span></span>
+                </div>
+                <div class="pair-row">
+                  <span><strong>4.</strong> Five universities sharing one research system under same rules.</span>
+                  <span class="pair-verdict">→ <span class="hl">Community</span></span>
+                </div>
+                <div class="pair-row">
+                  <span><strong>5.</strong> Company uses one provider for video, another for data.</span>
+                  <span class="pair-verdict">→ <span class="hl">Multi-cloud</span></span>
+                </div>
+              </div>
+              <p class="cell-mono">NOTE: THE REASON MATTERS MORE THAN THE LABEL.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 4: CLOUD SERVICE MODELS (Slides 26/53 – 30/53)
+             =================================================================== -->
+        <section id="part-4" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 04</span>
+              <h2 class="part-title">Cloud Service Models &amp; Shared Responsibility</h2>
+            </div>
+            <span class="part-slides">SLIDES 26/53 – 30/53</span>
+          </div>
+
+          <!-- Slide 26/53 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">The Three Service Models: IaaS, PaaS, SaaS</h3>
+              <span class="slide-tag">SLIDE 26/53</span>
+            </div>
+
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">INFRASTRUCTURE AS A SERVICE</div>
+                <div class="cell-title"><span class="hl">IaaS</span></div>
+                <p class="cell-body">Rent virtual machines, disks, and networks; <strong>install everything yourself, including the OS</strong>.</p>
+                <div class="cell-mono">AWS EC2 · Azure Virtual Machines · Google Compute Engine</div>
+                <div class="cell-foot">ANALOGY: Renting an empty kitchen</div>
+              </div>
+
+              <div class="grid-cell">
+                <div class="cell-kicker">PLATFORM AS A SERVICE</div>
+                <div class="cell-title"><span class="hl">PaaS</span></div>
+                <p class="cell-body">Upload your program and the provider runs it. <strong>Never manage the machine or its OS.</strong></p>
+                <div class="cell-mono">Azure App Service · Google App Engine · AWS Elastic Beanstalk</div>
+                <div class="cell-foot">ANALOGY: Kitchen with everything prepared</div>
+              </div>
+
+              <div class="grid-cell">
+                <div class="cell-kicker">SOFTWARE AS A SERVICE</div>
+                <div class="cell-title"><span class="hl">SaaS</span></div>
+                <p class="cell-body">Use the <strong>provider's finished program</strong>, usually in a web browser.</p>
+                <div class="cell-mono">Microsoft 365 · Google Workspace · Dropbox</div>
+                <div class="cell-foot">ANALOGY: Ordering the meal</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slides 27/53 & 28/53: Shared Responsibility Matrix -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Shared Responsibility Matrix — Who Owns Each Layer</h3>
+              <div class="tag-group">
+                <span class="slide-tag slide-tag-signal">SLIDE 27/53</span>
+                <span class="slide-tag slide-tag-signal">SLIDE 28/53</span>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Layer</th>
+                    <th class="center">Own Building</th>
+                    <th class="center">IaaS</th>
+                    <th class="center">PaaS</th>
+                    <th class="center">SaaS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-locked">
+                    <td><strong>1. Data and access</strong></td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                  </tr>
+                  <tr>
+                    <td>2. Application</td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                  </tr>
+                  <tr>
+                    <td>3. Supporting software <span class="cell-mono">(runtime, web server, DB engine)</span></td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                  </tr>
+                  <tr>
+                    <td>4. Operating system</td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                  </tr>
+                  <tr>
+                    <td>5. Virtualization</td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                  </tr>
+                  <tr>
+                    <td>6. Servers and storage</td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                  </tr>
+                  <tr>
+                    <td>7. Building and network</td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="split-2">
+              <div class="rule-banner rule-banner-strong">
+                <span class="rule-tag">TOP ROW RULE (SLIDE 27)</span>
+                The top row never changes: <span class="hl">your data</span> and who can <span class="hl">access</span> it are always your responsibility.
+              </div>
+              <div class="rule-banner">
+                <span class="rule-tag">SHARED RESPONSIBILITY (SLIDE 28)</span>
+                Provider protects <em>of</em> the cloud; customer protects what it puts <em>in</em> the cloud. Almost every major <span class="hl">data leak</span> came from a customer's setting (open storage, overly wide permission).
+              </div>
+            </div>
+          </article>
+
+          <!-- Slides 29/53 & 30/53 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Other "as a Service" Names</h3>
+                <span class="slide-tag">SLIDE 29/53</span>
+              </div>
+              <ul class="clean-list">
+                <li><span class="hl">FaaS</span> (Function as a Service) / <span class="hl">serverless</span> — upload one small piece of code; provider runs it on trigger and charges per run. <em>There is still a server; you just never see or manage it.</em> (<span class="hl">AWS Lambda</span>, <span class="hl">Azure Functions</span>).</li>
+                <li><span class="hl">CaaS</span> — Containers as a Service (see Part 10).</li>
+                <li><span class="hl">DBaaS</span> — a database run for you by the provider.</li>
+                <li><span class="hl">XaaS</span> — “anything as a service”, the general umbrella name.</li>
+              </ul>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Self-Check: Legacy Windows Program</h3>
+                <span class="slide-tag">SLIDE 30/53</span>
+              </div>
+              <p class="plate-copy">
+                <strong>Question:</strong> A team must run an old Windows program that needs one specific driver and one exact Windows version. Which service model fits?
+              </p>
+              <div class="monolith-box">
+                <span class="monolith-label">ANSWER // <span class="hl">IaaS</span></span>
+                <ul class="clean-list">
+                  <li><strong>PaaS</strong> lets you choose neither the driver nor the OS version.</li>
+                  <li><strong>SaaS</strong> is someone else's finished program; nothing to install into.</li>
+                  <li><strong>IaaS</strong> gives you the whole machine — so its <span class="hl">updates</span> and <span class="hl">backups</span> are yours too.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 5: CLOUD SERVICE PROVIDERS (Slides 31/53 – 33/53)
+             =================================================================== -->
+        <section id="part-5" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 05</span>
+              <h2 class="part-title">Cloud Service Providers, Regions/AZs &amp; Billing</h2>
+            </div>
+            <span class="part-slides">SLIDES 31/53 – 33/53</span>
+          </div>
+
+          <!-- Slide 31/53 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">The Main Providers &amp; Equivalent Service Names</h3>
+              <span class="slide-tag">SLIDE 31/53</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>What it is (Learn this column)</th>
+                    <th>AWS</th>
+                    <th>Azure</th>
+                    <th>GCP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="hl">Virtual machine</span></td>
+                    <td class="mono"><span class="hl">EC2</span></td>
+                    <td class="mono">Virtual Machines</td>
+                    <td class="mono">Compute Engine</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Storage for files</span></td>
+                    <td class="mono"><span class="hl">S3</span></td>
+                    <td class="mono">Blob Storage</td>
+                    <td class="mono">Cloud Storage</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Managed SQL database</span></td>
+                    <td class="mono"><span class="hl">RDS</span></td>
+                    <td class="mono">Azure SQL Database</td>
+                    <td class="mono">Cloud SQL</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Your own network</span></td>
+                    <td class="mono"><span class="hl">VPC</span></td>
+                    <td class="mono">Virtual Network</td>
+                    <td class="mono">VPC</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Run one function</span></td>
+                    <td class="mono"><span class="hl">Lambda</span></td>
+                    <td class="mono">Functions</td>
+                    <td class="mono">Cloud Functions</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cell-mono">NOTE: LEARN THE LEFT COLUMN — PROVIDER NAMES CAN BE LOOKED UP IN SECONDS.</p>
+          </article>
+
+          <!-- Slides 32/53 & 33/53 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Regions &amp; Availability Zones</h3>
+                <span class="slide-tag">SLIDE 32/53</span>
+              </div>
+
+              <div class="diagram-frame">
+                <div class="diagram-caption">
+                  <span>GEOGRAPHIC ISOLATION</span>
+                  <span>MULTI-AZ RESILIENCE</span>
+                </div>
+                <svg viewBox="0 0 420 132" class="diagram-svg" role="img" aria-label="Region containing two independent Availability Zones">
+                  <rect x="6" y="6" width="408" height="120" fill="var(--void)" stroke="var(--rule-strong)" stroke-width="1.4" />
+                  <text x="18" y="25" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--signal)">REGION (SPEED TO USERS · PRICE · DATA LAWS)</text>
+
+                  <rect x="18" y="40" width="182" height="72" fill="var(--hull)" stroke="var(--ink)" stroke-width="1.3" />
+                  <text x="109" y="66" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Availability Zone A</text>
+                  <text x="109" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">INDEPENDENT POWER &amp; NET</text>
+
+                  <rect x="220" y="40" width="182" height="72" fill="var(--hull)" stroke="var(--ink)" stroke-width="1.3" />
+                  <text x="311" y="66" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Availability Zone B</text>
+                  <text x="311" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">INDEPENDENT POWER &amp; NET</text>
+                </svg>
+              </div>
+
+              <ul class="clean-list">
+                <li><span class="hl">Region</span> — area of the world with several data centers. Chosen for <strong>speed to users, price, and data residency laws</strong>.</li>
+                <li><span class="hl">Availability zone (AZ)</span> — one or a few data centers inside a region with independent power and network so one can fail without stopping others.</li>
+              </ul>
+
+              <div class="rule-banner">
+                <span class="rule-tag">DESIGN RULE</span>
+                A single-zone system fails if that data center fails. Place critical systems in <span class="hl">at least two zones</span> — and pay for both.
+              </div>
+            </article>
+
+            <article class="slide-plate slide-plate-accent">
+              <div class="plate-head">
+                <h3 class="plate-title">How the Bill Is Calculated</h3>
+                <span class="slide-tag slide-tag-signal">SLIDE 33/53</span>
+              </div>
+
+              <ul class="clean-list">
+                <li>Pay for <strong>compute hours</strong>, <strong>stored data</strong>, and <strong>outbound data</strong>.</li>
+                <li>Inbound data is usually free. Outbound data is paid — called <span class="hl">egress</span> — which makes leaving a provider expensive.</li>
+                <li>A <span class="hl">stopped machine</span> still charges for its attached <span class="hl">disk</span>.</li>
+                <li>Free accounts are limited by time, quota, or both.</li>
+              </ul>
+
+              <div class="monolith-box" style="margin-top: auto;">
+                <span class="monolith-label">PRACTICAL RULE // BEFORE USING ANY PROVIDER</span>
+                <p class="monolith-body">
+                  Set a <span class="hl">spending alert</span> at a low threshold immediately, and <span class="hl">delete everything</span> as soon as you finish an exercise.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 6: TROUBLESHOOTING METHOD (Slides 34/53 – 35/53)
+             =================================================================== -->
+        <section id="part-6" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 06</span>
+              <h2 class="part-title">Troubleshooting Method</h2>
+            </div>
+            <span class="part-slides">SLIDES 34/53 – 35/53</span>
+          </div>
+
+          <!-- Slide 34/53 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">The Standard Six-Step Troubleshooting Method</h3>
+              <span class="slide-tag">SLIDE 34/53</span>
+            </div>
+
+            <div class="hairline-grid cols-6">
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 01</div>
+                <div class="cell-title">Identify</div>
+                <p class="cell-body">Collect info, ask users, find <strong>what changed</strong>.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 02</div>
+                <div class="cell-title">Probable cause</div>
+                <p class="cell-body">Form theory — <strong>start with the obvious</strong>.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 03</div>
+                <div class="cell-title">Test theory</div>
+                <p class="cell-body">If wrong, form a new one or escalate.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 04</div>
+                <div class="cell-title">Plan &amp; repair</div>
+                <p class="cell-body">Execute repair — <strong>one change at a time</strong>.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 05</div>
+                <div class="cell-title">Verify</div>
+                <p class="cell-body">Check full functionality &amp; prevent repeats.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 06</div>
+                <div class="cell-title">Document</div>
+                <p class="cell-body">Write down findings and the fix.</p>
+              </div>
+            </div>
+
+            <div class="split-2">
+              <div class="rule-banner">
+                <span class="rule-tag">2 COMMON MISTAKES</span>
+                Changing <span class="hl">several things at once</span> (hides the real fix) and <span class="hl">skipping step 6</span>.
+              </div>
+              <div class="rule-banner rule-banner-strong">
+                <span class="rule-tag">CLOUD FIRST CHECK</span>
+                Check the provider's <span class="hl">status page</span> first — tells you in seconds whether the outage is theirs or yours.
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 35/53 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Worked Example: Unreachable Website on a Cloud VM</h3>
+              <span class="slide-tag">SLIDE 35/53</span>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">SYMPTOM</span>
+              A website on a cloud VM cannot be reached this morning. Yesterday it worked. Other systems in the same account are fine.
+            </div>
+
+            <ol class="num-list">
+              <li><span class="num-idx">01</span><span><strong>Identify:</strong> Who cannot reach it? Since when? What changed last night?</span></li>
+              <li><span class="num-idx">02</span><span><strong>Probable cause:</strong> Other systems work, so the provider is fine. Something changed on this machine — a <span class="hl">firewall rule</span>, its <span class="hl">address</span>, or the <span class="hl">program</span>.</span></li>
+              <li><span class="num-idx">03</span><span><strong>Test:</strong> Is the machine running? Is the port open from outside? Is the program running inside?</span></li>
+              <li><span class="num-idx">04</span><span><strong>Repair:</strong> Make <span class="hl">one change</span> at a time.</span></li>
+              <li><span class="num-idx">05</span><span><strong>Check:</strong> Test from outside and add an automatic alert.</span></li>
+              <li><span class="num-idx">06</span><span><strong>Document:</strong> Record what changed and what fixed it.</span></li>
+            </ol>
+
+            <p class="plate-copy">
+              <strong>Term:</strong> <span class="hl">Firewall rule</span> — a setting defining which ports can be reached, and from where.
+            </p>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 7: HOW ONE COMPUTER BECOMES MANY (Slides 36/53 – 38/53)
+             =================================================================== -->
+        <section id="part-7" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 07</span>
+              <h2 class="part-title">How One Computer Becomes Many (Virtualization &amp; Hypervisors)</h2>
+            </div>
+            <span class="part-slides">SLIDES 36/53 – 38/53</span>
+          </div>
+
+          <!-- Slides 36/53 & 37/53 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Host, Hypervisor, Guest &amp; Type 1 vs. Type 2 Hypervisors</h3>
+              <div class="tag-group">
+                <span class="slide-tag">SLIDE 36/53</span>
+                <span class="slide-tag">SLIDE 37/53</span>
+              </div>
+            </div>
+
+            <ul class="clean-list">
+              <li><span class="hl">Host</span> — the physical computer: real processor, memory, and disks.</li>
+              <li><span class="hl">Hypervisor</span> — the software that divides the host into virtual machines and keeps them apart.</li>
+              <li><span class="hl">Guest</span> / <span class="hl">Virtual machine (VM)</span> — a complete computer made of software with its own OS, behaving as though it owned real hardware.</li>
+            </ul>
+
+            <!-- Side-by-Side Type 1 vs Type 2 Stack Schematics -->
+            <div class="split-2">
+              <div class="stack-shell">
+                <div class="stack-label">TYPE 1 HYPERVISOR // <span class="hl">BARE METAL</span></div>
+                <div class="stack-vms stack-vms-2">
+                  <div class="vm-box">GUEST VM 1<span>OS + App</span></div>
+                  <div class="vm-box">GUEST VM 2<span>OS + App</span></div>
+                </div>
+                <div class="stack-layer stack-layer-signal">TYPE 1 HYPERVISOR (ESXi · Hyper-V · KVM)</div>
+                <div class="stack-layer stack-layer-solid">PHYSICAL HOST HARDWARE</div>
+              </div>
+
+              <div class="stack-shell">
+                <div class="stack-label">TYPE 2 HYPERVISOR // <span class="hl">HOSTED</span></div>
+                <div class="stack-vms stack-vms-2">
+                  <div class="vm-box">GUEST VM 1<span>OS + App</span></div>
+                  <div class="vm-box">GUEST VM 2<span>OS + App</span></div>
+                </div>
+                <div class="stack-layer">TYPE 2 HYPERVISOR (VirtualBox · VMware Workstation)</div>
+                <div class="stack-layer" style="border-color: var(--titanium);">HOST OPERATING SYSTEM (Windows / macOS / Linux)</div>
+                <div class="stack-layer stack-layer-solid">PHYSICAL HOST HARDWARE</div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th>Type 1 (Bare Metal)</th>
+                    <th>Type 2 (Hosted)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Runs on</td>
+                    <td><span class="hl">Directly on hardware</span>.</td>
+                    <td>On top of a <span class="hl">host operating system</span>, like any program.</td>
+                  </tr>
+                  <tr>
+                    <td>Examples</td>
+                    <td class="mono"><span class="hl">VMware ESXi</span>, <span class="hl">Hyper-V</span>, <span class="hl">KVM</span></td>
+                    <td class="mono"><span class="hl">VirtualBox</span>, <span class="hl">VMware Workstation</span></td>
+                  </tr>
+                  <tr>
+                    <td>Speed</td>
+                    <td><span class="hl">Faster</span>: nothing in between.</td>
+                    <td><span class="hl">Slower</span>: host OS takes overhead.</td>
+                  </tr>
+                  <tr>
+                    <td>Used for</td>
+                    <td><span class="hl">Data centers</span> and all <span class="hl">public clouds</span>.</td>
+                    <td>Laptops, testing, and learning.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Slide 38/53 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">A Virtual Machine Is Made of Files</h3>
+              <span class="slide-tag">SLIDE 38/53</span>
+            </div>
+
+            <p class="plate-copy">The hypervisor allocates four virtual components to each VM:</p>
+
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell">
+                <div class="cell-kicker">01 // COMPUTE</div>
+                <div class="cell-title"><span class="hl">vCPU</span></div>
+                <p class="cell-body">A scheduled share of the real processor.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">02 // RAM</div>
+                <div class="cell-title"><span class="hl">Memory</span></div>
+                <p class="cell-body">A slice of the host's physical RAM.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">03 // STORAGE</div>
+                <div class="cell-title"><span class="hl">Virtual disk</span></div>
+                <p class="cell-body">Usually one large file stored on the host.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">04 // NETWORK</div>
+                <div class="cell-title"><span class="hl">Virtual NIC</span></div>
+                <p class="cell-body">Connected to a <span class="hl">virtual switch</span> inside the host.</p>
+              </div>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">WHY THIS MATTERS</span>
+              Because an entire machine is just a few files plus settings, it can be copied in a minute, moved to another host, or saved before a risky change. Hardware extensions (<span class="hl">Intel VT-x</span>, <span class="hl">AMD-V</span>) allow near-native execution speed.
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 8: PROCESSORS AND MEMORY IN VMS (Slides 39/53 – 40/53)
+             =================================================================== -->
+        <section id="part-8" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 08</span>
+              <h2 class="part-title">Processors and Memory in Virtual Machines</h2>
+            </div>
+            <span class="part-slides">SLIDES 39/53 – 40/53</span>
+          </div>
+
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Sharing the Processor: vCPU &amp; Overcommitment</h3>
+                <span class="slide-tag">SLIDE 39/53</span>
+              </div>
+
+              <ul class="clean-list">
+                <li>A physical processor has multiple <strong>cores</strong>; each core runs one stream of work.</li>
+                <li>A <span class="hl">vCPU</span> is not a core you own — it is a <span class="hl">turn on a real core</span>, scheduled many times per second by the hypervisor.</li>
+                <li><span class="hl">Overcommitment</span>: assigning more total vCPUs across VMs than physical cores on the host.</li>
+              </ul>
+
+              <div class="hairline-grid cols-2">
+                <div class="grid-cell">
+                  <div class="cell-kicker">USUALLY FINE</div>
+                  <p class="cell-body">Most machines sit idle most of the time, rarely competing simultaneously.</p>
+                </div>
+                <div class="grid-cell grid-cell-hull">
+                  <div class="cell-kicker">CONTENTION RISK</div>
+                  <p class="cell-body">When many get busy at once, each waits for a free core — looks healthy inside, runs slow.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="slide-plate slide-plate-accent">
+              <div class="plate-head">
+                <h3 class="plate-title">Memory Contention &amp; Right-Sizing</h3>
+                <span class="slide-tag slide-tag-signal">SLIDE 40/53</span>
+              </div>
+
+              <p class="plate-copy">
+                <span class="hl">Memory</span> is riskier to share than CPU. CPU time can be sliced in turns; memory cannot. When a host exhausts RAM, it <span class="hl">swaps memory to disk</span> — hundreds of times slower.
+              </p>
+
+              <div class="monolith-box">
+                <span class="monolith-label"><span class="hl">RIGHT-SIZING</span> // MEASURE, DO NOT GUESS</span>
+                <ul class="clean-list">
+                  <li><strong>1.</strong> Measure CPU and memory usage over a normal week.</li>
+                  <li><strong>2.</strong> Choose an instance size matched to normal load.</li>
+                  <li><strong>3.</strong> Handle peaks by <span class="hl">adding machines</span>, not buying one oversized machine.</li>
+                </ul>
+              </div>
+
+              <p class="plate-copy">
+                Hypervisors also support a <span class="hl">reservation</span> (guaranteed minimum) and a <span class="hl">limit</span> (hard maximum) per VM.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 9: VIRTUAL MACHINES IN THE CLOUD (Slides 41/53 – 44/53)
+             =================================================================== -->
+        <section id="part-9" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 09</span>
+              <h2 class="part-title">Virtual Machines in the Cloud</h2>
+            </div>
+            <span class="part-slides">SLIDES 41/53 – 44/53</span>
+          </div>
+
+          <!-- Slides 41/53 & 42/53 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Creating a Cloud VM — 4 Choices</h3>
+                <span class="slide-tag">SLIDE 41/53</span>
+              </div>
+              <p class="plate-copy">Instead of installing from scratch, make four choices and boot in ~1 minute:</p>
+              <ol class="num-list">
+                <li><span class="num-idx">01</span><span><span class="hl">Image</span> — saved copy of a disk (OS + software from provider, vendor, or custom).</span></li>
+                <li><span class="num-idx">02</span><span><span class="hl">Size</span> — CPU &amp; RAM families: general purpose, compute-optimized, memory-optimized, or <span class="hl">GPU</span>.</span></li>
+                <li><span class="num-idx">03</span><span><span class="hl">Network &amp; firewall rules</span> — which network it joins and who may reach it.</span></li>
+                <li><span class="num-idx">04</span><span><span class="hl">Storage &amp; login key</span> — attached disk and authentication key.</span></li>
+              </ol>
+            </article>
+
+            <article class="slide-plate slide-plate-accent">
+              <div class="plate-head">
+                <h3 class="plate-title">Disks &amp; Stop vs. Delete</h3>
+                <span class="slide-tag slide-tag-signal">SLIDE 42/53</span>
+              </div>
+
+              <ul class="clean-list">
+                <li><span class="hl">Local disk</span> — inside host. Fast, but <span class="hl">erased when stopped</span>. Temporary files only.</li>
+                <li><span class="hl">Network disk</span> — managed by provider. <span class="hl">Survives stopping</span> and moves between machines. Default choice.</li>
+                <li><span class="hl">Snapshot</span> — point-in-time disk copy used for backups and building new images.</li>
+              </ul>
+
+              <div class="rule-banner rule-banner-strong" style="margin-top: auto;">
+                <span class="rule-tag">STOP ≠ DELETE</span>
+                <strong>Stopped:</strong> CPU &amp; RAM billing stops, but you still <span class="hl">pay for the disk</span>.<br />
+                <strong>Deleted:</strong> instance is gone; local disks disappear, network disks depend on your delete-on-termination setting.
+              </div>
+            </article>
+          </div>
+
+          <!-- Slide 43/53 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Purchasing Options: On Demand, Reserved, and Spot</h3>
+              <span class="slide-tag">SLIDE 43/53</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Pricing Model</th>
+                    <th style="width: 45%;">How it works</th>
+                    <th style="width: 35%;">Best used for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="hl">On demand</span></td>
+                    <td>Full hourly price; zero commitment.</td>
+                    <td>Unpredictable or short-term work.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Reserved</span></td>
+                    <td>Commit for <span class="hl">1–3 years</span> in exchange for steep discounts.</td>
+                    <td>Steady workloads running all year.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Spot</span></td>
+                    <td>Cheap spare capacity; provider can <span class="hl">reclaim</span> with little warning.</td>
+                    <td>Interruptible work such as night-time batch jobs.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">PRODUCTION MIX</span>
+              Real systems combine all three: <span class="hl">reserved</span> for baseline load, <span class="hl">on demand</span> for peaks, and <span class="hl">spot</span> for background jobs.
+            </div>
+          </article>
+
+          <!-- Slide 44/53: Autoscaling -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Autoscaling (Elasticity in Practice)</h3>
+              <span class="slide-tag">SLIDE 44/53</span>
+            </div>
+
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">01 // TRAFFIC ENTRY</div>
+                <div class="cell-title"><span class="hl">Load Balancer</span></div>
+                <p class="cell-body">Spreads incoming requests across healthy VMs and skips unresponsive machines.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">02 // ELASTIC POOL</div>
+                <div class="cell-title"><span class="hl">Autoscaling Group</span></div>
+                <p class="cell-body">Min / Max bounds. Rule: CPU &gt; 70% → add VM; CPU drops → terminate VM.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">03 // PERSISTENT STATE</div>
+                <div class="cell-title"><span class="hl">External DB / Shared Storage</span></div>
+                <p class="cell-body">Stores all critical data safely outside disposable compute instances.</p>
+              </div>
+            </div>
+
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">STATELESS REQUIREMENT</span>
+              Because any VM can be <span class="hl">removed at any moment</span>, nothing important may live on the machine itself — state belongs in a <span class="hl">database</span> or <span class="hl">shared storage</span>.
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 10: ALTERNATIVES TO VIRTUAL MACHINES (Slides 45/53 – 48/53)
+             =================================================================== -->
+        <section id="part-10" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 10</span>
+              <h2 class="part-title">Alternatives to Virtual Machines</h2>
+            </div>
+            <span class="part-slides">SLIDES 45/53 – 48/53</span>
+          </div>
+
+          <!-- Slides 45/53 & 46/53 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Containers vs. Virtual Machines</h3>
+              <div class="tag-group">
+                <span class="slide-tag">SLIDE 45/53</span>
+                <span class="slide-tag">SLIDE 46/53</span>
+              </div>
+            </div>
+
+            <p class="plate-copy">
+              Every VM carries a full operating system — ten small programs on ten VMs means ten OS copies. A <span class="hl">container</span> bundles only the program and its libraries while <span class="hl">sharing the host kernel</span>. <span class="hl">Docker</span> is the standard tool; images are built once, stored in a <strong>registry</strong>, and run identically everywhere.
+            </p>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th>Virtual Machine</th>
+                    <th>Container</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Contains</td>
+                    <td>Full operating system and program</td>
+                    <td><span class="hl">Program and libraries</span></td>
+                  </tr>
+                  <tr>
+                    <td>Size</td>
+                    <td class="mono"><span class="hl">Gigabytes</span></td>
+                    <td class="mono"><span class="hl">Megabytes</span></td>
+                  </tr>
+                  <tr>
+                    <td>Starts in</td>
+                    <td>Tens of seconds or more</td>
+                    <td><span class="hl">Under a second</span></td>
+                  </tr>
+                  <tr>
+                    <td>Separation</td>
+                    <td>Strong (<span class="hl">own kernel</span>)</td>
+                    <td>Thinner (<span class="hl">shared kernel</span>)</td>
+                  </tr>
+                  <tr>
+                    <td>Best for</td>
+                    <td>Legacy software, special drivers</td>
+                    <td>Many small services, frequent updates</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">NOT RIVALS</span>
+              In production cloud environments, <span class="hl">containers</span> typically run <em>inside</em> <span class="hl">virtual machines</span>.
+            </div>
+          </article>
+
+          <!-- Slides 47/53 & 48/53 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Other Compute Forms</h3>
+                <span class="slide-tag">SLIDE 47/53</span>
+              </div>
+              <ul class="clean-list">
+                <li><span class="hl">Kubernetes</span> — orchestrates many containers across many machines: scheduling, restarting failures, and scaling. Offered as a managed service by every major provider.</li>
+                <li><span class="hl">Serverless functions</span> — run only your code; zero VMs or containers to manage.</li>
+                <li><span class="hl">Bare metal</span> — an entire physical server rented exclusively with <span class="hl">no hypervisor</span> and no other customers. Used for strict compliance or licensing.</li>
+                <li><span class="hl">Virtual desktops</span> — desktop runs inside the data center; your device streams only the screen.</li>
+              </ul>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Choosing the Right Form</h3>
+                <span class="slide-tag">SLIDE 48/53</span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>If the work needs…</th>
+                      <th>Use</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Specific OS version or driver</td>
+                      <td><span class="hl">Virtual machine</span></td>
+                    </tr>
+                    <tr>
+                      <td>Many small services updated often</td>
+                      <td><span class="hl">Containers</span> (with Kubernetes)</td>
+                    </tr>
+                    <tr>
+                      <td>Short tasks triggered unpredictably</td>
+                      <td><span class="hl">Serverless functions</span></td>
+                    </tr>
+                    <tr>
+                      <td>Zero hardware sharing</td>
+                      <td><span class="hl">Bare metal</span></td>
+                    </tr>
+                    <tr>
+                      <td>Same controlled desktop on any device</td>
+                      <td><span class="hl">Virtual desktops</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="cell-mono">DO NOT ASK "WHICH IS NEWEST" — ASK "WHAT DOES THIS WORK REQUIRE?"</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 11: GLOSSARIES, SUMMARY & ASSIGNMENT (Slides 49/53 – 53/53)
+             =================================================================== -->
+        <section id="part-11" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 11</span>
+              <h2 class="part-title">Revision Glossaries, Master Summary &amp; References</h2>
+            </div>
+            <span class="part-slides">SLIDES 49/53 – 53/53</span>
+          </div>
+
+          <!-- Slides 49/53 & 50/53 Glossaries -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Cloud Computing Glossary</h3>
+                <span class="slide-tag">SLIDE 49/53</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 36%;">Term</th>
+                      <th>One-Line Definition</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><span class="hl">Multi-tenancy</span></td><td>Several customers sharing one physical computer, separated by software.</td></tr>
+                    <tr><td><span class="hl">Elasticity</span></td><td>Capacity that grows and shrinks automatically with demand.</td></tr>
+                    <tr><td><span class="hl">Scaling out</span></td><td>Adding more machines instead of replacing with one bigger machine.</td></tr>
+                    <tr><td><span class="hl">CapEx / OpEx</span></td><td>Upfront purchase of owned assets vs. recurring pay-as-you-use rent.</td></tr>
+                    <tr><td><span class="hl">Deployment model</span></td><td>Who owns the computers and who may use them.</td></tr>
+                    <tr><td><span class="hl">Service model</span></td><td>How much of the stack you run yourself.</td></tr>
+                    <tr><td><span class="hl">Cloud bursting</span></td><td>Borrowing extra public-cloud capacity when a private cloud fills up.</td></tr>
+                    <tr><td><span class="hl">Shared responsibility</span></td><td>Provider protects the cloud; customer protects what it puts inside.</td></tr>
+                    <tr><td><span class="hl">Region / AZ</span></td><td>Geographic area / isolated data center inside that area.</td></tr>
+                    <tr><td><span class="hl">Egress</span></td><td>Data leaving the provider — the direction you pay for.</td></tr>
+                    <tr><td><span class="hl">Vendor lock-in</span></td><td>Difficulty and cost of migrating away from a provider.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Virtual Hardware Glossary</h3>
+                <span class="slide-tag">SLIDE 50/53</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 36%;">Term</th>
+                      <th>One-Line Definition</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><span class="hl">Host / guest</span></td><td>Physical server / virtual machine running on top of it.</td></tr>
+                    <tr><td><span class="hl">Hypervisor</span></td><td>Software dividing a host into isolated virtual machines.</td></tr>
+                    <tr><td><span class="hl">Type 1 / Type 2</span></td><td>Bare-metal hypervisor on hardware vs. hosted on top of an OS.</td></tr>
+                    <tr><td><span class="hl">vCPU</span></td><td>A scheduled turn on a real processor core.</td></tr>
+                    <tr><td><span class="hl">Overcommitment</span></td><td>Promising more vCPUs or RAM than the host physically possesses.</td></tr>
+                    <tr><td><span class="hl">Right-sizing</span></td><td>Selecting instance sizes from measured utilization.</td></tr>
+                    <tr><td><span class="hl">Image</span></td><td>Saved disk template used to launch new machines.</td></tr>
+                    <tr><td><span class="hl">Snapshot</span></td><td>Point-in-time copy of a disk.</td></tr>
+                    <tr><td><span class="hl">Spot machine</span></td><td>Cheap spare capacity the provider may reclaim on short notice.</td></tr>
+                    <tr><td><span class="hl">Autoscaling</span></td><td>Automatically adding and removing identical machines.</td></tr>
+                    <tr><td><span class="hl">Container</span></td><td>Program and libraries sharing the host OS kernel.</td></tr>
+                    <tr><td><span class="hl">Kubernetes</span></td><td>Orchestrator running many containers across many machines.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <!-- Slide 51/53: 8-Point Master Summary -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">8-Point Lecture Summary</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 51/53</span>
+            </div>
+
+            <ol class="num-list">
+              <li><span class="num-idx">01</span><span><span class="hl">Cloud computing</span>: using computers someone else owns, over a network, paying for what you use.</span></li>
+              <li><span class="num-idx">02</span><span>It has <span class="hl">five essential characteristics</span>; if one is missing, it is usually not cloud.</span></li>
+              <li><span class="num-idx">03</span><span><span class="hl">Deployment models</span>: who owns it and who may use it.</span></li>
+              <li><span class="num-idx">04</span><span><span class="hl">Service models</span>: how much you run yourself.</span></li>
+              <li><span class="num-idx">05</span><span>Your <span class="hl">data</span> and who can reach it are always yours to protect.</span></li>
+              <li><span class="num-idx">06</span><span><span class="hl">Virtualization</span> lets one physical computer act as many.</span></li>
+              <li><span class="num-idx">07</span><span>A <span class="hl">cloud machine</span> is an image, a size, storage, and network rules.</span></li>
+              <li><span class="num-idx">08</span><span><span class="hl">Containers</span> share the host OS kernel; choose the compute form the work requires.</span></li>
+            </ol>
+          </article>
+
+          <!-- Slides 52/53 & 53/53 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">What to Do Next</h3>
+                <span class="slide-tag">SLIDE 52/53</span>
+              </div>
+              <ul class="clean-list">
+                <li><strong>Reading:</strong> Modules 1 and 2 in full, including self-check questions. Preview Module 3, <em>Migration to the Cloud</em>.</li>
+                <li><strong>Practical task:</strong> Create a free account with AWS, Azure, or GCP, and set a <span class="hl">spending alert</span> immediately. Launch one small VM, note its image and size, log in once, then <span class="hl">delete it</span> together with <span class="hl">its disk</span>.</li>
+                <li><strong>Reflect:</strong> Pick one everyday system — which service model is it, and who is responsible for its data?</li>
+              </ul>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">References &amp; Study Legend</h3>
+                <span class="slide-tag">SLIDE 53/53</span>
+              </div>
+              <ul class="clean-list">
+                <li>West, J. (2024). <em>CompTIA Cloud+ Guide to Cloud Computing</em>, 2nd ed. Cengage. ISBN 9780357883457, Modules 1 &amp; 2.</li>
+                <li>Mell, P. &amp; Grance, T. (2011). <em>The NIST Definition of Cloud Computing</em>. NIST SP 800-145.</li>
+                <li>CompTIA. <em>Cloud+ (CV0-004) Exam Objectives</em>.</li>
+                <li>Provider documentation: AWS, Microsoft Azure, Google Cloud.</li>
+              </ul>
+              <div class="rule-banner" style="margin-top: auto;">
+                <span class="rule-tag">HIGHLIGHT SYSTEM</span>
+                Core exam keywords are marked in borderless yellow (<span class="hl">Exam Keyword</span>). Toggle ON/OFF from the left menu or press <strong>[H]</strong>; switch Night/Day with <strong>[T]</strong>.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Colophon -->
+        <footer class="page-colophon">
+          <span>SEN421 · CLOUD ARCHITECTURE &amp; SERVICES · MODULES 01 &amp; 02 (SLIDES 01–53)</span>
+          <div class="colophon-links">
+            <a href="../index.html">SEN421 PORTAL</a>
+            <a href="3.html">M3 →</a>
+            <a href="https://imd64.github.io/">NEXUS HUB ↗</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const root = document.documentElement;
+      const body = document.body;
+
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeState = document.getElementById("theme-state");
+      const hlToggle = document.getElementById("hl-toggle");
+      const hlState = document.getElementById("hl-state");
+      const railToggle = document.getElementById("rail-toggle");
+      const railCloseMobile = document.getElementById("rail-close-mobile");
+      const railBackdrop = document.getElementById("rail-backdrop");
+      const progressBar = document.getElementById("progress-bar");
+      const topbarPct = document.getElementById("topbar-pct");
+      const railProgress = document.getElementById("rail-progress");
+
+      const tabOutline = document.getElementById("tab-btn-outline");
+      const tabModules = document.getElementById("tab-btn-modules");
+      const panelOutline = document.getElementById("panel-outline");
+      const panelModules = document.getElementById("panel-modules");
+
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const sections = tocLinks
+        .map((link) => document.getElementById(link.dataset.section))
+        .filter(Boolean);
+
+      /* --------------------------------------------------------------------
+         1. Theme Persistence (Synced across NEXUS Hub & all course portals)
+         -------------------------------------------------------------------- */
+      function getInitialTheme() {
+        try {
+          const saved = localStorage.getItem("nexus-theme") || localStorage.getItem("ca_theme");
+          if (saved === "light" || saved === "dark") return saved;
+        } catch (_) {}
+        return "dark";
+      }
+
+      function applyTheme(theme, persist) {
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          if (themeState) themeState.textContent = "DAY";
+        } else {
+          root.removeAttribute("data-theme");
+          if (themeState) themeState.textContent = "NIGHT";
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("nexus-theme", theme);
+            localStorage.setItem("ca_theme", theme);
+          } catch (_) {}
+        }
+      }
+
+      function toggleTheme() {
+        const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+        applyTheme(current === "dark" ? "light" : "dark", true);
+      }
+
+      applyTheme(getInitialTheme(), false);
+      themeToggle?.addEventListener("click", toggleTheme);
+
+      /* --------------------------------------------------------------------
+         2. Yellow Keyword Highlight Toggle (Persisted: "nexus-highlights")
+         -------------------------------------------------------------------- */
+      function applyHighlights(enabled, persist) {
+        root.classList.toggle("hl-off", !enabled);
+        if (hlToggle) hlToggle.setAttribute("aria-pressed", String(enabled));
+        if (hlState) hlState.textContent = enabled ? "ON" : "OFF";
+        if (persist) {
+          try {
+            const val = enabled ? "on" : "off";
+            localStorage.setItem("nexus-highlights", val);
+            localStorage.setItem("ca_highlights", val);
+          } catch (_) {}
+        }
+      }
+
+      const savedHL = (() => {
+        try {
+          return localStorage.getItem("nexus-highlights") || localStorage.getItem("ca_highlights");
+        } catch (_) {
+          return null;
+        }
+      })();
+      applyHighlights(savedHL !== "off", false);
+
+      function toggleHighlights() {
+        applyHighlights(root.classList.contains("hl-off"), true);
+      }
+
+      hlToggle?.addEventListener("click", toggleHighlights);
+
+      /* --------------------------------------------------------------------
+         3. Cross-Tab Real-Time Sync (storage event)
+         -------------------------------------------------------------------- */
+      window.addEventListener("storage", (event) => {
+        if (event.key === "nexus-theme" || event.key === "ca_theme") {
+          applyTheme(event.newValue === "light" ? "light" : "dark", false);
+        } else if (event.key === "nexus-highlights" || event.key === "ca_highlights") {
+          applyHighlights(event.newValue !== "off", false);
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         4. Rail Tabs (OUTLINE / MODULES (9))
+         -------------------------------------------------------------------- */
+      function switchTab(which) {
+        const showOutline = which === "outline";
+        tabOutline?.classList.toggle("is-active", showOutline);
+        tabModules?.classList.toggle("is-active", !showOutline);
+        tabOutline?.setAttribute("aria-selected", String(showOutline));
+        tabModules?.setAttribute("aria-selected", String(!showOutline));
+        panelOutline?.classList.toggle("is-hidden", !showOutline);
+        panelModules?.classList.toggle("is-hidden", showOutline);
+      }
+
+      tabOutline?.addEventListener("click", () => switchTab("outline"));
+      tabModules?.addEventListener("click", () => switchTab("modules"));
+
+      /* --------------------------------------------------------------------
+         3. Left Instrument Rail Collapse (Desktop) & Drawer (Mobile)
+         -------------------------------------------------------------------- */
+      function isMobileViewport() {
+        return window.innerWidth <= 1080;
+      }
+
+      function closeMobileRail() {
+        body.classList.remove("rail-open-mobile");
+        railToggle?.setAttribute("aria-expanded", "false");
+      }
+
+      try {
+        if (!isMobileViewport() && localStorage.getItem("nexus-rail-collapsed") === "true") {
+          body.classList.add("rail-collapsed");
+          railToggle?.setAttribute("aria-expanded", "false");
+        }
+      } catch (_) {}
+
+      function toggleRail() {
+        if (isMobileViewport()) {
+          const opening = !body.classList.contains("rail-open-mobile");
+          body.classList.toggle("rail-open-mobile", opening);
+          railToggle?.setAttribute("aria-expanded", String(opening));
+        } else {
+          const collapsing = !body.classList.contains("rail-collapsed");
+          body.classList.toggle("rail-collapsed", collapsing);
+          railToggle?.setAttribute("aria-expanded", String(!collapsing));
+          try {
+            localStorage.setItem("nexus-rail-collapsed", String(collapsing));
+          } catch (_) {}
+        }
+      }
+
+      railToggle?.addEventListener("click", toggleRail);
+
+      railCloseMobile?.addEventListener("click", closeMobileRail);
+      railBackdrop?.addEventListener("click", closeMobileRail);
+
+      tocLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (isMobileViewport()) closeMobileRail();
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         4. Keyboard Shortcuts: [T] Theme, [H] Highlights, [Escape] Drawer
+         -------------------------------------------------------------------- */
+      document.addEventListener("keydown", (event) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if (
+          (event.ctrlKey && event.key.toLowerCase() === "b") ||
+          (!event.ctrlKey && !event.metaKey && !event.altKey && event.key === "[")
+        ) {
+          event.preventDefault();
+          toggleRail();
+          return;
+        }
+
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+        const key = event.key.toLowerCase();
+        if (key === "t") {
+          event.preventDefault();
+          toggleTheme();
+        } else if (key === "h") {
+          event.preventDefault();
+          toggleHighlights();
+        } else if (key === "escape" && body.classList.contains("rail-open-mobile")) {
+          closeMobileRail();
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         5. Scroll Progress & Active Part Scrollspy
+         -------------------------------------------------------------------- */
+      function updateScrollTelemetry() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+        const pctStr = String(pct).padStart(2, "0") + "%";
+
+        if (progressBar) progressBar.style.width = pct + "%";
+        if (topbarPct) topbarPct.textContent = pctStr + " READ";
+        if (railProgress) railProgress.textContent = pctStr;
+
+        let activeId = sections[0]?.id || "";
+        const offset = 140;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= offset) {
+            activeId = sec.id;
+          }
+        }
+        tocLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.dataset.section === activeId);
+        });
+      }
+
+      window.addEventListener("scroll", updateScrollTelemetry, { passive: true });
+      window.addEventListener("resize", updateScrollTelemetry, { passive: true });
+      updateScrollTelemetry();
+    })();
+  </script>
+</body>
+</html>

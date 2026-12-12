@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEN421 · Midterm Exam Master Revision — 42 Scenario Questions &amp; Answer Key | NEXUS Study Core</title>
+  <meta name="description" content="Complete SEN421 Midterm Exam Master Revision: 42 in-class scenario questions, 1-3 word answer keys, short rationales, and interactive rapid-recall table across Modules 1–7." />
+
+  <!-- Distinctive Editorial & Technical Typefaces: Syne, IBM Plex Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Inline SVG Orbital Crosshair Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2307080A'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23ECE9E2' stroke-width='1.5'/><line x1='16' y1='2' x2='16' y2='30' stroke='%23646B78' stroke-width='1'/><line x1='2' y1='16' x2='30' y2='16' stroke='%23646B78' stroke-width='1'/><rect x='13.5' y='13.5' width='5' height='5' fill='%23FF4D00'/></svg>" />
+
+  <!-- Instant Anti-FOUC Theme & Highlight Hydration -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("nexus-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+        if (localStorage.getItem("nexus-highlights") === "off") {
+          document.documentElement.classList.add("hl-off");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       NEXUS STUDY CORE — SEN421 // MIDTERM EXAM MASTER REVISION (42 SCENARIOS)
+       Art Direction: Orbital Flight-Manual Brutalism
+       Zero gradients · Zero glassmorphism · Zero drop shadows · Strict 0px radii
+       ========================================================================== */
+
+    :root {
+      /* Orbital Night Deck (Default) */
+      --void: #07080a;
+      --hull: #0f1115;
+      --hull-elevated: #15181f;
+      --ink: #ece9e2;
+      --ink-secondary: #9aa0ac;
+      --ink-dim: #646b78;
+      --rule: #232730;
+      --rule-strong: #3d4454;
+
+      /* Aerospace Signal & Crimson Accents */
+      --signal: #ff4d00;
+      --on-signal: #07080a;
+      --titanium: #c8bfa8;
+      --crimson: #e11d48;
+      --crimson-hover: #be123c;
+      --on-crimson: #ffffff;
+
+      /* Single Borderless Yellow Keyword Highlight */
+      --hl-bg: rgba(250, 204, 21, 0.22);
+      --hl-ink: #fef08a;
+
+      /* Typography — Strictly Syne, IBM Plex Sans, IBM Plex Mono */
+      --font-display: "Syne", sans-serif;
+      --font-body: "IBM Plex Sans", sans-serif;
+      --font-mono: "IBM Plex Mono", monospace;
+
+      --rail-width: 288px;
+      --topbar-height: 54px;
+      --ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      /* Lunar Daylight Flight Manual */
+      --void: #eae6dc;
+      --hull: #e1ddd2;
+      --hull-elevated: #d6d1c4;
+      --ink: #111317;
+      --ink-secondary: #414650;
+      --ink-dim: #6b707a;
+      --rule: #c2bcb1;
+      --rule-strong: #111317;
+
+      --signal: #d43800;
+      --on-signal: #faf8f2;
+      --titanium: #6e6146;
+      --crimson: #be123c;
+      --crimson-hover: #9f1239;
+      --on-crimson: #ffffff;
+
+      --hl-bg: #fde047;
+      --hl-ink: #111317;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--void);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--void);
+      color: var(--ink);
+      line-height: 1.62;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    ::selection {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: -2px;
+    }
+
+    /* ==========================================================================
+       SINGLE BORDERLESS YELLOW KEYWORD HIGHLIGHTER (.hl)
+       ========================================================================== */
+    .hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      padding: 0.04em 0.28em;
+      margin: 0 0.02em;
+      border: none;
+      border-bottom: none;
+      border-radius: 0;
+      font-weight: 600;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    html.hl-off .hl {
+      background-color: transparent !important;
+      color: inherit !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-bottom: none !important;
+      font-weight: inherit !important;
+    }
+
+    /* Inline Technical Code Token */
+    .code-tok {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      padding: 0.08em 0.36em;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       APP SHELL: LEFT INSTRUMENT RAIL + MAIN STUDY STREAM
+       ========================================================================== */
+    .app-layout {
+      display: grid;
+      grid-template-columns: var(--rail-width) minmax(0, 1fr);
+      min-height: 100vh;
+      transition: grid-template-columns 0.2s var(--ease-mech);
+    }
+
+    body.rail-collapsed .app-layout {
+      grid-template-columns: 0px minmax(0, 1fr);
+    }
+
+    .left-rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background-color: var(--hull);
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 90;
+      transition: transform 0.2s var(--ease-mech), opacity 0.15s ease;
+    }
+
+    body.rail-collapsed .left-rail {
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+      border-right: none;
+    }
+
+    .rail-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: var(--topbar-height);
+      flex-shrink: 0;
+    }
+
+    .hub-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+    }
+
+    .hub-back:hover {
+      color: var(--signal);
+    }
+
+    .rail-close-mobile {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    /* Course Dossier Block */
+    .rail-course {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      border-left: 3px solid var(--signal);
+      flex-shrink: 0;
+    }
+
+    .rail-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .rail-code {
+      color: var(--signal);
+      font-weight: 600;
+    }
+
+    .rail-week {
+      color: var(--titanium);
+    }
+
+    .rail-course-title {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .rail-course-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-dim);
+      margin-top: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Pinned Crimson Final Exam Shortcut */
+    .rail-final-wrap {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--hull-elevated);
+      flex-shrink: 0;
+    }
+
+    .rail-final-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+      border: 1px solid var(--crimson);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .rail-final-link:hover {
+      background-color: var(--crimson-hover);
+      border-color: var(--crimson-hover);
+    }
+
+    .rail-final-badge {
+      padding: 1px 5px;
+      background-color: var(--void);
+      color: var(--ink);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      margin-right: 6px;
+    }
+
+    /* Controls Cluster inside Left Menu */
+    .rail-controls {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .rail-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .control-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.07em;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .control-btn:hover {
+      border-color: var(--ink);
+      background-color: var(--hull-elevated);
+    }
+
+    .control-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .keycap {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--rule-strong);
+      font-size: 0.63rem;
+      color: var(--titanium);
+      flex-shrink: 0;
+    }
+
+    .state-pill {
+      padding: 2px 6px;
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-secondary);
+    }
+
+    .control-btn[aria-pressed="true"] .state-pill-hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      border-color: transparent;
+    }
+
+    /* Rail Switcher Tabs (OUTLINE / MODULES (9)) */
+    .rail-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      flex-shrink: 0;
+    }
+
+    .rail-tab-btn {
+      padding: 10px 8px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      color: var(--ink-dim);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .rail-tab-btn:first-child {
+      border-right: 1px solid var(--rule);
+    }
+
+    .rail-tab-btn:hover {
+      color: var(--ink);
+      background-color: var(--hull);
+    }
+
+    .rail-tab-btn.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--signal);
+      background-color: var(--hull);
+    }
+
+    .rail-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rail-panel.is-hidden {
+      display: none;
+    }
+
+    /* TOC Index in Left Rail */
+    .rail-nav {
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rail-nav .rail-section-label {
+      padding: 0 6px 6px;
+    }
+
+    .toc-link {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+      padding: 6px 8px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.77rem;
+      line-height: 1.28;
+      border-left: 2px solid transparent;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .toc-link:hover {
+      background-color: var(--void);
+      color: var(--ink);
+    }
+
+    .toc-link.is-active {
+      background-color: var(--void);
+      color: var(--ink);
+      border-left-color: var(--signal);
+      font-weight: 600;
+    }
+
+    .toc-slide {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc-link.is-active .toc-slide {
+      color: var(--signal);
+    }
+
+    /* Modules Directory List */
+    .mod-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mod-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 10px;
+      background-color: var(--void);
+      border: 1px solid var(--rule);
+      text-decoration: none;
+      color: var(--ink-secondary);
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .mod-link:hover {
+      border-color: var(--rule-strong);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-current {
+      border-color: var(--signal);
+      border-left: 3px solid var(--signal);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-crimson {
+      border-color: var(--crimson);
+      border-left: 3px solid var(--crimson);
+    }
+
+    .mod-link.is-crimson:hover {
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+    }
+
+    .mod-link.is-crimson:hover .mod-name,
+    .mod-link.is-crimson:hover .mod-badge,
+    .mod-link.is-crimson:hover .mod-slides {
+      color: var(--on-crimson);
+    }
+
+    .mod-link-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+    }
+
+    .mod-badge {
+      color: var(--titanium);
+      font-weight: 600;
+    }
+
+    .mod-link.is-current .mod-badge {
+      color: var(--signal);
+    }
+
+    .mod-link.is-crimson .mod-badge {
+      color: var(--crimson);
+    }
+
+    .mod-slides {
+      color: var(--ink-dim);
+    }
+
+    .mod-name {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    /* Exam Answering Ledger in Left Rail */
+    .rail-cheat {
+      margin-top: auto;
+      padding: 14px 18px;
+      border-top: 1px solid var(--rule);
+      background-color: var(--void);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cheat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+    }
+
+    .cheat-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cheat-key {
+      color: var(--titanium);
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 0.61rem;
+      letter-spacing: 0.08em;
+    }
+
+    .cheat-val {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rail-footer {
+      padding: 11px 18px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.07em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       TOP STICKY TELEMETRY BAR
+       ========================================================================== */
+    .main-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      height: var(--topbar-height);
+      background-color: var(--void);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 clamp(16px, 3vw, 40px);
+    }
+
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      pointer-events: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--signal);
+      transition: width 0.08s linear;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .rail-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 10px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rail-toggle-btn:hover {
+      background-color: var(--ink);
+      color: var(--void);
+      border-color: var(--ink);
+    }
+
+    .breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb strong {
+      color: var(--signal);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-secondary);
+    }
+
+    .status-square {
+      width: 6px;
+      height: 6px;
+      background-color: var(--signal);
+      display: inline-block;
+    }
+
+    .rail-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(7, 8, 10, 0.74);
+      z-index: 85;
+    }
+
+    /* ==========================================================================
+       CONTENT STREAM & STRUCTURAL PRIMITIVES
+       ========================================================================== */
+    .study-stream {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 48px) clamp(16px, 3.5vw, 44px) 96px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(44px, 5.5vw, 68px);
+    }
+
+    .part-block {
+      scroll-margin-top: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding-top: 10px;
+      padding-bottom: 14px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .part-header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .part-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+    }
+
+    .part-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .part-slides {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial Masthead Hero */
+    .dossier-hero {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(24px, 3.5vw, 38px) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1.05fr);
+      gap: 28px;
+      align-items: end;
+    }
+
+    .hero-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--titanium);
+      margin-bottom: 14px;
+    }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      background-color: var(--ink);
+      color: var(--void);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      white-space: nowrap;
+    }
+
+    .slide-tag-signal {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .dossier-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .dossier-meta {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .dossier-meta strong {
+      color: var(--ink);
+    }
+
+    /* Machined 12px 45-degree Chamfered Monolith Box */
+    .monolith-box {
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      padding: 18px 20px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .monolith-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.13em;
+      color: var(--signal);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .monolith-body {
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .monolith-body strong {
+      color: var(--ink);
+    }
+
+    /* Hairline Grids */
+    .hairline-grid {
+      display: grid;
+      gap: 1px;
+      background-color: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+    .jump-cell {
+      background-color: var(--void);
+      padding: 14px 12px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .jump-cell:hover {
+      background-color: var(--hull-elevated);
+    }
+
+    .jump-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--signal);
+    }
+
+    .jump-title {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.18;
+    }
+
+    .jump-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-dim);
+    }
+
+    .strip-jump-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .strip-jump-btn:hover {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    /* ==========================================================================
+       SCENARIO PLATE CARD (Q01 – Q42)
+       ========================================================================== */
+    .scenario-plate {
+      border: 1px solid var(--rule);
+      background-color: var(--void);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scenario-head {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      background-color: var(--void);
+    }
+
+    .scenario-head-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      height: 26px;
+      padding: 0 7px;
+      background-color: var(--signal);
+      color: var(--on-signal);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+
+    .scenario-title {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.6vw, 1.16rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .scenario-prompt {
+      padding: 16px 20px;
+      font-size: 0.91rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .scenario-prompt strong {
+      color: var(--ink);
+    }
+
+    /* Answer Ledger Strip */
+    .answer-ledger {
+      margin: 0 20px 18px;
+      padding: 13px 16px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .answer-key-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .answer-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      color: var(--titanium);
+      text-transform: uppercase;
+    }
+
+    .answer-value {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .answer-rationale {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      line-height: 1.54;
+    }
+
+    .answer-rationale strong {
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    /* ==========================================================================
+       FILTER TOOLBAR & RAPID-RECALL TABLE (SECTION 7)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 6px 10px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 220px;
+      max-width: 320px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 11px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-dim);
+    }
+
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--titanium);
+      white-space: nowrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule-strong);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.83rem;
+    }
+
+    .data-table thead {
+      background-color: var(--hull);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .data-table th {
+      padding: 11px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--titanium);
+    }
+
+    .data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-secondary);
+      vertical-align: top;
+      line-height: 1.48;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover {
+      background-color: var(--hull);
+    }
+
+    .data-table tbody tr.is-hidden {
+      display: none;
+    }
+
+    .data-table td:first-child {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--signal);
+      white-space: nowrap;
+    }
+
+    .data-table .mono {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--titanium);
+      white-space: nowrap;
+    }
+
+    /* Reference & Legend Cards */
+    .grid-cell {
+      background-color: var(--void);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cell-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--signal);
+      text-transform: uppercase;
+    }
+
+    .cell-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .clean-list li {
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.54;
+    }
+
+    .clean-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--signal);
+      font-family: var(--font-mono);
+    }
+
+    .clean-list strong {
+      color: var(--ink);
+    }
+
+    .rule-banner {
+      padding: 15px 18px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .rule-banner strong {
+      color: var(--ink);
+    }
+
+    /* Colophon Footer */
+    .page-colophon {
+      margin-top: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-strong);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+    }
+
+    .colophon-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .colophon-links a {
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--rule-strong);
+      padding: 6px 12px;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .colophon-links a:hover {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .app-layout,
+      body.rail-collapsed .app-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .left-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(304px, 88vw);
+        transform: translateX(-100%);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      body.rail-open-mobile .left-rail {
+        transform: translateX(0);
+      }
+
+      body.rail-open-mobile .rail-backdrop {
+        display: block;
+      }
+
+      .rail-close-mobile {
+        display: inline-block;
+      }
+
+      .dossier-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .cols-6 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .cols-2,
+      .cols-6 {
+        grid-template-columns: 1fr;
+      }
+
+      .code-tok {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .topbar-right .hide-sm {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="rail-backdrop" id="rail-backdrop" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <!-- =====================================================================
+         LEFT INSTRUMENT RAIL (Navigation + Controls + 2-Tab Switcher)
+         ===================================================================== -->
+    <aside class="left-rail" id="left-rail" aria-label="Course navigation and study controls">
+      <div class="rail-header">
+        <a href="https://imd64.github.io/" class="hub-back" title="Return to NEXUS Hub">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <line x1="0" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <rect x="9.5" y="9.5" width="5" height="5" fill="var(--signal)" />
+          </svg>
+          <span>NEXUS HUB</span>
+        </a>
+        <button type="button" class="rail-close-mobile" id="rail-close-mobile" aria-label="Close navigation menu">CLOSE</button>
+      </div>
+
+      <!-- Course Dossier Block -->
+      <div class="rail-course">
+        <div class="rail-code-row">
+          <span class="rail-code">SEN421</span>
+          <span class="rail-week">MIDTERM BANK</span>
+        </div>
+        <div class="rail-course-title">Midterm Exam Master Revision</div>
+        <div class="rail-course-sub">42 SCENARIOS · MODULES 01–07</div>
+      </div>
+
+      <!-- Pinned Crimson Final Exam Shortcut -->
+      <div class="rail-final-wrap">
+        <a href="final.html" class="rail-final-link">
+          <span><span class="rail-final-badge">FINAL</span>Final Exam Roadmap</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- Instrument Controls -->
+      <div class="rail-controls">
+        <div class="rail-section-label">INSTRUMENT CONTROLS</div>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="hl-toggle"
+          aria-pressed="true"
+          title="Toggle yellow keyword highlights (Shortcut: H)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">H</span>
+            <span>HIGHLIGHTS</span>
+          </span>
+          <span class="state-pill state-pill-hl" id="hl-state">ON</span>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="theme-toggle"
+          title="Toggle Night Deck / Day Manual theme (Shortcut: T)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">T</span>
+            <span>THEME</span>
+          </span>
+          <span class="state-pill" id="theme-state">NIGHT</span>
+        </button>
+      </div>
+
+      <!-- Two-Tab Switcher: OUTLINE / MODULES (9) -->
+      <div class="rail-tabs" role="tablist" aria-label="Sidebar views">
+        <button type="button" class="rail-tab-btn is-active" id="tab-btn-outline" role="tab" aria-selected="true" aria-controls="panel-outline">OUTLINE</button>
+        <button type="button" class="rail-tab-btn" id="tab-btn-modules" role="tab" aria-selected="false" aria-controls="panel-modules">MODULES (9)</button>
+      </div>
+
+      <!-- TAB 1: OUTLINE + EXAM ANSWERING LEDGER -->
+      <div class="rail-panel" id="panel-outline" role="tabpanel" aria-labelledby="tab-btn-outline">
+        <nav class="rail-nav" aria-label="Midterm revision outline">
+          <div class="rail-section-label">MIDTERM INDEX (42 SCENARIOS)</div>
+          <a href="#overview" class="toc-link is-active" data-section="overview"><span class="toc-slide">Blueprint</span><span>0. Exam Overview</span></a>
+          <a href="#part-1" class="toc-link" data-section="part-1"><span class="toc-slide">Q01–Q07</span><span>1. Modules 1 &amp; 2</span></a>
+          <a href="#part-2" class="toc-link" data-section="part-2"><span class="toc-slide">Q08–Q14</span><span>2. Module 3: Migration</span></a>
+          <a href="#part-3" class="toc-link" data-section="part-3"><span class="toc-slide">Q15–Q21</span><span>3. Module 4: Networking</span></a>
+          <a href="#part-4" class="toc-link" data-section="part-4"><span class="toc-slide">Q22–Q28</span><span>4. Module 5: Connectivity</span></a>
+          <a href="#part-5" class="toc-link" data-section="part-5"><span class="toc-slide">Q29–Q35</span><span>5. Module 6: Security</span></a>
+          <a href="#part-6" class="toc-link" data-section="part-6"><span class="toc-slide">Q36–Q42</span><span>6. Module 7: IAM</span></a>
+          <a href="#cheat-sheet" class="toc-link" data-section="cheat-sheet"><span class="toc-slide">42 Qs</span><span>7. Rapid-Recall Table</span></a>
+          <a href="#references" class="toc-link" data-section="references"><span class="toc-slide">Standards</span><span>8. References</span></a>
+          <a href="#highlight-key" class="toc-link" data-section="highlight-key"><span class="toc-slide">Legend</span><span>9. Highlight Key</span></a>
+        </nav>
+
+        <div class="rail-cheat">
+          <div class="rail-section-label">EXAM ANSWERING LEDGER</div>
+          <div class="cheat-row"><span class="cheat-key">Primary Answer</span><span class="cheat-val"><span class="hl">1–3 words</span> concise key</span></div>
+          <div class="cheat-row"><span class="cheat-key">Scope</span><span class="cheat-val">7 Scenarios / Module (M1–M7)</span></div>
+          <div class="cheat-row"><span class="cheat-key">Focus</span><span class="cheat-val">Deploy/Service, 7 R's, Subnetting, Peering/MTU, Risk/IMDSv2, IAM Policy/JML</span></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: COMPLETE COURSE DIRECTORY -->
+      <div class="rail-panel is-hidden" id="panel-modules" role="tabpanel" aria-labelledby="tab-btn-modules">
+        <div class="mod-list">
+          <div class="rail-section-label">SEN421 COURSE DIRECTORY</div>
+          <a href="../index.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">PORTAL</span><span class="mod-slides">HUB</span></div>
+            <div class="mod-name">Master Study Portal</div>
+          </a>
+          <a href="final.html" class="mod-link is-crimson">
+            <div class="mod-link-top"><span class="mod-badge">FINAL EXAM</span><span class="mod-slides">380 SLIDES</span></div>
+            <div class="mod-name">Final Exam Roadmap</div>
+          </a>
+          <a href="midterm.html" class="mod-link is-current" aria-current="page">
+            <div class="mod-link-top"><span class="mod-badge">MIDTERM REVISION</span><span class="mod-slides">ACTIVE · 42 Qs</span></div>
+            <div class="mod-name">42 Scenario Questions</div>
+          </a>
+          <a href="../Module/1_2.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M1 &amp; 2</span><span class="mod-slides">53 Slides</span></div>
+            <div class="mod-name">Cloud Computing &amp; Virtual Hardware</div>
+          </a>
+          <a href="../Module/3.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M3</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Migration to the Cloud</div>
+          </a>
+          <a href="../Module/4.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M4</span><span class="mod-slides">34 Slides</span></div>
+            <div class="mod-name">Cloud Networking</div>
+          </a>
+          <a href="../Module/5.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M5</span><span class="mod-slides">42 Slides</span></div>
+            <div class="mod-name">Cloud Connectivity &amp; Troubleshooting</div>
+          </a>
+          <a href="../Module/6.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M6</span><span class="mod-slides">38 Slides</span></div>
+            <div class="mod-name">Securing Cloud Resources</div>
+          </a>
+          <a href="../Module/7.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M7</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Identity &amp; Access Management</div>
+          </a>
+          <a href="../Module/8.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M8</span><span class="mod-slides">43 Slides</span></div>
+            <div class="mod-name">Cloud Storage</div>
+          </a>
+          <a href="../Module/9.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M9</span><span class="mod-slides">49 Slides</span></div>
+            <div class="mod-name">Managing Cloud Performance</div>
+          </a>
+          <a href="../Module/10.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M10</span><span class="mod-slides">47 Slides</span></div>
+            <div class="mod-name">Cloud Automation</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        <span>[T] THEME · [H] HL</span>
+        <span id="rail-progress">00%</span>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         MAIN STUDY STREAM
+         ===================================================================== -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="rail-toggle-btn" id="rail-toggle" aria-expanded="true" aria-controls="left-rail">
+            <span aria-hidden="true">☰</span>
+            <span>MENU</span>
+          </button>
+          <div class="breadcrumb">
+            SEN421 <strong>//</strong> MIDTERM MASTER REVISION · 42 SCENARIO QUESTIONS
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="status-indicator hide-sm">
+            <span class="status-square" aria-hidden="true"></span>
+            <span>42 SCENARIOS · M01–M07</span>
+          </span>
+          <span id="topbar-pct">00% READ</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </header>
+
+      <main class="study-stream">
+        <!-- ===================================================================
+             SECTION 0: OVERVIEW & EXAM BLUEPRINT
+             =================================================================== -->
+        <section id="overview" class="part-block">
+          <div class="dossier-hero">
+            <div>
+              <div class="hero-kicker">
+                <span class="slide-tag slide-tag-signal">EXAM SCENARIO BANK</span>
+                <span class="slide-tag">SEN421 MIDTERM</span>
+                <span>42 CURATED SCENARIOS · 7 PER MODULE</span>
+              </div>
+
+              <h1 class="dossier-title">Midterm Exam Master Revision</h1>
+
+              <p class="dossier-meta">
+                This master study guide is dedicated exclusively to the <strong>42 in-class scenario questions</strong>, architectural case studies, and diagnostic exercises brought by <strong>Dr. Hazm Talab</strong> across <strong>Modules 1 through 7</strong> (exactly 7 questions per module).
+              </p>
+            </div>
+
+            <div class="monolith-box">
+              <span class="monolith-label">EXAM ANSWERING RULE</span>
+              <p class="monolith-body">
+                Answers on the midterm should be <span class="hl">simple and concise</span> — <span class="hl">1 to 3 words</span> is the primary answer (e.g., <em>“Private Cloud”</em>, <em>“Rehost”</em>, <em>“Public Subnet”</em>, <em>“Non-transitive”</em>, <em>“IMDSv2”</em>, <em>“Explicit Deny”</em>). Only a few questions require a short single-sentence explanation.
+              </p>
+            </div>
+          </div>
+
+          <div class="hairline-grid cols-6">
+            <a href="#part-1" class="jump-cell"><span class="jump-kicker">PART 01</span><span class="jump-title">M1 &amp; 2</span><span class="jump-sub">Q01–Q07</span></a>
+            <a href="#part-2" class="jump-cell"><span class="jump-kicker">PART 02</span><span class="jump-title">M3 Migration</span><span class="jump-sub">Q08–Q14</span></a>
+            <a href="#part-3" class="jump-cell"><span class="jump-kicker">PART 03</span><span class="jump-title">M4 Networking</span><span class="jump-sub">Q15–Q21</span></a>
+            <a href="#part-4" class="jump-cell"><span class="jump-kicker">PART 04</span><span class="jump-title">M5 Connectivity</span><span class="jump-sub">Q22–Q28</span></a>
+            <a href="#part-5" class="jump-cell"><span class="jump-kicker">PART 05</span><span class="jump-title">M6 Security</span><span class="jump-sub">Q29–Q35</span></a>
+            <a href="#part-6" class="jump-cell"><span class="jump-kicker">PART 06</span><span class="jump-title">M7 IAM</span><span class="jump-sub">Q36–Q42</span></a>
+          </div>
+
+          <a href="#cheat-sheet" class="strip-jump-btn">
+            <span>JUMP TO SECTION 7 // RAPID-RECALL MASTER TABLE (ALL 42 ANSWERS + FILTER &amp; SEARCH)</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </section>
+
+        <!-- ===================================================================
+             PART 1: MODULE 1 & 2 — CLOUD COMPUTING & VIRTUAL HARDWARE (Q01–Q07)
+             =================================================================== -->
+        <section id="part-1" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 01</span>
+              <h2 class="part-title">Module 1 &amp; 2 · Cloud Computing &amp; Virtual Hardware</h2>
+            </div>
+            <span class="part-slides">Q01 – Q07 · 7 SCENARIOS</span>
+          </div>
+
+          <!-- Q01 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q01</span><h3 class="scenario-title">Hospital Patient Records under KVKK</h3></div>
+              <span class="slide-tag">M1 SLIDE 30 · CASE 1</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A network of hospitals stores sensitive patient medical and health history records under strict personal data protection laws (<span class="hl">KVKK / GDPR</span>). Their computing load is highly steady, predictable, and continuous throughout the entire year. Which cloud deployment model should they choose, and why?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Private Cloud</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Legal data protection compliance mandates exclusive infrastructure isolation, and steady usage makes dedicated hardware cost-effective.</p>
+            </div>
+          </article>
+
+          <!-- Q02 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q02</span><h3 class="scenario-title">Gaming Startup with Unpredictable Surges</h3></div>
+              <span class="slide-tag">M1 SLIDE 30 · CASE 2</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A small indie game development startup is launching a new multiplayer game next month. The game might attract only 10 active players, or it could go viral and reach 500,000 active concurrent players. Which cloud deployment model fits their needs?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Public Cloud</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Wildly fluctuating, unpredictable demand requires rapid elasticity with zero upfront capital hardware purchase.</p>
+            </div>
+          </article>
+
+          <!-- Q03 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q03</span><h3 class="scenario-title">Bank Core Ledger vs. Web Portal</h3></div>
+              <span class="slide-tag">M1 SLIDE 30 · CASE 3</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A commercial bank keeps its core customer financial account balances and transaction ledgers strictly in-house in its private data center, but hosts its public-facing marketing website and mobile banking front-end on AWS. Which deployment model is this?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Hybrid Cloud</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Binds private on-premises infrastructure for regulated records with public cloud for agile external web services.</p>
+            </div>
+          </article>
+
+          <!-- Q04 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q04</span><h3 class="scenario-title">Shared University Research System</h3></div>
+              <span class="slide-tag">M1 SLIDE 30 · CASE 4</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> Five research universities jointly fund and operate a shared supercomputing and AI research system under identical governance, data security, and academic access rules. Which deployment model describes this environment?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Community Cloud</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Shared infrastructure operated exclusively for a group of organizations having a common mission and security policies.</p>
+            </div>
+          </article>
+
+          <!-- Q05 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q05</span><h3 class="scenario-title">Provider for Video and Another for Analytics</h3></div>
+              <span class="slide-tag">M1 SLIDE 30 · CASE 5</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> An enterprise chooses AWS EC2 compute instances for video transcoding pipelines, but sends its data warehouse analytics queries to Google Cloud BigQuery. Which deployment model is this?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Multi-Cloud</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Intentionally utilizing services from multiple independent public cloud hyperscalers to prevent single-vendor lock-in.</p>
+            </div>
+          </article>
+
+          <!-- Q06 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q06</span><h3 class="scenario-title">Legacy Windows Software with Specific Hardware Driver</h3></div>
+              <span class="slide-tag">M1 SLIDE 37 · SELF-CHECK</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> An engineering team must run an older Windows application that requires one specific physical device driver and an exact historical Windows Server build. Which cloud service model fits this requirement?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">IaaS</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Only Infrastructure as a Service grants complete operating system and driver control; PaaS and SaaS permit neither custom drivers nor OS builds.</p>
+            </div>
+          </article>
+
+          <!-- Q07 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q07</span><h3 class="scenario-title">Student Registration System 40x Traffic Surge</h3></div>
+              <span class="slide-tag">M1 SLIDE 18 &amp; 19 · DISCUSSION</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A university student registration portal experiences 40 times normal user traffic during registration week, while sitting mostly idle for the remaining 51 weeks. Rather than buying 40 physical servers that sit idle, which cloud characteristic / operational model solves this?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Rapid Elasticity</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Pay only for compute resources actively running during surge week; automatically autoscale instances out when traffic spikes and scale in when done.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 2: MODULE 3 — MIGRATION TO THE CLOUD (Q08–Q14)
+             =================================================================== -->
+        <section id="part-2" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 02</span>
+              <h2 class="part-title">Module 3 · Migration to the Cloud</h2>
+            </div>
+            <span class="part-slides">Q08 – Q14 · 7 SCENARIOS</span>
+          </div>
+
+          <!-- Q08 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q08</span><h3 class="scenario-title">Timesheet App with Data Center Closing in 3 Months</h3></div>
+              <span class="slide-tag">M3 SLIDE 15 · CASE 1</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> An internal employee timesheet application runs on its own dedicated server and performs well. The physical on-premises data center lease expires in three months and will be shut down. Which of the 7 R's migration strategies fits?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Rehost</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> “Lift and Shift” moves the virtual machine as-is with zero code changes, meeting the urgent 3-month deadline.</p>
+            </div>
+          </article>
+
+          <!-- Q09 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q09</span><h3 class="scenario-title">Self-Hosted Email Burning Staff Time</h3></div>
+              <span class="slide-tag">M3 SLIDE 15 · CASE 2</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A company runs its own on-premises email server, and two full-time systems administrators spend half their weekly working hours patching, troubleshooting, and maintaining it. Which 7 R's strategy should management adopt?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Repurchase</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> “Drop and Shop” abandons the self-managed email server and replaces it with a turnkey SaaS solution (Microsoft 365 / Google Workspace).</p>
+            </div>
+          </article>
+
+          <!-- Q10 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q10</span><h3 class="scenario-title">Reporting Tool with Last Login 18 Months Ago</h3></div>
+              <span class="slide-tag">M3 SLIDE 15 · CASE 3</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> An enterprise discovery tool scans application usage and reveals an old departmental reporting software instance whose last successful user login was eighteen months ago. Which 7 R's strategy fits?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Retire</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Safely decommission and turn off dead, unused software to immediately eliminate hosting, power, and licensing costs.</p>
+            </div>
+          </article>
+
+          <!-- Q11 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q11</span><h3 class="scenario-title">Holiday Peak E-Commerce Elasticity</h3></div>
+              <span class="slide-tag">M3 SLIDE 15 · CASE 4</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> An e-commerce shop slows down and crashes during every holiday shopping season. The business requires the platform to scale out automatically during traffic spikes and scale back in when traffic drops. Which strategy fits?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Refactor</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Re-architecting into cloud-native microservices, serverless components, and autoscaling tiers unlocks true horizontal elasticity.</p>
+            </div>
+          </article>
+
+          <!-- Q12 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q12</span><h3 class="scenario-title">Lab Machine Connected to Physical Hardware</h3></div>
+              <span class="slide-tag">M3 SLIDE 15 · CASE 5</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A specialized medical laboratory workstation is connected via a direct physical cable to an on-site analog spectrometry device. Which 7 R's strategy applies?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Retain</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Specialized physical hardware attachments and sensor cables cannot be virtualized or migrated across wide-area networks.</p>
+            </div>
+          </article>
+
+          <!-- Q13 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q13</span><h3 class="scenario-title">Disaster Recovery for High-Revenue E-Commerce Store</h3></div>
+              <span class="slide-tag">M3 SLIDE 40 · SELF-CHECK A</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> An online shopping portal loses tens of thousands of dollars for every hour it is down, and cannot afford to lose any customer purchase orders. What recovery site type, RPO, and RTO are appropriate?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Hot Site</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Requires an RPO close to zero and an RTO of minutes; real-time active data replication to a hot site is cost-justified.</p>
+            </div>
+          </article>
+
+          <!-- Q14 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q14</span><h3 class="scenario-title">Disaster Recovery for School Library Catalog</h3></div>
+              <span class="slide-tag">M3 SLIDE 40 · SELF-CHECK B</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A school's library book catalog can tolerate being down for an entire day during an outage, and losing the last 24 hours of book search updates is acceptable. What recovery site type, RPO, and RTO fit?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Cold Site</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Tolerates an RPO of one day and an RTO of one day; daily automated cloud backups restored to a cold site is almost free.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 3: MODULE 4 — CLOUD NETWORKING & SUBNETS (Q15–Q21)
+             =================================================================== -->
+        <section id="part-3" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 03</span>
+              <h2 class="part-title">Module 4 · Cloud Networking &amp; Subnets</h2>
+            </div>
+            <span class="part-slides">Q15 – Q21 · 7 SCENARIOS</span>
+          </div>
+
+          <!-- Q15 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q15</span><h3 class="scenario-title">Placement of Internet-Facing Load Balancer</h3></div>
+              <span class="slide-tag">M4 SLIDE 27 · CASE 1</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> You are designing a VPC for the university course registration website. Should the internet-facing load balancer (ALB) be placed in a Public or Private subnet, and does it require a public IP address?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Public Subnet</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Yes, it needs a public IP and an Internet Gateway route because external users on the internet must initiate connections to it.</p>
+            </div>
+          </article>
+
+          <!-- Q16 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q16</span><h3 class="scenario-title">Placement of PostgreSQL Database</h3></div>
+              <span class="slide-tag">M4 SLIDE 27 · CASE 2</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> Where should the PostgreSQL database cluster supporting the registration application be placed, and should it be assigned a public IP address?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Private Subnet</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> No public IP; databases must be strictly isolated from the internet and reached only by internal application servers.</p>
+            </div>
+          </article>
+
+          <!-- Q17 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q17</span><h3 class="scenario-title">Application Server Downloading OS Updates Nightly</h3></div>
+              <span class="slide-tag">M4 SLIDE 27 · CASE 3</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> An internal application server must download Linux security patches from external internet repositories every night. Should it reside in a public or private subnet?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Private Subnet</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Place in a private subnet with NO public IP; route outbound internet traffic through a NAT Gateway in a public subnet.</p>
+            </div>
+          </article>
+
+          <!-- Q18 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q18</span><h3 class="scenario-title">Reporting Machine Reading Files from S3 Cloud Storage</h3></div>
+              <span class="slide-tag">M4 SLIDE 27 · CASE 4</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A reporting machine reads files from cloud object storage (Amazon S3) every hour and writes reports. Should it have a public address?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">No Public Address</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Place in a private subnet reaching S3 internally through a VPC Gateway Endpoint with zero public internet exposure.</p>
+            </div>
+          </article>
+
+          <!-- Q19 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q19</span><h3 class="scenario-title">Locating IP Address 10.20.3.77 in Multi-Tier VPC</h3></div>
+              <span class="slide-tag">M4 SLIDE 16 · QUESTION 2</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A company receives <span class="code-tok">10.20.0.0/16</span> and carves six <span class="code-tok">/24</span> subnets for Web, App, and DB across Zones A &amp; B. In which subnet does the IP address <span class="code-tok">10.20.3.77</span> reside?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Zone-B Application Subnet</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Allocated as: Web-A (.0), Web-B (.1), App-A (.2), App-B (<span class="code-tok">10.20.3.0/24</span>), DB-A (.4), DB-B (.5).</p>
+            </div>
+          </article>
+
+          <!-- Q20 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q20</span><h3 class="scenario-title">Usable Hosts in a /24 Subnet on AWS</h3></div>
+              <span class="slide-tag">M4 SLIDE 16 · QUESTION 3</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> How many usable host IP addresses are available to virtual machines in a standard <span class="code-tok">/24</span> subnet in an AWS VPC?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">251 Usable Hosts</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Total IPs are <span class="code-tok">2^(32 − 24) = 256</span>; cloud providers reserve exactly 5 addresses (.0, .1, .2, .3, and .255), leaving <span class="code-tok">256 − 5 = 251</span>.</p>
+            </div>
+          </article>
+
+          <!-- Q21 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q21</span><h3 class="scenario-title">Checking if IP 10.0.2.5 Belongs to 10.0.0.0/23</h3></div>
+              <span class="slide-tag">M4 SLIDE 14 · WORKED EXAMPLE</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A routing rule applies to CIDR block <span class="code-tok">10.0.0.0/23</span>. Does the destination address <span class="code-tok">10.0.2.5</span> fall inside this block?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">No (Out of Range)</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> A /23 contains 512 addresses spanning <span class="code-tok">10.0.0.0</span> through <span class="code-tok">10.0.1.255</span>; <span class="code-tok">10.0.2.5</span> belongs to the next block (<span class="code-tok">10.0.2.0/23</span>).</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 4: MODULE 5 — CONNECTIVITY & TROUBLESHOOTING (Q22–Q28)
+             =================================================================== -->
+        <section id="part-4" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 04</span>
+              <h2 class="part-title">Module 5 · Connectivity &amp; Troubleshooting</h2>
+            </div>
+            <span class="part-slides">Q22 – Q28 · 7 SCENARIOS</span>
+          </div>
+
+          <!-- Q22 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q22</span><h3 class="scenario-title">Peered Networks A–B and B–C Cannot Reach A–C</h3></div>
+              <span class="slide-tag">M5 SLIDE 48 · CASE 1</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> Network A is peered with Network B, and Network B is peered with Network C. Why is Network A completely unable to reach Network C?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Non-Transitive Peering</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> VPC peering does not support edge routing; you must create a direct A–C peering connection or deploy a Transit Gateway.</p>
+            </div>
+          </article>
+
+          <!-- Q23 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q23</span><h3 class="scenario-title">Cloud VMs Cannot Reach Office Printer Server</h3></div>
+              <span class="slide-tag">M5 SLIDE 48 · CASE 2</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> Corporate office workstations easily reach cloud virtual machines over the VPN tunnel, but cloud virtual machines cannot initiate a connection to the on-prem office printer server. What is the cause?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Office Firewall Inbound</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> The office edge firewall statefully tracks outbound office connections but blocks new unsolicited inbound connections initiated from the cloud CIDR.</p>
+            </div>
+          </article>
+
+          <!-- Q24 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q24</span><h3 class="scenario-title">Ping Fails but Website Opens in Browser</h3></div>
+              <span class="slide-tag">M5 SLIDE 48 · CASE 3</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> An administrator runs <span class="code-tok">ping</span> against a cloud web server and receives 100% packet loss, yet the website loads quickly in Chrome on HTTPS. What is the most likely cause?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">ICMP Blocked</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Security Groups drop ICMP echo requests by default, while TCP port 443 (HTTPS) is explicitly allowed. Test the actual service port instead of ping.</p>
+            </div>
+          </article>
+
+          <!-- Q25 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q25</span><h3 class="scenario-title">Over VPN, Small Pages Work but Large Uploads Hang</h3></div>
+              <span class="slide-tag">M5 SLIDE 48 · CASE 4</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> Over an IPsec VPN tunnel, web login and text pages load normally, but uploading a large PDF report freezes and hangs indefinitely. What is the cause?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">MTU Size Mismatch</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> IPsec encryption overhead makes 1500-byte packets exceed MTU; with DF set, packets drop without notice (fix via MSS Clamping ~1388 bytes).</p>
+            </div>
+          </article>
+
+          <!-- Q26 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q26</span><h3 class="scenario-title">curl to Port 8080 Returns Connection Refused</h3></div>
+              <span class="slide-tag">M5 SLIDE 48 · CASE 5</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A cloud engineer runs <span class="code-tok">curl http://10.20.4.15:8080</span> and immediately receives <span class="hl">“Connection refused”</span>. What does this immediate response signify?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">No Program Listening</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> The host kernel responded with a TCP RST; routing works, but the application daemon on port 8080 is crashed or stopped.</p>
+            </div>
+          </article>
+
+          <!-- Q27 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q27</span><h3 class="scenario-title">Sizing Nightly 2 TB Hospital Backup Transfer</h3></div>
+              <span class="slide-tag">M5 SLIDE 15 &amp; 16 · WILL IT FIT?</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A hospital copies 2 TB of data to the cloud nightly in an 8-hour window between 23:00 and 07:00 at 70% effective throughput. Which link is enough: 100 Mbps, 1 Gbps, or 10 Gbps?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">1 Gbps Link</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> 100 Mbps takes ~63.5 hours (fails); 1 Gbps takes ~6.35 hours (fits inside 8h); minimum required bandwidth is 794 Mbps.</p>
+            </div>
+          </article>
+
+          <!-- Q28 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q28</span><h3 class="scenario-title">Multi-Failure Database Unreachable After Move</h3></div>
+              <span class="slide-tag">M5 SLIDE 40 &amp; 41 · WORKED EXAMPLE</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> After overnight updates, office apps fail to reach <span class="code-tok">db.internal.example.com</span> on port 5432. DNS lookup gives NXDOMAIN, and connecting directly by IP times out. What are the two root causes?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Missing Forwarder &amp; SG</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Office DNS lacks conditional forwarding for the new zone (NXDOMAIN), AND database Security Group omitted the office CIDR rule (Timeout).</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 5: MODULE 6 — SECURING CLOUD RESOURCES (Q29–Q35)
+             =================================================================== -->
+        <section id="part-5" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 05</span>
+              <h2 class="part-title">Module 6 · Securing Cloud Resources</h2>
+            </div>
+            <span class="part-slides">Q29 – Q35 · 7 SCENARIOS</span>
+          </div>
+
+          <!-- Q29 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q29</span><h3 class="scenario-title">Cloud Access Key Committed to Public GitHub</h3></div>
+              <span class="slide-tag">M6 SLIDE 40 · CASE 1</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A student developer accidentally pushes a class coding project to a public GitHub repository. The commit contains a long-lived cloud account access key. What is the fundamental security principle and the immediate first action?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Revoke Key Immediately</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Deactivate the key in the console at once, then query CloudTrail audit logs to see if unauthorized compute was launched.</p>
+            </div>
+          </article>
+
+          <!-- Q30 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q30</span><h3 class="scenario-title">Audit Logging Disabled at 02:14 Last Night</h3></div>
+              <span class="slide-tag">M6 SLIDE 40 · CASE 2</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A morning security review discovers that management audit logging (AWS CloudTrail) was mysteriously disabled at 02:14 last night. What is the principle at stake and the first action?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Treat as Incident</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Intruders disable logging to hide traces; immediately treat as a security incident, re-enable logging, and identify the rogue principal.</p>
+            </div>
+          </article>
+
+          <!-- Q31 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q31</span><h3 class="scenario-title">Test Database Holding Real Customer Production Data</h3></div>
+              <span class="slide-tag">M6 SLIDE 40 · CASE 3</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A software development team clones the entire production database with real customer credit card numbers and addresses into a testing environment. What principle is violated, and what must be done?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Data Masking</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Production PII must never reside in test environments; delete the copy and replace with synthetic or masked data (Data Minimization).</p>
+            </div>
+          </article>
+
+          <!-- Q32 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q32</span><h3 class="scenario-title">Critical Zero-Day CVE on Public Web Servers</h3></div>
+              <span class="slide-tag">M6 SLIDE 40 · CASE 4</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A critical remote code execution CVE is published for the web server software running across an organization's public instances. What is the immediate first action?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Patch Public Machines</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Practice patching by business risk: patch internet-exposed machines first within days, apply a WAF rule, then patch internal tiers.</p>
+            </div>
+          </article>
+
+          <!-- Q33 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q33</span><h3 class="scenario-title">Storing Turkish Customer Data Abroad</h3></div>
+              <span class="slide-tag">M6 SLIDE 40 · CASE 5</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A company operating in Istanbul plans to store Turkish customer personal data in an AWS Frankfurt or Azure Ireland cloud region. What compliance requirement applies?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">KVKK Transfer Abroad</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Enforces data sovereignty: map all cross-border data flows, execute standard contractual clauses, and notify the KVKK board.</p>
+            </div>
+          </article>
+
+          <!-- Q34 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q34</span><h3 class="scenario-title">Capital One Breach via Cloud Metadata Service</h3></div>
+              <span class="slide-tag">M6 SLIDE 39 · CASE STUDY</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> In the 2019 Capital One breach, an attacker exploited an SSRF vulnerability in a WAF to query the internal metadata IP (<span class="code-tok">169.254.169.254</span>) and steal role credentials. What cloud defense stops this attack?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">IMDSv2</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> IMDSv2 enforces an HTTP PUT session token that SSRF proxies cannot forge, neutralizing metadata credential exfiltration.</p>
+            </div>
+          </article>
+
+          <!-- Q35 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q35</span><h3 class="scenario-title">Calculating Annualized Loss Expectancy (ALE)</h3></div>
+              <span class="slide-tag">M6 SLIDE 14 · WORKED EXAMPLE</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A customer database is valued at $4,000,000. An outage causes half the value to be lost (SLE = $2,000,000). Historical rate of occurrence is estimated at once every 10 years (ARO = 0.1). What is the Annualized Loss Expectancy?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">$200,000 / Year</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> <span class="code-tok">ALE = SLE × ARO = $2,000,000 × 0.1 = $200,000</span>. A security control costing $50k/yr is easily cost-justified.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 6: MODULE 7 — IDENTITY & ACCESS MANAGEMENT (Q36–Q42)
+             =================================================================== -->
+        <section id="part-6" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 06</span>
+              <h2 class="part-title">Module 7 · Identity and Access Management (IAM)</h2>
+            </div>
+            <span class="part-slides">Q36 – Q42 · 7 SCENARIOS</span>
+          </div>
+
+          <!-- Q36 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q36</span><h3 class="scenario-title">Five Developers Sharing One Administrator Login</h3></div>
+              <span class="slide-tag">M7 SLIDE 40 · CASE 1</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> Five software developers share a single cloud root/administrator login “to save time and share credentials”. What fundamental IAM principle is violated, and what is the fix?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Individual IAM Identities</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Shared accounts eliminate individual accountability and auditability; assign each developer a unique identity in a role-based group with mandatory MFA.</p>
+            </div>
+          </article>
+
+          <!-- Q37 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q37</span><h3 class="scenario-title">Staff Member Signs In Six Months After Leaving</h3></div>
+              <span class="slide-tag">M7 SLIDE 40 · CASE 2</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> An IT audit discovers that a former employee who left the company six months ago is still actively signing in to the corporate cloud management console. What lifecycle process failed, and what is the permanent architectural solution?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Automated Offboarding (SCIM)</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> A missing leaver workflow left orphaned credentials; integrate cloud IAM with central HR IdP using SCIM protocol to automate immediate deprovisioning.</p>
+            </div>
+          </article>
+
+          <!-- Q38 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q38</span><h3 class="scenario-title">Backup Script with Hardcoded Access Key in Plain File</h3></div>
+              <span class="slide-tag">M7 SLIDE 40 · CASE 3</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A nightly database backup script running on a cloud virtual machine authenticates to object storage using an AWS access key and secret key saved in a plain text configuration file. What is the security flaw and the modern cloud fix?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">IAM Instance Role</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Long-lived static keys leak easily; attach an IAM instance role / managed identity to the VM so the cloud issues short-lived, auto-rotating temporary credentials.</p>
+            </div>
+          </article>
+
+          <!-- Q39 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q39</span><h3 class="scenario-title">Cloud Root Account Used Daily Without MFA</h3></div>
+              <span class="slide-tag">M7 SLIDE 40 · CASE 4</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> Cloud administrators routinely log in with the root account every day to perform routine maintenance tasks without any multi-factor authentication (MFA). What is the mandatory architectural fix?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Lock Root Away</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> The root account possesses unrestricted blast radius; secure it with hardware MFA, lock credentials away, and conduct daily admin tasks via delegated IAM roles.</p>
+            </div>
+          </article>
+
+          <!-- Q40 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q40</span><h3 class="scenario-title">QA Tester Retains DB Delete Rights Across Three Team Moves</h3></div>
+              <span class="slide-tag">M7 SLIDE 40 · CASE 5</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> Over three years, an employee transitioned through three departments (Support → QA Tester → Frontend Dev) and still retains permissions to drop production databases granted during their very first assignment. What is this security defect and how is it eliminated?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">Privilege Creep (Reviews)</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Privilege creep occurs when employees accumulate privileges over time; enforce formal Joiners-Movers-Leavers (JML) workflows and periodic access recertification reviews.</p>
+            </div>
+          </article>
+
+          <!-- Q41 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q41</span><h3 class="scenario-title">IAM Policy Evaluation Conflict for Mehmet</h3></div>
+              <span class="slide-tag">M7 SLIDE 24–25 · POLICY EVALUATION</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> User Mehmet is attached to Policy 1 (<span class="code-tok">Allow Read in shop-reports</span>), Policy 2 (<span class="code-tok">Allow Read &amp; Delete in all buckets</span>), and an organizational SCP Policy 3 (<span class="code-tok">Deny Delete in audit-logs</span>). Mehmet issues an API call to delete an object inside the <span class="code-tok">audit-logs</span> bucket. Is the action permitted or denied, and why?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">No (Explicit Deny)</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> In cloud IAM evaluation logic, an explicit deny always beats any allow statement regardless of where it is declared.</p>
+            </div>
+          </article>
+
+          <!-- Q42 -->
+          <article class="scenario-plate">
+            <div class="scenario-head">
+              <div class="scenario-head-left"><span class="q-badge">Q42</span><h3 class="scenario-title">Password Combined with Mother's Maiden Name</h3></div>
+              <span class="slide-tag">M7 SLIDE 12 · EXAM TRAP</span>
+            </div>
+            <p class="scenario-prompt"><strong>Scenario:</strong> A cloud application login screen prompts users for their password, followed by a security challenge question (“What was your mother's maiden name?”). Does this configuration satisfy Multi-Factor Authentication (MFA)?</p>
+            <div class="answer-ledger">
+              <div class="answer-key-row"><span class="answer-label">ANSWER KEY (1–3 WORDS):</span><span class="answer-value"><span class="hl">No, Single-Factor</span></span></div>
+              <p class="answer-rationale"><strong>SHORT RATIONALE:</strong> Both questions represent the same factor category (“something you know”); true MFA strictly requires two or more distinct factor types.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             SECTION 7: 42-QUESTION RAPID-RECALL MASTER TABLE
+             =================================================================== -->
+        <section id="cheat-sheet" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">SECTION 07</span>
+              <h2 class="part-title">42 Scenario Questions Master Rapid-Recall Table</h2>
+            </div>
+            <span class="part-slides">42 ANSWERS · FILTER &amp; SEARCH</span>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-group" role="group" aria-label="Filter by module">
+              <button type="button" class="filter-btn is-active" data-filter="all">All (42)</button>
+              <button type="button" class="filter-btn" data-filter="m1">M1–2</button>
+              <button type="button" class="filter-btn" data-filter="m3">M3</button>
+              <button type="button" class="filter-btn" data-filter="m4">M4</button>
+              <button type="button" class="filter-btn" data-filter="m5">M5</button>
+              <button type="button" class="filter-btn" data-filter="m6">M6</button>
+              <button type="button" class="filter-btn" data-filter="m7">M7</button>
+            </div>
+            <div class="search-wrap">
+              <input type="search" id="table-search" class="search-input" placeholder="Search scenarios, answers, rules..." aria-label="Search rapid-recall table" />
+              <span class="filter-count" id="filter-count">42 / 42</span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="recall-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Module &amp; Slide</th>
+                  <th>Scenario Core Context</th>
+                  <th>1–3 Word Answer Key</th>
+                  <th>Core Architectural Rule</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-mod="m1"><td>Q01</td><td class="mono">M1 · S30 Case 1</td><td>Hospital patient health records under strict KVKK with steady load</td><td><span class="hl">Private Cloud</span></td><td>Strict compliance requires dedicated infrastructure isolation.</td></tr>
+                <tr data-mod="m1"><td>Q02</td><td class="mono">M1 · S30 Case 2</td><td>Indie game startup launching next month with 10 to 500,000 players</td><td><span class="hl">Public Cloud</span></td><td>Fluctuating demand requires elastic capacity with zero upfront CapEx.</td></tr>
+                <tr data-mod="m1"><td>Q03</td><td class="mono">M1 · S30 Case 3</td><td>Bank main financial ledger on-premises, mobile banking web frontend in cloud</td><td><span class="hl">Hybrid Cloud</span></td><td>Combines internal audited core with elastic public customer edge.</td></tr>
+                <tr data-mod="m1"><td>Q04</td><td class="mono">M1 · S30 Case 4</td><td>Five universities jointly fund and share a supercomputer for genomics</td><td><span class="hl">Community Cloud</span></td><td>Shared infrastructure among organizations with shared mission.</td></tr>
+                <tr data-mod="m1"><td>Q05</td><td class="mono">M1 · S30 Case 5</td><td>Enterprise uses Cloud A for video transcoding and Cloud B for AI analytics</td><td><span class="hl">Multi-Cloud</span></td><td>Avoids single-vendor lock-in and leverages specialized services.</td></tr>
+                <tr data-mod="m1"><td>Q06</td><td class="mono">M1 · S37 Service</td><td>Legacy Windows app requiring specific hardware driver &amp; OS build</td><td><span class="hl">IaaS</span></td><td>OS and kernel-level control is only provided in IaaS virtual machines.</td></tr>
+                <tr data-mod="m1"><td>Q07</td><td class="mono">M1 · S18–19</td><td>University course registration experiences a 40x traffic surge for one week</td><td><span class="hl">Rapid Elasticity</span></td><td>Autonomic provisioning outward and de-provisioning when load subsides.</td></tr>
+
+                <tr data-mod="m3"><td>Q08</td><td class="mono">M3 · S15 Case 1</td><td>Internal timesheet app, data center lease ends in 3 months</td><td><span class="hl">Rehost</span></td><td>Fastest migration path without modifying application code (Lift &amp; Shift).</td></tr>
+                <tr data-mod="m3"><td>Q09</td><td class="mono">M3 · S15 Case 2</td><td>On-premise email server requires constant maintenance and staff hours</td><td><span class="hl">Repurchase</span></td><td>Replace commodity workloads with turnkey SaaS (M365 / Google Workspace).</td></tr>
+                <tr data-mod="m3"><td>Q10</td><td class="mono">M3 · S15 Case 3</td><td>Old reporting tool has zero logins in 18 months</td><td><span class="hl">Retire</span></td><td>Decommission unused zombie systems to eliminate hosting &amp; license costs.</td></tr>
+                <tr data-mod="m3"><td>Q11</td><td class="mono">M3 · S15 Case 4</td><td>E-commerce shop must autoscale dynamically for holiday peaks</td><td><span class="hl">Refactor</span></td><td>Rewrite into cloud-native microservices and autoscaling tiers.</td></tr>
+                <tr data-mod="m3"><td>Q12</td><td class="mono">M3 · S15 Case 5</td><td>Lab workstation wired directly by cable to physical spectrometry device</td><td><span class="hl">Retain</span></td><td>Physical hardware attachments cannot be virtualized or migrated.</td></tr>
+                <tr data-mod="m3"><td>Q13</td><td class="mono">M3 · S40 DR A</td><td>High-revenue online store cannot afford downtime or order loss</td><td><span class="hl">Hot Site</span></td><td>Near-zero RPO and minutes RTO with active synchronous replication.</td></tr>
+                <tr data-mod="m3"><td>Q14</td><td class="mono">M3 · S40 DR B</td><td>School library catalog tolerates 24h downtime and 24h data loss</td><td><span class="hl">Cold Site</span></td><td>RPO 1 day, RTO 1 day; daily cloud backups restored on demand.</td></tr>
+
+                <tr data-mod="m4"><td>Q15</td><td class="mono">M4 · S27 Case 1</td><td>Internet-facing course registration load balancer (ALB)</td><td><span class="hl">Public Subnet</span></td><td>Needs public IP and Internet Gateway route for external clients.</td></tr>
+                <tr data-mod="m4"><td>Q16</td><td class="mono">M4 · S27 Case 2</td><td>PostgreSQL database cluster supporting registration app</td><td><span class="hl">Private Subnet</span></td><td>No public IP; strictly isolated and reached only by app servers.</td></tr>
+                <tr data-mod="m4"><td>Q17</td><td class="mono">M4 · S27 Case 3</td><td>App server downloading nightly Linux security updates from internet</td><td><span class="hl">Private Subnet</span></td><td>No public IP; routes outbound traffic via NAT Gateway in public subnet.</td></tr>
+                <tr data-mod="m4"><td>Q18</td><td class="mono">M4 · S27 Case 4</td><td>Reporting machine reading files hourly from Amazon S3</td><td><span class="hl">No Public Address</span></td><td>Private subnet reaching S3 internally via VPC Gateway Endpoint.</td></tr>
+                <tr data-mod="m4"><td>Q19</td><td class="mono">M4 · S16 Q2</td><td>VPC 10.20.0.0/16 carved into six /24 subnets; locate 10.20.3.77</td><td><span class="hl">Zone-B Application Subnet</span></td><td>Third octet 3 identifies <span class="code-tok">10.20.3.0/24</span> (App-B).</td></tr>
+                <tr data-mod="m4"><td>Q20</td><td class="mono">M4 · S16 Q3</td><td>Usable VM IP addresses in a /24 subnet on AWS</td><td><span class="hl">251 Usable Hosts</span></td><td>2^(32−24) − 5 = 256 − 5 = 251 (reserves .0, .1, .2, .3, .255).</td></tr>
+                <tr data-mod="m4"><td>Q21</td><td class="mono">M4 · S14 Ex</td><td>Does 10.0.2.5 belong to CIDR block 10.0.0.0/23?</td><td><span class="hl">No (Out of Range)</span></td><td>/23 spans 10.0.0.0–10.0.1.255; 10.0.2.5 is in 10.0.2.0/23.</td></tr>
+
+                <tr data-mod="m5"><td>Q22</td><td class="mono">M5 · S48 Case 1</td><td>A–B and B–C peered; A cannot reach C</td><td><span class="hl">Non-Transitive Peering</span></td><td>Peering never transits through B; add A–C peering or Transit Gateway.</td></tr>
+                <tr data-mod="m5"><td>Q23</td><td class="mono">M5 · S48 Case 2</td><td>Office reaches cloud VMs, but cloud VMs cannot reach office printer</td><td><span class="hl">Office Firewall Inbound</span></td><td>Stateful firewall allows office-outbound replies but drops cloud-initiated inbound.</td></tr>
+                <tr data-mod="m5"><td>Q24</td><td class="mono">M5 · S48 Case 3</td><td>ping fails with 100% loss, yet HTTPS website opens normally</td><td><span class="hl">ICMP Blocked</span></td><td>Security Groups drop ICMP by default; test TCP 443 instead.</td></tr>
+                <tr data-mod="m5"><td>Q25</td><td class="mono">M5 · S48 Case 4</td><td>Over IPsec VPN, small pages work but large PDF uploads hang</td><td><span class="hl">MTU Size Mismatch</span></td><td>IPsec overhead exceeds 1500B MTU; fix via TCP MSS clamping.</td></tr>
+                <tr data-mod="m5"><td>Q26</td><td class="mono">M5 · S48 Case 5</td><td>curl to port 8080 immediately returns Connection refused</td><td><span class="hl">No Program Listening</span></td><td>Host kernel returned TCP RST; daemon on 8080 is stopped or crashed.</td></tr>
+                <tr data-mod="m5"><td>Q27</td><td class="mono">M5 · S15–16</td><td>Hospital copies 2 TB nightly in 8h window @ 70% throughput</td><td><span class="hl">1 Gbps Link</span></td><td>100 Mbps fails (63.5h); 1 Gbps fits (6.35h); min rate 794 Mbps.</td></tr>
+                <tr data-mod="m5"><td>Q28</td><td class="mono">M5 · S40–41</td><td>Office fails to reach db.internal:5432 (NXDOMAIN + IP timeout)</td><td><span class="hl">Missing Forwarder &amp; SG</span></td><td>Two faults: office lacks conditional DNS forwarder AND DB SG lacks office CIDR.</td></tr>
+
+                <tr data-mod="m6"><td>Q29</td><td class="mono">M6 · S40 Case 1</td><td>Student commits long-lived cloud access key to public GitHub</td><td><span class="hl">Revoke Key Immediately</span></td><td>Deactivate key first, then inspect CloudTrail audit logs.</td></tr>
+                <tr data-mod="m6"><td>Q30</td><td class="mono">M6 · S40 Case 2</td><td>CloudTrail audit logging disabled at 02:14 last night</td><td><span class="hl">Treat as Incident</span></td><td>Intruders disable logs to hide tracks; re-enable and isolate actor.</td></tr>
+                <tr data-mod="m6"><td>Q31</td><td class="mono">M6 · S40 Case 3</td><td>Test database holds cloned production customer PII</td><td><span class="hl">Data Masking</span></td><td>Delete copy; replace with synthetic or masked data (minimization).</td></tr>
+                <tr data-mod="m6"><td>Q32</td><td class="mono">M6 · S40 Case 4</td><td>Critical zero-day CVE on public web servers</td><td><span class="hl">Patch Public Machines</span></td><td>Patch internet-exposed VMs first within days + apply WAF rule.</td></tr>
+                <tr data-mod="m6"><td>Q33</td><td class="mono">M6 · S40 Case 5</td><td>Istanbul firm stores Turkish customer data in Frankfurt / Ireland</td><td><span class="hl">KVKK Transfer Abroad</span></td><td>Map cross-border flows, execute standard contract, notify KVKK board.</td></tr>
+                <tr data-mod="m6"><td>Q34</td><td class="mono">M6 · S39 Breach</td><td>Capital One SSRF queried 169.254.169.254 for role credentials</td><td><span class="hl">IMDSv2</span></td><td>Requires HTTP PUT session token that SSRF proxies cannot forge.</td></tr>
+                <tr data-mod="m6"><td>Q35</td><td class="mono">M6 · S14 Math</td><td>Asset $4M, EF 0.5 (SLE $2M), ARO 0.1; compute ALE</td><td><span class="hl">$200,000 / Year</span></td><td>ALE = SLE × ARO = $2,000,000 × 0.1 = $200,000.</td></tr>
+
+                <tr data-mod="m7"><td>Q36</td><td class="mono">M7 · S40 Case 1</td><td>Five developers share one administrator login</td><td><span class="hl">Individual IAM Identities</span></td><td>Shared logins destroy accountability; unique IDs in group + MFA.</td></tr>
+                <tr data-mod="m7"><td>Q37</td><td class="mono">M7 · S40 Case 2</td><td>Former employee still signs in 6 months after leaving</td><td><span class="hl">Automated Offboarding (SCIM)</span></td><td>Integrate IAM with HR IdP via SCIM for immediate deprovisioning.</td></tr>
+                <tr data-mod="m7"><td>Q38</td><td class="mono">M7 · S40 Case 3</td><td>Backup script uses hardcoded AWS access key in plain file</td><td><span class="hl">IAM Instance Role</span></td><td>Attach role/managed identity for auto-rotating temporary credentials.</td></tr>
+                <tr data-mod="m7"><td>Q39</td><td class="mono">M7 · S40 Case 4</td><td>Root account used daily for maintenance without MFA</td><td><span class="hl">Lock Root Away</span></td><td>Enable hardware MFA on root, lock away, use delegated admin roles.</td></tr>
+                <tr data-mod="m7"><td>Q40</td><td class="mono">M7 · S40 Case 5</td><td>QA tester retains prod DB delete rights across 3 team moves</td><td><span class="hl">Privilege Creep (Reviews)</span></td><td>Enforce JML mover revocations and periodic access reviews.</td></tr>
+                <tr data-mod="m7"><td>Q41</td><td class="mono">M7 · S24–25</td><td>Mehmet has Allow Delete all buckets + SCP Deny Delete audit-logs</td><td><span class="hl">No (Explicit Deny)</span></td><td>Explicit deny always overrides any allow statement in IAM.</td></tr>
+                <tr data-mod="m7"><td>Q42</td><td class="mono">M7 · S12 Trap</td><td>Login asks for password + mother's maiden name; is this MFA?</td><td><span class="hl">No, Single-Factor</span></td><td>Both are “something you know”; MFA requires 2+ distinct factor types.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SECTION 8: REFERENCES & STANDARDS
+             =================================================================== -->
+        <section id="references" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">SECTION 08</span>
+              <h2 class="part-title">References &amp; Academic Standards</h2>
+            </div>
+            <span class="part-slides">COURSE &amp; FRAMEWORKS</span>
+          </div>
+
+          <div class="hairline-grid cols-2">
+            <div class="grid-cell">
+              <div class="cell-kicker">01 // COURSE MATERIALS</div>
+              <div class="cell-title">Primary Course Materials</div>
+              <ul class="clean-list">
+                <li><strong>Dr. Hazm Talab</strong> — <em>SEN421 Cloud Architecture and Services</em> Course Lecture Slides (Modules 1 through 7), Department of Software Engineering, IAU.</li>
+                <li>West, C. (2022). <em>Cloud Computing: An Architecture-Driven Approach</em> (2nd ed.). Springer.</li>
+                <li>CompTIA Cloud+ Certification Exam Objectives (Exam Code CV0-004), CompTIA Press.</li>
+              </ul>
+            </div>
+            <div class="grid-cell">
+              <div class="cell-kicker">02 // STANDARDS &amp; LAW</div>
+              <div class="cell-title">Standards, Frameworks &amp; Legal Statutes</div>
+              <ul class="clean-list">
+                <li><strong>NIST SP 800-145:</strong> <em>The NIST Definition of Cloud Computing</em> (P. Mell &amp; T. Grance).</li>
+                <li><strong>NIST SP 800-63B-4:</strong> <em>Digital Identity Guidelines: Authentication and Lifecycle Management</em> (Finalized July 2025).</li>
+                <li><strong>KVKK (Law No. 6698):</strong> <em>Personal Data Protection Law of the Republic of Türkiye</em> (Cross-Border Transfer Amendments 2024).</li>
+                <li><strong>AWS &amp; Azure Well-Architected Frameworks:</strong> Reliability, Security, Cost Optimization, Operational Excellence, Performance Efficiency.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SECTION 9: HIGHLIGHT KEY & STUDY LEGEND
+             =================================================================== -->
+        <section id="highlight-key" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">SECTION 09</span>
+              <h2 class="part-title">Highlight Key &amp; Study Legend</h2>
+            </div>
+            <span class="part-slides">EXAM MARKER SYSTEM</span>
+          </div>
+
+          <div class="rule-banner">
+            <span class="hl">1–3 Word Answer Key</span> — Core 1–3 word exam answers and essential keywords are highlighted in clean borderless yellow. Use the <strong>HIGHLIGHTS [H]</strong> toggle in the left instrument rail (or press <span class="code-tok">H</span>) to turn highlights ON or OFF across all pages; press <span class="code-tok">T</span> to toggle Night Deck / Lunar Daylight mode.
+          </div>
+        </section>
+
+        <!-- Colophon Footer -->
+        <footer class="page-colophon">
+          <span>SEN421 · MIDTERM EXAM MASTER REVISION (42 SCENARIOS · MODULES 01–07)</span>
+          <div class="colophon-links">
+            <a href="../index.html">SEN421 PORTAL ↗</a>
+            <a href="final.html">FINAL EXAM ROADMAP →</a>
+            <a href="https://imd64.github.io/">RETURN TO NEXUS HUB ↗</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const root = document.documentElement;
+      const body = document.body;
+
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeState = document.getElementById("theme-state");
+      const hlToggle = document.getElementById("hl-toggle");
+      const hlState = document.getElementById("hl-state");
+      const railToggle = document.getElementById("rail-toggle");
+      const railCloseMobile = document.getElementById("rail-close-mobile");
+      const railBackdrop = document.getElementById("rail-backdrop");
+      const progressBar = document.getElementById("progress-bar");
+      const topbarPct = document.getElementById("topbar-pct");
+      const railProgress = document.getElementById("rail-progress");
+
+      const tabOutline = document.getElementById("tab-btn-outline");
+      const tabModules = document.getElementById("tab-btn-modules");
+      const panelOutline = document.getElementById("panel-outline");
+      const panelModules = document.getElementById("panel-modules");
+
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const sections = tocLinks
+        .map((link) => document.getElementById(link.dataset.section))
+        .filter(Boolean);
+
+      /* 1. Theme Persistence (nexus-theme) */
+      function getInitialTheme() {
+        try {
+          const saved = localStorage.getItem("nexus-theme");
+          if (saved === "light" || saved === "dark") return saved;
+        } catch (_) {}
+        return "dark";
+      }
+
+      function applyTheme(theme, persist) {
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          if (themeState) themeState.textContent = "DAY";
+        } else {
+          root.removeAttribute("data-theme");
+          if (themeState) themeState.textContent = "NIGHT";
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("nexus-theme", theme);
+          } catch (_) {}
+        }
+      }
+
+      function toggleTheme() {
+        const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+        applyTheme(current === "dark" ? "light" : "dark", true);
+      }
+
+      applyTheme(getInitialTheme(), false);
+      themeToggle?.addEventListener("click", toggleTheme);
+
+      /* 2. Yellow Keyword Highlight Toggle (nexus-highlights) */
+      function applyHighlights(enabled, persist) {
+        root.classList.toggle("hl-off", !enabled);
+        if (hlToggle) hlToggle.setAttribute("aria-pressed", String(enabled));
+        if (hlState) hlState.textContent = enabled ? "ON" : "OFF";
+        if (persist) {
+          try {
+            localStorage.setItem("nexus-highlights", enabled ? "on" : "off");
+          } catch (_) {}
+        }
+      }
+
+      const savedHL = (() => {
+        try {
+          return localStorage.getItem("nexus-highlights");
+        } catch (_) {
+          return null;
+        }
+      })();
+      applyHighlights(savedHL !== "off", false);
+
+      function toggleHighlights() {
+        applyHighlights(root.classList.contains("hl-off"), true);
+      }
+
+      hlToggle?.addEventListener("click", toggleHighlights);
+
+      /* 3. Cross-Tab Real-Time Sync */
+      window.addEventListener("storage", (event) => {
+        if (event.key === "nexus-theme") {
+          applyTheme(event.newValue === "light" ? "light" : "dark", false);
+        } else if (event.key === "nexus-highlights") {
+          applyHighlights(event.newValue !== "off", false);
+        }
+      });
+
+      /* 4. Rail Tabs */
+      function switchTab(which) {
+        const showOutline = which === "outline";
+        tabOutline?.classList.toggle("is-active", showOutline);
+        tabModules?.classList.toggle("is-active", !showOutline);
+        tabOutline?.setAttribute("aria-selected", String(showOutline));
+        tabModules?.setAttribute("aria-selected", String(!showOutline));
+        panelOutline?.classList.toggle("is-hidden", !showOutline);
+        panelModules?.classList.toggle("is-hidden", showOutline);
+      }
+
+      tabOutline?.addEventListener("click", () => switchTab("outline"));
+      tabModules?.addEventListener("click", () => switchTab("modules"));
+
+      /* 5. Left Instrument Rail Collapse (Desktop) & Drawer (Mobile) */
+      function isMobileViewport() {
+        return window.innerWidth <= 1080;
+      }
+
+      function closeMobileRail() {
+        body.classList.remove("rail-open-mobile");
+        railToggle?.setAttribute("aria-expanded", "false");
+      }
+
+      try {
+        if (!isMobileViewport() && localStorage.getItem("nexus-rail-collapsed") === "true") {
+          body.classList.add("rail-collapsed");
+          railToggle?.setAttribute("aria-expanded", "false");
+        }
+      } catch (_) {}
+
+      function toggleRail() {
+        if (isMobileViewport()) {
+          const opening = !body.classList.contains("rail-open-mobile");
+          body.classList.toggle("rail-open-mobile", opening);
+          railToggle?.setAttribute("aria-expanded", String(opening));
+        } else {
+          const collapsing = !body.classList.contains("rail-collapsed");
+          body.classList.toggle("rail-collapsed", collapsing);
+          railToggle?.setAttribute("aria-expanded", String(!collapsing));
+          try {
+            localStorage.setItem("nexus-rail-collapsed", String(collapsing));
+          } catch (_) {}
+        }
+      }
+
+      railToggle?.addEventListener("click", toggleRail);
+      railCloseMobile?.addEventListener("click", closeMobileRail);
+      railBackdrop?.addEventListener("click", closeMobileRail);
+
+      tocLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (isMobileViewport()) closeMobileRail();
+        });
+      });
+
+      /* 6. Keyboard Shortcuts */
+      document.addEventListener("keydown", (event) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if (
+          (event.ctrlKey && event.key.toLowerCase() === "b") ||
+          (!event.ctrlKey && !event.metaKey && !event.altKey && event.key === "[")
+        ) {
+          event.preventDefault();
+          toggleRail();
+          return;
+        }
+
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+        const key = event.key.toLowerCase();
+        if (key === "t") {
+          event.preventDefault();
+          toggleTheme();
+        } else if (key === "h") {
+          event.preventDefault();
+          toggleHighlights();
+        } else if (key === "escape" && body.classList.contains("rail-open-mobile")) {
+          closeMobileRail();
+        }
+      });
+
+      /* 7. Rapid-Recall Table Filter & Live Search */
+      const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+      const searchInput = document.getElementById("table-search");
+      const filterCount = document.getElementById("filter-count");
+      const tableRows = Array.from(document.querySelectorAll("#recall-table tbody tr"));
+      let activeMod = "all";
+
+      function applyTableFilter() {
+        const query = (searchInput?.value || "").trim().toLowerCase();
+        let visible = 0;
+
+        tableRows.forEach((row) => {
+          const modMatch = activeMod === "all" || row.dataset.mod === activeMod;
+          const textMatch = !query || row.textContent.toLowerCase().includes(query);
+          const show = modMatch && textMatch;
+          row.classList.toggle("is-hidden", !show);
+          if (show) visible++;
+        });
+
+        if (filterCount) {
+          filterCount.textContent = visible + " / " + tableRows.length;
+        }
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeMod = btn.dataset.filter || "all";
+          filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          applyTableFilter();
+        });
+      });
+
+      searchInput?.addEventListener("input", applyTableFilter);
+
+      /* 8. Scroll Progress & ScrollSpy */
+      function updateScrollTelemetry() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+        const pctStr = String(pct).padStart(2, "0") + "%";
+
+        if (progressBar) progressBar.style.width = pct + "%";
+        if (topbarPct) topbarPct.textContent = pctStr + " READ";
+        if (railProgress) railProgress.textContent = pctStr;
+
+        let activeId = sections[0]?.id || "";
+        const offset = 140;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= offset) {
+            activeId = sec.id;
+          }
+        }
+        tocLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.dataset.section === activeId);
+        });
+      }
+
+      window.addEventListener("scroll", updateScrollTelemetry, { passive: true });
+      window.addEventListener("resize", updateScrollTelemetry, { passive: true });
+      updateScrollTelemetry();
+    })();
+  </script>
+</body>
+</html>

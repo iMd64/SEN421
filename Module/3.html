@@ -1,0 +1,3137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEN421 · M03 — Migration to the Cloud | NEXUS Study Core</title>
+  <meta name="description" content="Complete exam study notes for SEN421 Cloud Architecture and Services Module 3: Migration to the Cloud (Slides 01/37–37/37). Istanbul Aydın University, Dept. of Computer Engineering." />
+
+  <!-- Distinctive Editorial & Technical Typefaces: Syne, IBM Plex Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Crisp Inline SVG Crosshair Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2307080A'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23ECE9E2' stroke-width='1.5'/><rect x='13.5' y='13.5' width='5' height='5' fill='%23FF4D00'/></svg>" />
+
+  <!-- Instant Anti-FOUC Theme & Highlight Hydration -->
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("nexus-theme") || localStorage.getItem("ca_theme");
+        if (theme === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+        var hl = localStorage.getItem("nexus-highlights") || localStorage.getItem("ca_highlights");
+        if (hl === "off") {
+          document.documentElement.classList.add("hl-off");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       NEXUS STUDY CORE — SEN421 // MODULE 03: MIGRATION TO THE CLOUD
+       Art Direction: Orbital Flight-Manual Brutalism
+       Zero gradients · Zero glassmorphism · Zero drop shadows · Strict 0px radii
+       ========================================================================== */
+
+    :root {
+      /* Orbital Night Deck (Default) */
+      --void: #07080a;
+      --hull: #0f1115;
+      --hull-elevated: #15181f;
+      --ink: #ece9e2;
+      --ink-secondary: #9aa0ac;
+      --ink-dim: #646b78;
+      --rule: #232730;
+      --rule-strong: #3d4454;
+
+      /* Aerospace Signal & Crimson Accents */
+      --signal: #ff4d00;
+      --on-signal: #07080a;
+      --titanium: #c8bfa8;
+      --crimson: #e11d48;
+      --crimson-surface: #1a0b10;
+      --on-crimson: #ffffff;
+
+      /* Single Borderless Yellow Keyword Highlight */
+      --hl-bg: rgba(250, 204, 21, 0.22);
+      --hl-ink: #fef08a;
+
+      /* Typography — Strictly Syne, IBM Plex Sans, IBM Plex Mono */
+      --font-display: "Syne", "Arial Black", sans-serif;
+      --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+      --rail-width: 288px;
+      --topbar-height: 54px;
+      --ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      /* Lunar Daylight Flight Manual */
+      --void: #eae6dc;
+      --hull: #e1ddd2;
+      --hull-elevated: #d6d1c4;
+      --ink: #111317;
+      --ink-secondary: #414650;
+      --ink-dim: #6b707a;
+      --rule: #c2bcb1;
+      --rule-strong: #111317;
+
+      --signal: #d43800;
+      --on-signal: #faf8f2;
+      --titanium: #6e6146;
+      --crimson: #be123c;
+      --crimson-surface: #f2e2e4;
+      --on-crimson: #ffffff;
+
+      --hl-bg: #fde047;
+      --hl-ink: #111317;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--void);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--void);
+      color: var(--ink);
+      line-height: 1.62;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    ::selection {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: -2px;
+    }
+
+    /* ==========================================================================
+       SINGLE BORDERLESS YELLOW KEYWORD HIGHLIGHTER (.hl)
+       ========================================================================== */
+    .hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      padding: 0.04em 0.28em;
+      margin: 0 0.02em;
+      border: none;
+      border-bottom: none;
+      border-radius: 0;
+      font-weight: 600;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    html.hl-off .hl {
+      background-color: transparent !important;
+      color: inherit !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-bottom: none !important;
+      font-weight: inherit !important;
+    }
+
+    .code-tok {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      padding: 0.04em 0.34em;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       APP SHELL: LEFT INSTRUMENT RAIL + MAIN STUDY STREAM
+       ========================================================================== */
+    .app-layout {
+      display: grid;
+      grid-template-columns: var(--rail-width) minmax(0, 1fr);
+      min-height: 100vh;
+      transition: grid-template-columns 0.2s var(--ease-mech);
+    }
+
+    body.rail-collapsed .app-layout {
+      grid-template-columns: 0px minmax(0, 1fr);
+    }
+
+    .left-rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background-color: var(--hull);
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 90;
+      transition: transform 0.2s var(--ease-mech), opacity 0.15s ease;
+    }
+
+    body.rail-collapsed .left-rail {
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+      border-right: none;
+    }
+
+    .rail-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: var(--topbar-height);
+      flex-shrink: 0;
+    }
+
+    .hub-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+    }
+
+    .hub-back:hover {
+      color: var(--signal);
+    }
+
+    .rail-close-mobile {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    /* Pinned Crimson Final Exam Shortcut */
+    .rail-final-wrap {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--crimson-surface);
+      flex-shrink: 0;
+    }
+
+    .rail-final-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+      border: 1px solid var(--crimson);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .rail-final-link:hover {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--void);
+    }
+
+    .rail-course {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      border-left: 3px solid var(--signal);
+      flex-shrink: 0;
+    }
+
+    .rail-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .rail-code {
+      color: var(--signal);
+      font-weight: 600;
+    }
+
+    .rail-week {
+      color: var(--titanium);
+    }
+
+    .rail-course-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .rail-course-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-dim);
+      margin-top: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Controls Cluster inside Left Menu */
+    .rail-controls {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .rail-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .control-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.07em;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .control-btn:hover {
+      border-color: var(--ink);
+      background-color: var(--hull-elevated);
+    }
+
+    .control-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .keycap {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--rule-strong);
+      font-size: 0.63rem;
+      color: var(--titanium);
+      flex-shrink: 0;
+    }
+
+    .state-pill {
+      padding: 2px 6px;
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-secondary);
+    }
+
+    .control-btn[aria-pressed="true"] .state-pill-hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      border-color: transparent;
+    }
+
+    /* Rail Switcher Tabs (OUTLINE / MODULES (9)) */
+    .rail-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      flex-shrink: 0;
+    }
+
+    .rail-tab-btn {
+      padding: 10px 8px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      color: var(--ink-dim);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .rail-tab-btn:first-child {
+      border-right: 1px solid var(--rule);
+    }
+
+    .rail-tab-btn:hover {
+      color: var(--ink);
+      background-color: var(--hull);
+    }
+
+    .rail-tab-btn.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--signal);
+      background-color: var(--hull);
+    }
+
+    .rail-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rail-panel.is-hidden {
+      display: none;
+    }
+
+    /* TOC Index in Left Rail */
+    .rail-nav {
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rail-nav .rail-section-label {
+      padding: 0 6px 6px;
+    }
+
+    .toc-link {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+      padding: 7px 8px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.78rem;
+      line-height: 1.28;
+      border-left: 2px solid transparent;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .toc-link:hover {
+      background-color: var(--void);
+      color: var(--ink);
+    }
+
+    .toc-link.is-active {
+      background-color: var(--void);
+      color: var(--ink);
+      border-left-color: var(--signal);
+      font-weight: 600;
+    }
+
+    .toc-slide {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc-link.is-active .toc-slide {
+      color: var(--signal);
+    }
+
+    /* Modules Directory List */
+    .mod-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mod-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 10px;
+      background-color: var(--void);
+      border: 1px solid var(--rule);
+      text-decoration: none;
+      color: var(--ink-secondary);
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .mod-link:hover {
+      border-color: var(--rule-strong);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-current {
+      border-color: var(--signal);
+      border-left: 3px solid var(--signal);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-crimson {
+      border-color: var(--crimson);
+      background-color: var(--crimson-surface);
+    }
+
+    .mod-link.is-crimson:hover {
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+    }
+
+    .mod-link.is-crimson:hover .mod-name,
+    .mod-link.is-crimson:hover .mod-badge,
+    .mod-link.is-crimson:hover .mod-slides {
+      color: var(--on-crimson);
+    }
+
+    .mod-link-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+    }
+
+    .mod-badge {
+      color: var(--titanium);
+      font-weight: 600;
+    }
+
+    .mod-link.is-current .mod-badge {
+      color: var(--signal);
+    }
+
+    .mod-link.is-crimson .mod-badge {
+      color: var(--crimson);
+    }
+
+    .mod-slides {
+      color: var(--ink-dim);
+    }
+
+    .mod-name {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    /* Fast Exam Cheat Ledger in Left Rail */
+    .rail-cheat {
+      margin-top: auto;
+      padding: 14px 18px;
+      border-top: 1px solid var(--rule);
+      background-color: var(--void);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cheat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cheat-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cheat-key {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--titanium);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .rail-footer {
+      padding: 11px 18px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.07em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       TOP STICKY TELEMETRY BAR
+       ========================================================================== */
+    .main-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      height: var(--topbar-height);
+      background-color: var(--void);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 clamp(16px, 3vw, 40px);
+    }
+
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      pointer-events: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--signal);
+      transition: width 0.08s linear;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .rail-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 10px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rail-toggle-btn:hover {
+      background-color: var(--ink);
+      color: var(--void);
+      border-color: var(--ink);
+    }
+
+    .breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb strong {
+      color: var(--signal);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-secondary);
+    }
+
+    .status-square {
+      width: 6px;
+      height: 6px;
+      background-color: var(--signal);
+      display: inline-block;
+    }
+
+    .rail-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(7, 8, 10, 0.74);
+      z-index: 85;
+    }
+
+    /* ==========================================================================
+       CONTENT STREAM & STRUCTURAL PRIMITIVES
+       ========================================================================== */
+    .study-stream {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 48px) clamp(16px, 3.5vw, 44px) 96px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(44px, 5.5vw, 68px);
+    }
+
+    .part-block {
+      scroll-margin-top: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding-top: 10px;
+      padding-bottom: 14px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .part-header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .part-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+    }
+
+    .part-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .part-slides {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial Masthead Hero */
+    .dossier-hero {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(24px, 3.5vw, 38px) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.95fr);
+      gap: 28px;
+      align-items: end;
+    }
+
+    .hero-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--titanium);
+      margin-bottom: 14px;
+    }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      background-color: var(--ink);
+      color: var(--void);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      white-space: nowrap;
+    }
+
+    .slide-tag-signal {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .dossier-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.4vw, 3.5rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .dossier-meta {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .dossier-meta strong {
+      color: var(--ink);
+    }
+
+    .monolith-box {
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      padding: 18px 20px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .monolith-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.13em;
+      color: var(--signal);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .monolith-body {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .monolith-body strong {
+      color: var(--ink);
+    }
+
+    /* Slide Plate Card (Flat Matte, Sharp Hairlines) */
+    .slide-plate {
+      border: 1px solid var(--rule);
+      background-color: var(--void);
+      padding: clamp(20px, 2.8vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .slide-plate-accent {
+      border-top: 2px solid var(--signal);
+    }
+
+    .plate-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .plate-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 1.9vw, 1.38rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .tag-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .plate-copy {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .plate-copy strong {
+      color: var(--ink);
+    }
+
+    /* Hairline Grids (1px structural grid, zero rounded cards) */
+    .hairline-grid {
+      display: grid;
+      gap: 1px;
+      background-color: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+    .grid-cell {
+      background-color: var(--void);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .grid-cell-hull {
+      background-color: var(--hull);
+    }
+
+    .grid-cell-signal {
+      background-color: var(--hull-elevated);
+      border-top: 2px solid var(--signal);
+    }
+
+    .cell-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--signal);
+      text-transform: uppercase;
+    }
+
+    .cell-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .cell-body {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .cell-body strong {
+      color: var(--ink);
+    }
+
+    .cell-mono {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--titanium);
+      line-height: 1.5;
+    }
+
+    .cell-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    /* Rule Banners */
+    .rule-banner {
+      padding: 14px 18px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--signal);
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .rule-banner strong {
+      color: var(--ink);
+    }
+
+    .rule-banner-strong {
+      background-color: var(--hull-elevated);
+      border-color: var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      color: var(--ink);
+    }
+
+    .rule-tag {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+      text-transform: uppercase;
+      margin-right: 8px;
+    }
+
+    /* Clean Bullet & Numbered Lists */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .clean-list li {
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.56;
+    }
+
+    .clean-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--signal);
+      font-family: var(--font-mono);
+    }
+
+    .clean-list strong {
+      color: var(--ink);
+    }
+
+    .num-list {
+      list-style: none;
+      border: 1px solid var(--rule);
+      background-color: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .num-list li {
+      background-color: var(--void);
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+    }
+
+    .num-list strong {
+      color: var(--ink);
+    }
+
+    .num-idx {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--signal);
+    }
+
+    /* Worked Exercise Pair Ledger */
+    .pair-ledger {
+      border: 1px solid var(--rule);
+      background-color: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .pair-row {
+      background-color: var(--void);
+      padding: 13px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 20px;
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+    }
+
+    .pair-row strong {
+      color: var(--ink);
+    }
+
+    .pair-verdict {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      padding: 3px 8px;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--hull);
+      white-space: nowrap;
+    }
+
+    /* Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule-strong);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.84rem;
+    }
+
+    .data-table thead {
+      background-color: var(--hull);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .data-table th {
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--titanium);
+    }
+
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-secondary);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover {
+      background-color: var(--hull);
+    }
+
+    .data-table td strong,
+    .data-table td:first-child {
+      color: var(--ink);
+    }
+
+    .data-table .mono {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Architectural Diagram Plates */
+    .diagram-frame {
+      background-color: var(--hull);
+      border: 1px solid var(--rule);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .diagram-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Wireframe Bars for Release Strategies (Slide 28) */
+    .wf-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+
+    .wf-bar {
+      padding: 7px 10px;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--hull);
+      color: var(--ink-secondary);
+    }
+
+    .wf-bar-active {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+      font-weight: 600;
+    }
+
+    .wf-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    /* Asymmetric Splits */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .split-5-7 {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Formula Display */
+    .formula-lines {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink);
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    .formula-example {
+      padding: 10px 12px;
+      background-color: var(--void);
+      border: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--titanium);
+      line-height: 1.55;
+    }
+
+    /* Colophon Footer */
+    .page-colophon {
+      margin-top: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-strong);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+    }
+
+    .colophon-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .colophon-links a {
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--rule-strong);
+      padding: 6px 12px;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .colophon-links a:hover {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .app-layout,
+      body.rail-collapsed .app-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .left-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(304px, 88vw);
+        transform: translateX(-100%);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      body.rail-open-mobile .left-rail {
+        transform: translateX(0);
+      }
+
+      body.rail-open-mobile .rail-backdrop {
+        display: block;
+      }
+
+      .rail-close-mobile {
+        display: inline-block;
+      }
+
+      .dossier-hero,
+      .split-5-7 {
+        grid-template-columns: 1fr;
+      }
+
+      .cols-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .split-2,
+      .cols-2,
+      .cols-3,
+      .cols-4,
+      .cols-5 {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-right .hide-sm {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="rail-backdrop" id="rail-backdrop" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <!-- =====================================================================
+         LEFT INSTRUMENT RAIL (Navigation + Highlight Toggle + Theme Toggle)
+         ===================================================================== -->
+    <aside class="left-rail" id="left-rail" aria-label="Course navigation and study controls">
+      <div class="rail-header">
+        <a href="https://imd64.github.io/" class="hub-back" title="Return to NEXUS Hub">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <line x1="0" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <rect x="9.5" y="9.5" width="5" height="5" fill="var(--signal)" />
+          </svg>
+          <span>NEXUS HUB</span>
+        </a>
+        <button type="button" class="rail-close-mobile" id="rail-close-mobile" aria-label="Close navigation menu">CLOSE</button>
+      </div>
+
+      <!-- Pinned Crimson Final Exam Shortcut -->
+      <div class="rail-final-wrap">
+        <a href="../Exam/final.html" class="rail-final-link">
+          <span>FINAL // Final Exam Roadmap</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="rail-course">
+        <div class="rail-code-row">
+          <span class="rail-code">SEN421</span>
+          <span class="rail-week">MODULE 03</span>
+        </div>
+        <div class="rail-course-title">Migration to the Cloud</div>
+        <div class="rail-course-sub">SLIDES 01–37 · EXAM NOTES</div>
+      </div>
+
+      <!-- Toggleable Controls Inside Left Menu -->
+      <div class="rail-controls">
+        <div class="rail-section-label">INSTRUMENT CONTROLS</div>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="hl-toggle"
+          aria-pressed="true"
+          title="Toggle yellow keyword highlights (Shortcut: H)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">H</span>
+            <span>HIGHLIGHTS</span>
+          </span>
+          <span class="state-pill state-pill-hl" id="hl-state">ON</span>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="theme-toggle"
+          title="Toggle Night Deck / Day Manual theme (Shortcut: T)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">T</span>
+            <span>THEME</span>
+          </span>
+          <span class="state-pill" id="theme-state">NIGHT</span>
+        </button>
+      </div>
+
+      <!-- Two-Tab Switcher: OUTLINE / MODULES (9) -->
+      <div class="rail-tabs" role="tablist" aria-label="Sidebar views">
+        <button type="button" class="rail-tab-btn is-active" id="tab-btn-outline" role="tab" aria-selected="true" aria-controls="panel-outline">OUTLINE</button>
+        <button type="button" class="rail-tab-btn" id="tab-btn-modules" role="tab" aria-selected="false" aria-controls="panel-modules">MODULES (9)</button>
+      </div>
+
+      <!-- TAB 1: MODULE 3 OUTLINE + FAST EXAM CHEAT LEDGER -->
+      <div class="rail-panel" id="panel-outline" role="tabpanel" aria-labelledby="tab-btn-outline">
+        <nav class="rail-nav" aria-label="Module 3 outline">
+          <div class="rail-section-label">MODULE 03 INDEX (37 SLIDES)</div>
+          <a href="#overview" class="toc-link is-active" data-section="overview">
+            <span class="toc-slide">01–02</span>
+            <span>0. Title &amp; Today's Plan</span>
+          </a>
+          <a href="#part-1" class="toc-link" data-section="part-1">
+            <span class="toc-slide">03–06</span>
+            <span>1. What Migration Means</span>
+          </a>
+          <a href="#part-2" class="toc-link" data-section="part-2">
+            <span class="toc-slide">07–14</span>
+            <span>2. Planning a Migration</span>
+          </a>
+          <a href="#part-3" class="toc-link" data-section="part-3">
+            <span class="toc-slide">15–22</span>
+            <span>3. Carrying Out Migration</span>
+          </a>
+          <a href="#part-4" class="toc-link" data-section="part-4">
+            <span class="toc-slide">23–25</span>
+            <span>4. Testing Before Users</span>
+          </a>
+          <a href="#part-5" class="toc-link" data-section="part-5">
+            <span class="toc-slide">26–28</span>
+            <span>5. Working in Small Steps</span>
+          </a>
+          <a href="#part-6" class="toc-link" data-section="part-6">
+            <span class="toc-slide">29–33</span>
+            <span>6. Planning for Problems</span>
+          </a>
+          <a href="#part-7" class="toc-link" data-section="part-7">
+            <span class="toc-slide">34–37</span>
+            <span>7. Glossary &amp; Summary</span>
+          </a>
+        </nav>
+
+        <div class="rail-cheat">
+          <div class="rail-section-label">FAST EXAM CHEAT LEDGER</div>
+          <div class="cheat-row">
+            <span class="cheat-key">Phases</span>
+            <span><span class="hl">Assess</span> → <span class="hl">Plan</span> → <span class="hl">Migrate</span> → <span class="hl">Test</span> → <span class="hl">Operate</span></span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">#1 Failure</span>
+            <span><span class="hl">Assessment</span> (missed dependency / baseline)</span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">Data Time</span>
+            <span><span class="code-tok">(bytes × 8) ÷ bits/s</span></span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">50 TB @ 1 Gbps</span>
+            <span><span class="hl">4.6d</span> (100%) / <span class="hl">6.6d</span> (70%)</span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">RPO vs RTO</span>
+            <span><span class="hl">Data loss time</span> vs <span class="hl">Downtime</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: COMPLETE COURSE DIRECTORY (9 MODULES + EXAM HUBS) -->
+      <div class="rail-panel is-hidden" id="panel-modules" role="tabpanel" aria-labelledby="tab-btn-modules">
+        <div class="mod-list">
+          <div class="rail-section-label">SEN421 COURSE DIRECTORY</div>
+          <a href="../index.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">PORTAL</span><span class="mod-slides">HUB</span></div>
+            <div class="mod-name">Master Study Portal</div>
+          </a>
+          <a href="../Exam/final.html" class="mod-link is-crimson">
+            <div class="mod-link-top"><span class="mod-badge">FINAL EXAM</span><span class="mod-slides">380 SLIDES</span></div>
+            <div class="mod-name">Final Exam Roadmap</div>
+          </a>
+          <a href="../Exam/midterm.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">MIDTERM</span><span class="mod-slides">42 Qs</span></div>
+            <div class="mod-name">42 Midterm Scenarios</div>
+          </a>
+          <a href="1_2.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M1 &amp; 2</span><span class="mod-slides">53 Slides</span></div>
+            <div class="mod-name">Cloud Computing &amp; Virtual Hardware</div>
+          </a>
+          <a href="3.html" class="mod-link is-current" aria-current="page">
+            <div class="mod-link-top"><span class="mod-badge">M3</span><span class="mod-slides">ACTIVE · 37</span></div>
+            <div class="mod-name">Migration to the Cloud</div>
+          </a>
+          <a href="4.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M4</span><span class="mod-slides">34 Slides</span></div>
+            <div class="mod-name">Cloud Networking</div>
+          </a>
+          <a href="5.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M5</span><span class="mod-slides">42 Slides</span></div>
+            <div class="mod-name">Connectivity &amp; Troubleshooting</div>
+          </a>
+          <a href="6.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M6</span><span class="mod-slides">38 Slides</span></div>
+            <div class="mod-name">Securing Cloud Resources</div>
+          </a>
+          <a href="7.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M7</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Identity &amp; Access Management</div>
+          </a>
+          <a href="8.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M8</span><span class="mod-slides">43 Slides</span></div>
+            <div class="mod-name">Cloud Storage</div>
+          </a>
+          <a href="9.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M9</span><span class="mod-slides">49 Slides</span></div>
+            <div class="mod-name">Managing Cloud Performance</div>
+          </a>
+          <a href="10.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M10</span><span class="mod-slides">47 Slides</span></div>
+            <div class="mod-name">Cloud Automation</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        <span>[T] THEME · [H] HL · [Ctrl+B]</span>
+        <span id="rail-progress">00%</span>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         MAIN STUDY STREAM
+         ===================================================================== -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="rail-toggle-btn" id="rail-toggle" aria-expanded="true" aria-controls="left-rail">
+            <span aria-hidden="true">☰</span>
+            <span>MENU</span>
+          </button>
+          <div class="breadcrumb">
+            SEN421 <strong>//</strong> MODULE 03: MIGRATION TO THE CLOUD
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="status-indicator hide-sm">
+            <span class="status-square" aria-hidden="true"></span>
+            <span>37 SLIDES INDEXED</span>
+          </span>
+          <span id="topbar-pct">00% READ</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </header>
+
+      <main class="study-stream">
+        <!-- ===================================================================
+             OVERVIEW: EDITORIAL HERO & 7-PART PLAN (Slides 1/37 – 2/37)
+             =================================================================== -->
+        <section id="overview" class="part-block">
+          <div class="dossier-hero">
+            <div>
+              <div class="hero-kicker">
+                <span class="slide-tag">SLIDE 01/37</span>
+                <span class="slide-tag">SLIDE 02/37</span>
+                <span>ISTANBUL AYDIN UNIVERSITY · DEPT. OF COMPUTER ENGINEERING</span>
+              </div>
+
+              <h1 class="dossier-title">Migration to the Cloud</h1>
+
+              <p class="dossier-meta">
+                <strong>Instructor:</strong> Dr. Hazm Talab · <strong>Semester:</strong> Fall Semester<br />
+                <strong>Reading:</strong> West, J. <em>CompTIA Cloud+ Guide to Cloud Computing</em>, 2nd ed., Cengage, 2024, Module 3 (Sections 3-1 to 3-5).
+              </p>
+            </div>
+
+            <div class="monolith-box">
+              <span class="monolith-label">TODAY'S CORE QUESTION (SLIDE 03/37)</span>
+              <p class="monolith-body">
+                An organization already has systems running in its own building. They work. People use them every day. <strong>How do you move them to the cloud without breaking anything?</strong>
+              </p>
+            </div>
+          </div>
+
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h2 class="plate-title">Today's Plan — 7 Core Parts</h2>
+              <span class="slide-tag">SLIDE 02/37</span>
+            </div>
+
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell"><span class="cell-mono">01 · Starting simple: what migration means</span></div>
+              <div class="grid-cell"><span class="cell-mono">02 · Planning a migration</span></div>
+              <div class="grid-cell"><span class="cell-mono">03 · Carrying out the migration</span></div>
+              <div class="grid-cell"><span class="cell-mono">04 · Testing before users arrive</span></div>
+              <div class="grid-cell"><span class="cell-mono">05 · Working in small steps</span></div>
+              <div class="grid-cell"><span class="cell-mono">06 · Planning for problems</span></div>
+              <div class="grid-cell grid-cell-hull" style="grid-column: span 2;"><span class="cell-mono">07 · Wrap-up, glossary, summary &amp; assignment</span></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 1: STARTING SIMPLE — WHAT MIGRATION MEANS (Slides 3/37 – 6/37)
+             =================================================================== -->
+        <section id="part-1" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 01</span>
+              <h2 class="part-title">Starting Simple: What Migration Means</h2>
+            </div>
+            <span class="part-slides">SLIDES 03/37 – 06/37</span>
+          </div>
+
+          <!-- Slide 3/37 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Where We Are — Recap from Modules 1 &amp; 2</h3>
+              <span class="slide-tag">SLIDE 03/37</span>
+            </div>
+            <ul class="clean-list">
+              <li><span class="hl">Cloud computing</span> means using computers someone else owns, over a network, paying for what you use.</li>
+              <li><span class="hl">Service models</span> decide how much of the system you run yourself: <span class="hl">IaaS</span>, <span class="hl">PaaS</span>, <span class="hl">SaaS</span>.</li>
+              <li>A <span class="hl">cloud machine</span> is an image, a size, storage, and network rules; <span class="hl">containers</span> are a lighter alternative.</li>
+            </ul>
+          </article>
+
+          <!-- Slide 4/37: Moving House Analogy -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">A Comparison You Already Understand: Moving House</h3>
+              <span class="slide-tag">SLIDE 04/37</span>
+            </div>
+
+            <div class="hairline-grid cols-5">
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 01</div>
+                <div class="cell-title">Make a list</div>
+                <p class="cell-body">List everything you own → <span class="hl">Inventory</span>.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 02</div>
+                <div class="cell-title">Decide fate</div>
+                <p class="cell-body">Take as-is, repair, replace, or discard → <span class="hl">The "R"s</span>.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 03</div>
+                <div class="cell-title">Check new place</div>
+                <p class="cell-body">Rooms, power, internet → <span class="hl">Requirements</span> &amp; capacity.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 04</div>
+                <div class="cell-title">Choose a day</div>
+                <p class="cell-body">Avoid exam week → <span class="hl">Quiet window</span>, not busy period.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 05</div>
+                <div class="cell-title">Test first</div>
+                <p class="cell-body">Verify before returning keys → <span class="hl">Rollback</span> ready.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 5/37: Core Vocabulary + Wireframe Flow Diagram -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">What Cloud Migration Means &amp; Core Vocabulary</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 05/37</span>
+            </div>
+
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">DEFINITION</span>
+              <span class="hl">Cloud migration</span>: moving applications, data, and machines from where they run now to a cloud — or from one cloud to another.
+            </div>
+
+            <!-- Theme-Adaptive SVG Flow Diagram -->
+            <div class="diagram-frame">
+              <div class="diagram-caption">
+                <span>SLIDE 05 FLOW SCHEMATIC</span>
+                <span>SOURCE → COPY &amp; CUTOVER → TARGET (WITH ROLLBACK)</span>
+              </div>
+              <svg viewBox="0 0 780 156" class="diagram-svg" role="img" aria-label="Migration flow from Source environment to Target cloud environment with Cutover and Rollback paths">
+                <!-- Source Box -->
+                <rect x="8" y="14" width="232" height="128" fill="var(--void)" stroke="var(--rule-strong)" stroke-width="1.5" />
+                <text x="124" y="36" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--titanium)">SOURCE (CURRENT ENV)</text>
+                <rect x="24" y="50" width="200" height="76" fill="var(--hull-elevated)" stroke="var(--rule-strong)" stroke-width="1.2" />
+                <text x="124" y="76" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Workload</text>
+                <text x="124" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-secondary)">App + Machines + Data</text>
+                <text x="124" y="112" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-secondary)">+ Settings</text>
+
+                <!-- Arrows Middle -->
+                <line x1="252" y1="42" x2="516" y2="42" stroke="var(--ink)" stroke-width="1.6" />
+                <polygon points="516,37 526,42 516,47" fill="var(--ink)" />
+                <text x="386" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--ink)">1. COPY &amp; MIGRATE WORKLOAD</text>
+
+                <line x1="252" y1="78" x2="516" y2="78" stroke="var(--signal)" stroke-width="2" />
+                <polygon points="516,73 526,78 516,83" fill="var(--signal)" />
+                <text x="386" y="70" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--signal)">2. CUTOVER (SWITCH USERS)</text>
+
+                <line x1="526" y1="116" x2="262" y2="116" stroke="var(--titanium)" stroke-width="1.5" stroke-dasharray="5 3" />
+                <polygon points="262,111 252,116 262,121" fill="var(--titanium)" />
+                <text x="386" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--titanium)">3. ROLLBACK (IF NEW SYSTEM FAILS)</text>
+
+                <!-- Target Box -->
+                <rect x="540" y="14" width="232" height="128" fill="var(--void)" stroke="var(--signal)" stroke-width="1.6" />
+                <text x="656" y="36" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--signal)">TARGET (CLOUD ENV)</text>
+                <rect x="556" y="50" width="200" height="76" fill="var(--hull-elevated)" stroke="var(--signal)" stroke-width="1.2" />
+                <text x="656" y="76" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Workload</text>
+                <text x="656" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-secondary)">App + Machines + Data</text>
+                <text x="656" y="112" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-secondary)">+ Settings</text>
+              </svg>
+            </div>
+
+            <ul class="clean-list">
+              <li><span class="hl">Workload</span> — one application together with everything it needs to run: its machines, data, and settings.</li>
+              <li><span class="hl">Source and target</span> — where the workload is now, and where it is going.</li>
+              <li><span class="hl">Cutover</span> — the moment users are switched from the old system to the new one.</li>
+              <li><span class="hl">Rollback</span> — going back to the old system when the new one fails.</li>
+            </ul>
+          </article>
+
+          <!-- Slide 6/37 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Why Organizations Migrate — and Why Some Do Not</h3>
+              <span class="slide-tag">SLIDE 06/37</span>
+            </div>
+
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">COMMON REASONS TO MOVE</div>
+                <ul class="clean-list">
+                  <li>Old hardware must be replaced anyway.</li>
+                  <li>The data center lease or contract is ending.</li>
+                  <li>Demand changes a lot during the year.</li>
+                  <li>Stop running buildings and physical servers.</li>
+                </ul>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">COMMON REASONS TO STAY</div>
+                <ul class="clean-list">
+                  <li>Laws require data to stay in a specific place.</li>
+                  <li>Very old system nobody understands.</li>
+                  <li>Hardware is new and already paid for.</li>
+                  <li>Moving costs more than it would save.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">PLANNING RULE</span>
+              <strong>Not every system should move.</strong> Deciding which ones should, and how, is what migration planning is for.
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 2: PLANNING A MIGRATION (Slides 7/37 – 14/37)
+             =================================================================== -->
+        <section id="part-2" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 02</span>
+              <h2 class="part-title">Planning a Migration</h2>
+            </div>
+            <span class="part-slides">SLIDES 07/37 – 14/37</span>
+          </div>
+
+          <!-- Slide 7/37 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">The 5 Phases of a Migration</h3>
+              <span class="slide-tag">SLIDE 07/37</span>
+            </div>
+
+            <div class="hairline-grid cols-5">
+              <div class="grid-cell grid-cell-signal">
+                <div class="cell-kicker">PHASE 01</div>
+                <div class="cell-title"><span class="hl">Assess</span></div>
+                <p class="cell-body">Find out what you have, dependencies, and how well it runs today.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">PHASE 02</div>
+                <div class="cell-title"><span class="hl">Plan</span></div>
+                <p class="cell-body">Choose a strategy per workload, an order, and target dates.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">PHASE 03</div>
+                <div class="cell-title"><span class="hl">Migrate</span></div>
+                <p class="cell-body">Build the target, copy the data, and move the workload.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">PHASE 04</div>
+                <div class="cell-title"><span class="hl">Test &amp; validate</span></div>
+                <p class="cell-body">Prove the new system works before users arrive.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">PHASE 05</div>
+                <div class="cell-title"><span class="hl">Operate</span></div>
+                <p class="cell-body">Run it, watch it, and adjust size and cost.</p>
+              </div>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">PROVIDER NAMING</span>
+              AWS calls them <strong>assess, mobilize, migrate</strong>; Microsoft calls them <strong>prepare, assess, deploy, release</strong> — the order is always the same.
+            </div>
+          </article>
+
+          <!-- Slide 8/37 -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Assessment: Know What You Have</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 08/37</span>
+            </div>
+
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">01 // CATALOG</div>
+                <div class="cell-title"><span class="hl">Inventory</span></div>
+                <p class="cell-body">Every server, application, database, and the <strong>software licenses</strong> they use.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">02 // LINKS</div>
+                <div class="cell-title"><span class="hl">Dependencies</span></div>
+                <p class="cell-body">What each workload needs: other servers, databases, shared folders, login systems.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">03 // BENCHMARK</div>
+                <div class="cell-title"><span class="hl">Baseline</span></div>
+                <p class="cell-body">Current CPU/memory use, response time, and user count — used for comparison later.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">04 // CONSTRAINTS</div>
+                <div class="cell-title"><span class="hl">Requirements</span></div>
+                <p class="cell-body">Security rules, data laws, and maximum allowable downtime.</p>
+              </div>
+            </div>
+
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">#1 FAILURE CAUSE</span>
+              Most failed migrations fail at <span class="hl">assessment</span>, because something was never written down.
+            </div>
+          </article>
+
+          <!-- Slide 9/37: Dependencies & Migration Waves -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Dependencies: The Hidden Part &amp; Migration Waves</h3>
+              <span class="slide-tag">SLIDE 09/37</span>
+            </div>
+
+            <div class="diagram-frame">
+              <div class="diagram-caption">
+                <span>STUDENT REGISTRATION DEPENDENCY CHAIN</span>
+                <span>4 COUPLED COMPONENTS</span>
+              </div>
+              <div class="hairline-grid cols-4">
+                <div class="grid-cell">
+                  <div class="cell-kicker">01 // FRONTEND</div>
+                  <div class="cell-title">Web Server</div>
+                  <p class="cell-body">Students open in their browser.</p>
+                </div>
+                <div class="grid-cell">
+                  <div class="cell-kicker">02 // DATA</div>
+                  <div class="cell-title">Database Server</div>
+                  <p class="cell-body">Web server reads and writes records.</p>
+                </div>
+                <div class="grid-cell">
+                  <div class="cell-kicker">03 // AUTH</div>
+                  <div class="cell-title">Login System</div>
+                  <p class="cell-body">Checks university passwords.</p>
+                </div>
+                <div class="grid-cell">
+                  <div class="cell-kicker">04 // OUTPUT</div>
+                  <div class="cell-title">Shared Folder</div>
+                  <p class="cell-body">Writes reports for finance office.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="split-2">
+              <div class="rule-banner">
+                <span class="rule-tag">FAILURE MODE</span>
+                Moving <strong>only</strong> the web server makes it slower (every DB query crosses the internet) or breaks it completely (firewall blocks the connection).
+              </div>
+              <div class="rule-banner rule-banner-strong">
+                <span class="rule-tag">WAVE RULE</span>
+                Workloads that depend on each other move together in the same <span class="hl">migration wave</span>.
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 10/37: TCO -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Is It Worth It? Total Cost of Ownership (TCO)</h3>
+              <span class="slide-tag">SLIDE 10/37</span>
+            </div>
+
+            <p class="plate-copy">
+              <span class="hl">Total cost of ownership (TCO)</span>: everything a system costs over its life, not only machine prices. Compare both columns over <strong>3 to 5 years</strong> (providers offer free calculators).
+            </p>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50%;">Staying in Your Own Building</th>
+                    <th style="width: 50%;">Moving to the Cloud</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Servers, storage, network equipment</td>
+                    <td>Monthly bill for machines and storage</td>
+                  </tr>
+                  <tr>
+                    <td>Electricity, cooling, building space</td>
+                    <td>Charges for data leaving provider (<span class="hl">egress</span>)</td>
+                  </tr>
+                  <tr>
+                    <td>Staff time for repairs and updates</td>
+                    <td>Staff time to learn new tools</td>
+                  </tr>
+                  <tr>
+                    <td>Replacing hardware every few years</td>
+                    <td>One-time cost of the migration itself</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Slides 11/37 & 12/37: The 6 R's + Relocate & Strategy Trade-Offs -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Migration Strategies: The 6 R's (+ 7th Relocate) &amp; Trade-Offs</h3>
+              <div class="tag-group">
+                <span class="slide-tag slide-tag-signal">SLIDE 11/37</span>
+                <span class="slide-tag">SLIDE 12/37</span>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Strategy</th>
+                    <th style="width: 42%;">What You Do</th>
+                    <th style="width: 38%;">Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="hl">Rehost</span></td>
+                    <td>Move as-is onto cloud VMs (<span class="hl">lift and shift</span>).</td>
+                    <td>Copy a web server VM to the cloud unchanged.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Replatform</span></td>
+                    <td>Move with small changes that use a cloud service.</td>
+                    <td>Use provider's managed DB instead of self-hosted.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Refactor</span></td>
+                    <td>Redesign and rewrite for the cloud.</td>
+                    <td>Split a monolith into containers.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Repurchase</span></td>
+                    <td>Replace with a <span class="hl">SaaS</span> product.</td>
+                    <td>In-house email server → Microsoft 365.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Retire</span></td>
+                    <td>Switch it off; nobody needs it.</td>
+                    <td>A tool unopened in two years.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Retain</span></td>
+                    <td>Keep it where it is, for now.</td>
+                    <td>System laws require to stay in-house.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">7TH "R" (AWS)</span>
+              <span class="hl">Relocate</span>: moving an entire virtualization platform to the cloud without changing the machines on it.
+            </div>
+
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">FASTEST · LOWEST RISK</div>
+                <div class="cell-title"><span class="hl">Rehost</span> (Lift &amp; Shift)</div>
+                <ul class="clean-list">
+                  <li>Fastest and cheapest to execute.</li>
+                  <li>Least risk of breaking the application.</li>
+                  <li>Gains little: same system, now rented instead of owned.</li>
+                </ul>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">HIGHEST LONG-TERM BENEFIT</div>
+                <div class="cell-title"><span class="hl">Refactor</span> (Cloud-Native Redesign)</div>
+                <ul class="clean-list">
+                  <li>Slowest and most expensive to execute.</li>
+                  <li>Highest risk during the change.</li>
+                  <li>Gains most: elasticity, managed services, lower running cost.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">COMMON PATH</span>
+              <strong>Rehost first</strong> to exit the data center on time, then <strong>replatform or refactor</strong> critical systems once running in the cloud.
+            </div>
+          </article>
+
+          <!-- Slides 13/37 & 14/37: Worked Exercise + Timing -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Worked Exercise: Pick a Strategy</h3>
+                <span class="slide-tag">SLIDE 13/37</span>
+              </div>
+
+              <div class="pair-ledger">
+                <div class="pair-row">
+                  <span><strong>1.</strong> Timesheet app works well; data center closes in 3 months.</span>
+                  <span class="pair-verdict">→ <span class="hl">Rehost</span></span>
+                </div>
+                <div class="pair-row">
+                  <span><strong>2.</strong> In-house email server consumes 2 staff half-time.</span>
+                  <span class="pair-verdict">→ <span class="hl">Repurchase</span></span>
+                </div>
+                <div class="pair-row">
+                  <span><strong>3.</strong> Reporting tool last logged into 18 months ago.</span>
+                  <span class="pair-verdict">→ <span class="hl">Retire</span></span>
+                </div>
+                <div class="pair-row">
+                  <span><strong>4.</strong> Online shop slows down every holiday; needs auto-scaling.</span>
+                  <span class="pair-verdict">→ <span class="hl">Refactor</span> / replatform</span>
+                </div>
+                <div class="pair-row">
+                  <span><strong>5.</strong> Lab system wired by cable to physical measuring device.</span>
+                  <span class="pair-verdict">→ <span class="hl">Retain</span></span>
+                </div>
+              </div>
+              <p class="cell-mono">NOTE: THE REASON MATTERS MORE THAN THE LABEL.</p>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Timing: When to Move</h3>
+                <span class="slide-tag">SLIDE 14/37</span>
+              </div>
+              <ul class="clean-list">
+                <li><strong>Start with a <span class="hl">pilot</span></strong> — one small, low-risk workload moved first to learn the process before touching critical systems.</li>
+                <li><strong>Move in <span class="hl">waves</span></strong> — groups of related workloads, one group at a time, never everything at once.</li>
+                <li><strong>Choose quiet times</strong> — nights, weekends, or holidays when few users are active.</li>
+                <li><strong>Avoid busy periods</strong> — never move university registration during registration week.</li>
+                <li><strong>Leave time to go back</strong> — schedule cutover so a <span class="hl">rollback</span> remains possible if tests fail.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 3: CARRYING OUT THE MIGRATION (Slides 15/37 – 22/37)
+             =================================================================== -->
+        <section id="part-3" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 03</span>
+              <h2 class="part-title">Carrying Out the Migration</h2>
+            </div>
+            <span class="part-slides">SLIDES 15/37 – 22/37</span>
+          </div>
+
+          <!-- Slide 15/37: Change Management -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Change Management — 5 Controlled Steps</h3>
+              <span class="slide-tag">SLIDE 15/37</span>
+            </div>
+
+            <div class="hairline-grid cols-5">
+              <div class="grid-cell">
+                <div class="cell-kicker">01</div>
+                <div class="cell-title">Request</div>
+                <p class="cell-body">Document what, why, when, risk, and <strong>how to undo it</strong>.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">02</div>
+                <div class="cell-title">Approve</div>
+                <p class="cell-body">Responsible owners (often a <span class="hl">CAB</span>) sign off.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">03</div>
+                <div class="cell-title">Announce</div>
+                <p class="cell-body">Notify users when the system will be unavailable.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">04</div>
+                <div class="cell-title">Carry out</div>
+                <p class="cell-body">Execute inside the agreed <span class="hl">maintenance window</span>.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">05</div>
+                <div class="cell-title">Record</div>
+                <p class="cell-body">Log what happened, including anything that went wrong.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 16/37: Infrastructure as Code -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Deployment Automation: Infrastructure as Code (IaC)</h3>
+              <span class="slide-tag">SLIDE 16/37</span>
+            </div>
+
+            <p class="plate-copy">
+              Clicking in a web console fails at 200 machines and cannot be repeated accurately. <span class="hl">Infrastructure as code</span> describes machines, networks, and settings in <strong>text files</strong> read by a tool that builds everything automatically.
+            </p>
+
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">01</div>
+                <div class="cell-title"><span class="hl">Repeatable</span></div>
+                <p class="cell-body">Run it again and get the exact same result.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">02</div>
+                <div class="cell-title"><span class="hl">Reviewable</span></div>
+                <p class="cell-body">Colleagues inspect and verify the file before execution.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">03</div>
+                <div class="cell-title"><span class="hl">Recorded</span></div>
+                <p class="cell-body">Every change is saved so “what changed?” has an answer.</p>
+              </div>
+            </div>
+
+            <p class="cell-mono">COMMON TOOLS: <span class="hl">Terraform</span> (multi-provider) · <span class="hl">AWS CloudFormation</span> · <span class="hl">Azure Bicep</span></p>
+          </article>
+
+          <!-- Slide 17/37: Data Transfer Time Calculation -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Moving Data: How Long Does It Take?</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 17/37</span>
+            </div>
+
+            <div class="split-5-7">
+              <div class="monolith-box">
+                <span class="monolith-label">TRANSFER TIME FORMULA</span>
+                <div class="formula-lines">
+                  bytes × 8 = bits<br />
+                  bits ÷ bits per second = seconds
+                </div>
+                <div class="formula-example">
+                  50 TB @ 1 Gbps (100%):<br />
+                  50 × 10<sup>12</sup> × 8 ÷ 10<sup>9</sup> = 400,000 s ≈ <strong>4.6 days</strong>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Data Volume</th>
+                      <th>100 Mbps (100%)</th>
+                      <th>1 Gbps (100%)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono"><strong>5 TB</strong></td>
+                      <td class="mono"><span class="hl">~4.6 days</span></td>
+                      <td class="mono"><span class="hl">~11 hours</span></td>
+                    </tr>
+                    <tr>
+                      <td class="mono"><strong>50 TB</strong></td>
+                      <td class="mono"><span class="hl">~46 days</span></td>
+                      <td class="mono"><span class="hl">~4.6 days</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">70% REALISTIC THROUGHPUT</span>
+              100% line utilization never happens. At a realistic <span class="hl">70%</span>, 50 TB over 1 Gbps takes approximately <span class="hl">6.6 days</span>.
+            </div>
+          </article>
+
+          <!-- Slides 18/37 & 19/37: Online vs Offline & P2V/V2V/V2C -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Online vs. Offline Transfer</h3>
+                <span class="slide-tag">SLIDE 18/37</span>
+              </div>
+
+              <div class="hairline-grid cols-2">
+                <div class="grid-cell">
+                  <div class="cell-kicker">OVER NETWORK</div>
+                  <div class="cell-title"><span class="hl">Online transfer</span></div>
+                  <p class="cell-body">Internet, VPN, or private line. Simple and syncs ongoing changes; too slow for huge datasets.</p>
+                </div>
+                <div class="grid-cell grid-cell-hull">
+                  <div class="cell-kicker">PHYSICAL APPLIANCE</div>
+                  <div class="cell-title"><span class="hl">Offline transfer</span></div>
+                  <p class="cell-body">Provider ships storage box; fast for huge datasets, but days of shipping and no live updates.</p>
+                </div>
+              </div>
+
+              <div class="rule-banner">
+                <span class="rule-tag">HYBRID PATTERN</span>
+                Ship the <strong>bulk</strong> offline, then copy <strong>delta changes</strong> online right before cutover.
+              </div>
+
+              <p class="cell-body">
+                <strong>Examples:</strong> <span class="hl">Azure Data Box</span>. Textbook mentions <span class="hl">AWS Snowball</span>, but since <strong>November 2025</strong> AWS no longer offers it to new customers.
+              </p>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Moving Virtual Machines</h3>
+                <span class="slide-tag">SLIDE 19/37</span>
+              </div>
+
+              <div class="hairline-grid cols-3">
+                <div class="grid-cell">
+                  <div class="cell-kicker">01</div>
+                  <div class="cell-title"><span class="hl">P2V</span></div>
+                  <p class="cell-body">Physical server → virtual machine.</p>
+                </div>
+                <div class="grid-cell">
+                  <div class="cell-kicker">02</div>
+                  <div class="cell-title"><span class="hl">V2V</span></div>
+                  <p class="cell-body">Virtual → different hypervisor.</p>
+                </div>
+                <div class="grid-cell">
+                  <div class="cell-kicker">03</div>
+                  <div class="cell-title"><span class="hl">V2C</span></div>
+                  <p class="cell-body">Virtual → cloud provider.</p>
+                </div>
+              </div>
+
+              <div class="rule-banner">
+                <span class="rule-tag">CONVERSION &amp; DRIVERS</span>
+                Disk formats differ (<span class="code-tok">VMDK</span> VMware, <span class="code-tok">VHD</span> Microsoft, <span class="code-tok">QCOW2</span> KVM) and require conversion plus new hypervisor drivers. Live migration tools copy while running and switch over in minutes.
+              </div>
+            </article>
+          </div>
+
+          <!-- Slide 20/37: Live Database Migration Timeline -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Moving Storage &amp; Databases (Minimizing Downtime)</h3>
+              <span class="slide-tag">SLIDE 20/37</span>
+            </div>
+
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 01 · USERS ONLINE</div>
+                <div class="cell-title">Initial Full Copy</div>
+                <p class="cell-body">Copy all data while the old system keeps running.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 02 · USERS ONLINE</div>
+                <div class="cell-title">Ongoing <span class="hl">Replication</span></div>
+                <p class="cell-body">Continuously copy live changes as they occur.</p>
+              </div>
+              <div class="grid-cell grid-cell-signal">
+                <div class="cell-kicker">STEP 03 · BRIEF STOP</div>
+                <div class="cell-title">Stop &amp; Final Sync</div>
+                <p class="cell-body">Briefly halt writes on old DB; flush last delta changes.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">STEP 04 · LIVE ON CLOUD</div>
+                <div class="cell-title">Switch Users</div>
+                <p class="cell-body">Point application traffic to the new cloud database.</p>
+              </div>
+            </div>
+
+            <div class="split-2">
+              <div class="rule-banner rule-banner-strong">
+                <span class="rule-tag">DOWNTIME WINDOW</span>
+                Users are offline <strong>only between Steps 3 and 4</strong> — minutes instead of days.
+              </div>
+              <div class="rule-banner">
+                <span class="rule-tag">CROSS-ENGINE WARNING</span>
+                Moving across different engines (e.g., <strong>Oracle → PostgreSQL</strong>) is much harder due to differing data types and features.
+              </div>
+            </div>
+          </article>
+
+          <!-- Slides 21/37 & 22/37: Cloud-to-Cloud & DNS Cutover -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Cloud-to-Cloud &amp; Vendor Lock-In</h3>
+                <span class="slide-tag">SLIDE 21/37</span>
+              </div>
+              <ul class="clean-list">
+                <li><span class="hl">Egress charges</span> — the old provider bills every gigabyte leaving it.</li>
+                <li><strong>Different managed services</strong> — proprietary DBs or functions have no exact match and must be rebuilt.</li>
+                <li><strong>Different tools &amp; names</strong> — IAM, networking, and monitoring all differ.</li>
+              </ul>
+              <div class="rule-banner" style="margin-top: auto;">
+                <span class="rule-tag">PORTABILITY</span>
+                Workloads built on standard tools (VMs, containers, common DBs) suffer less <span class="hl">vendor lock-in</span>.
+              </div>
+            </article>
+
+            <article class="slide-plate slide-plate-accent">
+              <div class="plate-head">
+                <h3 class="plate-title">Cutover: Switching Users (DNS &amp; TTL)</h3>
+                <span class="slide-tag slide-tag-signal">SLIDE 22/37</span>
+              </div>
+              <p class="plate-copy">
+                <span class="hl">DNS</span> maps names like <span class="code-tok">obs.aydin.edu.tr</span> to IP addresses. Cutover updates the DNS record to point to the new cloud server.
+              </p>
+              <div class="hairline-grid cols-2">
+                <div class="grid-cell">
+                  <div class="cell-kicker">RULE 01 // TTL</div>
+                  <p class="cell-body">Computers cache answers for the <span class="hl">TTL</span> duration — <strong>lower TTL a day before cutover</strong>.</p>
+                </div>
+                <div class="grid-cell grid-cell-hull">
+                  <div class="cell-kicker">RULE 02 // ROLLBACK</div>
+                  <p class="cell-body">Keep the old system running until proven; repointing DNS back is your <span class="hl">rollback</span>.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 4: TESTING BEFORE USERS ARRIVE (Slides 23/37 – 25/37)
+             =================================================================== -->
+        <section id="part-4" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 04</span>
+              <h2 class="part-title">Testing Before Users Arrive</h2>
+            </div>
+            <span class="part-slides">SLIDES 23/37 – 25/37</span>
+          </div>
+
+          <!-- Slides 23/37 & 24/37 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">6 Types of Testing</h3>
+                <span class="slide-tag">SLIDE 23/37</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 34%;">Test Type</th>
+                      <th>Question It Answers</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><span class="hl">Functional</span></td><td>Does every feature still work as before?</td></tr>
+                    <tr><td><span class="hl">Performance / load</span></td><td>Is it as fast as the baseline under normal &amp; peak load?</td></tr>
+                    <tr><td><span class="hl">Data validation</span></td><td>Did every record arrive complete and unchanged?</td></tr>
+                    <tr><td><span class="hl">Security</span></td><td>Are only authorized users/ports allowed and data encrypted?</td></tr>
+                    <tr><td><span class="hl">Regression</span></td><td>Did fixing one thing break something else?</td></tr>
+                    <tr><td><span class="hl">User acceptance</span></td><td>Do real users agree it is ready?</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Deciding Whether the Test Passed</h3>
+                <span class="slide-tag">SLIDE 24/37</span>
+              </div>
+              <ul class="clean-list">
+                <li><strong>Define <span class="hl">pass rules</span> before testing</strong> — e.g., <em>“pages load &lt; 2s for 500 concurrent users.”</em> Deciding afterwards invites excuses.</li>
+                <li><strong>Compare against the <span class="hl">baseline</span></strong> — “fast enough” means at least as fast as before.</li>
+                <li><strong>Test in a copy first</strong> — use a staging copy, never the live system users depend on.</li>
+                <li><strong>If it fails</strong> — fix and retest, or roll back. Never cut over and hope.</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Slide 25/37: Common Post-Migration Problems -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Common Post-Migration Problems &amp; Usual Causes</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 25/37</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 40%;">Observed Problem</th>
+                    <th>Usual Root Cause</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Application cannot reach database</td>
+                    <td><span class="hl">Firewall rule</span> not copied, or database moved separately.</td>
+                  </tr>
+                  <tr>
+                    <td>Everything works but is slow</td>
+                    <td>Machine too small, or a dependency stayed behind crossing the internet.</td>
+                  </tr>
+                  <tr>
+                    <td>Works for some users, not others</td>
+                    <td><span class="hl">Hard-coded IP</span> written into program instead of a DNS name.</td>
+                  </tr>
+                  <tr>
+                    <td>Stopped after a few days</td>
+                    <td><span class="hl">Software license</span> tied to old hardware.</td>
+                  </tr>
+                  <tr>
+                    <td>Times and dates are wrong</td>
+                    <td>New machines configured with a different <span class="hl">time zone</span>.</td>
+                  </tr>
+                  <tr>
+                    <td>Users cannot log in</td>
+                    <td>Permissions or login system connection were not moved.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 5: WORKING IN SMALL STEPS (Slides 26/37 – 28/37)
+             =================================================================== -->
+        <section id="part-5" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 05</span>
+              <h2 class="part-title">Working in Small Steps</h2>
+            </div>
+            <span class="part-slides">SLIDES 26/37 – 28/37</span>
+          </div>
+
+          <!-- Slides 26/37 & 27/37 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Waterfall vs. Agile</h3>
+                <span class="slide-tag">SLIDE 26/37</span>
+              </div>
+              <div class="hairline-grid cols-2">
+                <div class="grid-cell">
+                  <div class="cell-kicker">SINGLE DELIVERY</div>
+                  <div class="cell-title"><span class="hl">Waterfall</span></div>
+                  <p class="cell-body">Plan → build → test → deliver once. Clear and predictable, but problems are found late when costliest to fix.</p>
+                </div>
+                <div class="grid-cell grid-cell-hull">
+                  <div class="cell-kicker">1–4 WEEK CYCLES</div>
+                  <div class="cell-title"><span class="hl">Agile</span></div>
+                  <p class="cell-body">Small working deliverables each cycle; problems found early and plans adapt as you learn.</p>
+                </div>
+              </div>
+              <div class="rule-banner" style="margin-top: auto;">
+                <span class="rule-tag">MIGRATION LINK</span>
+                Migrating in <strong>waves</strong> starting with a <strong>pilot</strong> applies Agile to migration.
+              </div>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Environments &amp; CI/CD</h3>
+                <span class="slide-tag">SLIDE 27/37</span>
+              </div>
+              <div class="hairline-grid cols-3">
+                <div class="grid-cell">
+                  <div class="cell-kicker">01</div>
+                  <div class="cell-title"><span class="hl">Development</span></div>
+                  <p class="cell-body">Programmers write and try changes.</p>
+                </div>
+                <div class="grid-cell">
+                  <div class="cell-kicker">02 · PASS →</div>
+                  <div class="cell-title"><span class="hl">Test / Staging</span></div>
+                  <p class="cell-body">Production-like copy for validation; spin up &amp; delete cheaply.</p>
+                </div>
+                <div class="grid-cell grid-cell-hull">
+                  <div class="cell-kicker">03 · PASS →</div>
+                  <div class="cell-title"><span class="hl">Production</span></div>
+                  <p class="cell-body">Live system users depend on.</p>
+                </div>
+              </div>
+              <div class="rule-banner" style="margin-top: auto;">
+                <span class="rule-tag">AUTOMATION</span>
+                Running these promotion steps automatically on every code change is <span class="hl">CI/CD</span> (continuous integration &amp; continuous delivery).
+              </div>
+            </article>
+          </div>
+
+          <!-- Slide 28/37: Safe Releases -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Releasing Changes Safely: Blue-Green, Canary &amp; Rolling</h3>
+              <span class="slide-tag">SLIDE 28/37</span>
+            </div>
+
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">STRATEGY 01</div>
+                <div class="cell-title"><span class="hl">Blue-green</span></div>
+                <p class="cell-body">Two identical environments. Switch 100% of traffic from blue (v1) to green (v2) at once; instant switch back if needed.</p>
+                <div class="wf-stack">
+                  <div class="wf-bar">BLUE (v1) — 100% → 0%</div>
+                  <div class="wf-bar wf-bar-active">GREEN (v2) — 0% → 100%</div>
+                </div>
+              </div>
+
+              <div class="grid-cell">
+                <div class="cell-kicker">STRATEGY 02</div>
+                <div class="cell-title"><span class="hl">Canary</span></div>
+                <p class="cell-body">Route a small share (e.g., <span class="code-tok">5%</span>) to v2 first; expand step by step if healthy. (Named after coal miners' canary.)</p>
+                <div class="wf-stack">
+                  <div class="wf-bar">v1 — 95% TRAFFIC</div>
+                  <div class="wf-bar wf-bar-active">v2 CANARY — 5% TRAFFIC</div>
+                </div>
+              </div>
+
+              <div class="grid-cell">
+                <div class="cell-kicker">STRATEGY 03</div>
+                <div class="cell-title"><span class="hl">Rolling</span></div>
+                <p class="cell-body">Update a few machines at a time so some instances are always serving live users.</p>
+                <div class="wf-stack">
+                  <div class="wf-grid-4">
+                    <div class="wf-bar wf-bar-active">v2</div>
+                    <div class="wf-bar wf-bar-active">v2</div>
+                    <div class="wf-bar">v1</div>
+                    <div class="wf-bar">v1</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 6: PLANNING FOR PROBLEMS (Slides 29/37 – 33/37)
+             =================================================================== -->
+        <section id="part-6" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 06</span>
+              <h2 class="part-title">Planning for Problems: Capacity, RPO/RTO &amp; Recovery Sites</h2>
+            </div>
+            <span class="part-slides">SLIDES 29/37 – 33/37</span>
+          </div>
+
+          <!-- Slides 29/37 & 30/37 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Capacity: The Cloud Is Not Endless</h3>
+                <span class="slide-tag">SLIDE 29/37</span>
+              </div>
+              <ul class="clean-list">
+                <li><span class="hl">Account quotas</span> — providers cap vCPUs, instances, and IPs per region (new accounts start low).</li>
+                <li><span class="hl">Regional shortages</span> — specific instance types can sell out, especially GPU machines.</li>
+                <li><strong>Network limits</strong> — your own uplink can become the bottleneck.</li>
+              </ul>
+              <div class="rule-banner" style="margin-top: auto;">
+                <span class="rule-tag">CAPACITY PLANNING</span>
+                Measure growth and request quota increases <strong>weeks before</strong> migration — approvals can take days.
+              </div>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Continuity &amp; Recovery (BC vs. DR)</h3>
+                <span class="slide-tag">SLIDE 30/37</span>
+              </div>
+              <div class="hairline-grid cols-2">
+                <div class="grid-cell">
+                  <div class="cell-kicker">ORGANIZATION</div>
+                  <div class="cell-title"><span class="hl">Business continuity</span></div>
+                  <p class="cell-body">How the organization keeps working during a disruption (e.g., taking payments by hand).</p>
+                </div>
+                <div class="grid-cell grid-cell-hull">
+                  <div class="cell-kicker">IT SYSTEMS</div>
+                  <div class="cell-title"><span class="hl">Disaster recovery</span></div>
+                  <p class="cell-body">How IT systems are restored after failure (backups, second site, restore runbooks).</p>
+                </div>
+              </div>
+              <p class="plate-copy" style="margin-top: auto;">
+                DR is one part of BC. A disaster includes a <strong>deleted database</strong> or a <strong>failed region</strong>, not only natural disasters.
+              </p>
+            </article>
+          </div>
+
+          <!-- Slide 31/37: RPO and RTO Timeline -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Two Numbers Every Recovery Plan Needs: RPO &amp; RTO</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 31/37</span>
+            </div>
+
+            <div class="diagram-frame">
+              <div class="diagram-caption">
+                <span>SLIDE 31 RECOVERY TIMELINE</span>
+                <span>RPO (PAST DATA LOSS) VS. RTO (FUTURE DOWNTIME)</span>
+              </div>
+              <svg viewBox="0 0 780 124" class="diagram-svg" role="img" aria-label="Timeline showing RPO before failure event and RTO after failure event">
+                <!-- Baseline -->
+                <line x1="20" y1="62" x2="760" y2="62" stroke="var(--rule-strong)" stroke-width="2" />
+
+                <!-- RPO Span -->
+                <rect x="24" y="20" width="290" height="84" fill="var(--void)" stroke="var(--titanium)" stroke-width="1.4" />
+                <text x="169" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--titanium)">◄── RPO (DATA LOSS) ──►</text>
+                <text x="169" y="64" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Last Good Backup → Failure</text>
+                <text x="169" y="84" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">Max acceptable data loss (in time)</text>
+
+                <!-- Failure Event -->
+                <rect x="330" y="20" width="120" height="84" fill="var(--signal)" />
+                <text x="390" y="56" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--on-signal)">FAILURE</text>
+                <text x="390" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--on-signal)">SYSTEM DOWN</text>
+
+                <!-- RTO Span -->
+                <rect x="466" y="20" width="290" height="84" fill="var(--void)" stroke="var(--signal)" stroke-width="1.4" />
+                <text x="611" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--signal)">◄── RTO (DOWNTIME) ──►</text>
+                <text x="611" y="64" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Failure → System Restored</text>
+                <text x="611" y="84" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">Max acceptable unavailability</text>
+              </svg>
+            </div>
+
+            <ul class="clean-list">
+              <li><span class="hl">RPO</span> (recovery point objective): how much data you can afford to lose (e.g., <strong>RPO 1 hour</strong> → copy at least hourly).</li>
+              <li><span class="hl">RTO</span> (recovery time objective): how long the system may be down (e.g., <strong>RTO 4 hours</strong> → restored within 4 hours).</li>
+            </ul>
+
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">COST TRADE-OFF</span>
+              Smaller numbers cost more (RPO ~0 = synchronous copy; RTO minutes = hot duplicate running). Set RPO/RTO by <strong>business loss per hour</strong>, not what sounds best.
+            </div>
+          </article>
+
+          <!-- Slides 32/37 & 33/37: Recovery Sites & Worked Self-Check -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Recovery Sites: Hot, Warm &amp; Cold</h3>
+                <span class="slide-tag">SLIDE 32/37</span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Site</th>
+                      <th>What Is Ready</th>
+                      <th>RTO</th>
+                      <th>Cost</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="hl">Hot</span></td>
+                      <td>Full live copy running with current data.</td>
+                      <td class="mono"><strong>Minutes</strong></td>
+                      <td>Highest</td>
+                    </tr>
+                    <tr>
+                      <td><span class="hl">Warm</span></td>
+                      <td>Scaled-down machines/net; regular data copy.</td>
+                      <td class="mono"><strong>Hours</strong></td>
+                      <td>Medium</td>
+                    </tr>
+                    <tr>
+                      <td><span class="hl">Cold</span></td>
+                      <td>Space only, or stored backups only in cloud.</td>
+                      <td class="mono"><strong>Days</strong></td>
+                      <td>Lowest</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="cell-body">
+                In the cloud, a <strong>cold site</strong> costs almost nothing while unused (paying only for stored backups) — ideal even for on-premises workloads.
+              </p>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Worked Self-Check: Shop vs. Library</h3>
+                <span class="slide-tag">SLIDE 33/37</span>
+              </div>
+
+              <div class="hairline-grid cols-2" style="flex: 1;">
+                <div class="grid-cell grid-cell-signal">
+                  <div class="cell-kicker">HIGH LOSS PER HOUR</div>
+                  <div class="cell-title">Online Shop</div>
+                  <ul class="clean-list">
+                    <li><strong>RPO:</strong> <span class="hl">Close to zero</span></li>
+                    <li><strong>RTO:</strong> <span class="hl">Minutes</span></li>
+                    <li><strong>Site:</strong> <span class="hl">Hot site</span> (cheaper than hourly losses).</li>
+                  </ul>
+                </div>
+                <div class="grid-cell">
+                  <div class="cell-kicker">LOW URGENCY</div>
+                  <div class="cell-title">School Library Catalog</div>
+                  <ul class="clean-list">
+                    <li><strong>RPO:</strong> <span class="hl">One day</span></li>
+                    <li><strong>RTO:</strong> <span class="hl">One day</span></li>
+                    <li><strong>Site:</strong> <span class="hl">Cold site</span> (daily cloud backups; almost free).</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 7: GLOSSARY, SUMMARY & ASSIGNMENT (Slides 34/37 – 37/37)
+             =================================================================== -->
+        <section id="part-7" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 07</span>
+              <h2 class="part-title">Wrap-Up, Revision Glossary, Summary &amp; Assignment</h2>
+            </div>
+            <span class="part-slides">SLIDES 34/37 – 37/37</span>
+          </div>
+
+          <!-- Slide 34/37: 13-Row Revision Glossary -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Words from the Migration Topic (13-Row Revision Glossary)</h3>
+              <span class="slide-tag">SLIDE 34/37</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 34%;">Term</th>
+                    <th>One-Line Definition</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="hl">Workload</span></td><td>An application with its machines, data, and settings.</td></tr>
+                  <tr><td><span class="hl">Cutover / rollback</span></td><td>Switching users to the new system / going back to the old one.</td></tr>
+                  <tr><td><span class="hl">Dependency</span></td><td>Something a workload needs in order to work.</td></tr>
+                  <tr><td><span class="hl">Baseline</span></td><td>Measurements of today's system, used for comparison later.</td></tr>
+                  <tr><td><span class="hl">Migration wave</span></td><td>A group of related workloads moved together.</td></tr>
+                  <tr><td><span class="hl">TCO</span></td><td>Total cost of ownership: everything a system costs over its life.</td></tr>
+                  <tr><td><span class="hl">Rehost / replatform / refactor</span></td><td>Move as-is / move with small changes / redesign for the cloud.</td></tr>
+                  <tr><td><span class="hl">Repurchase / retire / retain</span></td><td>Replace with SaaS / switch off / keep where it is.</td></tr>
+                  <tr><td><span class="hl">P2V / V2V / V2C</span></td><td>Physical to virtual / virtual to virtual / virtual to cloud.</td></tr>
+                  <tr><td><span class="hl">Infrastructure as code</span></td><td>Describing machines and networks in files that a tool builds from.</td></tr>
+                  <tr><td><span class="hl">DNS / TTL</span></td><td>The internet's address book / how long an answer is remembered.</td></tr>
+                  <tr><td><span class="hl">Blue-green / canary</span></td><td>Switch between two copies / try the new version on a few users first.</td></tr>
+                  <tr><td><span class="hl">RPO / RTO</span></td><td>How much data you may lose / how long you may be down.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Slide 35/37: 7-Point Lecture Summary -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">7-Point Lecture Summary</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 35/37</span>
+            </div>
+
+            <ol class="num-list">
+              <li><span class="num-idx">01</span><span>Migration moves workloads to the cloud: <span class="hl">assess</span>, <span class="hl">plan</span>, <span class="hl">migrate</span>, <span class="hl">test</span>, <span class="hl">operate</span>.</span></li>
+              <li><span class="num-idx">02</span><span>Most failures come from <span class="hl">assessment</span>: a dependency or a baseline nobody recorded.</span></li>
+              <li><span class="num-idx">03</span><span>Each workload gets a strategy: <span class="hl">rehost</span>, <span class="hl">replatform</span>, <span class="hl">refactor</span>, <span class="hl">repurchase</span>, <span class="hl">retire</span>, or <span class="hl">retain</span>.</span></li>
+              <li><span class="num-idx">04</span><span>Start with a <span class="hl">pilot</span>, move in <span class="hl">waves</span>, and keep a <span class="hl">rollback</span> ready.</span></li>
+              <li><span class="num-idx">05</span><span>For large data, the <span class="hl">network</span> is the slowest part; calculate the time first.</span></li>
+              <li><span class="num-idx">06</span><span>Test against the <span class="hl">baseline</span> with pass rules decided in advance.</span></li>
+              <li><span class="num-idx">07</span><span>Every recovery plan needs an <span class="hl">RPO</span> and an <span class="hl">RTO</span>, and they decide the cost.</span></li>
+            </ol>
+          </article>
+
+          <!-- Slides 36/37 & 37/37: What to Do Next & References -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">What to Do Next</h3>
+                <span class="slide-tag">SLIDE 36/37</span>
+              </div>
+              <p class="plate-copy">
+                <strong>Reading:</strong> Module 3 in full, including self-check questions. Preview Module 4, <em>Cloud Networking</em>.
+              </p>
+              <ol class="num-list">
+                <li><span class="num-idx">T1</span><span>Choose one system you know well — at the university, at work, or a project of your own.</span></li>
+                <li><span class="num-idx">T2</span><span>Write down its dependencies, a strategy from today's list, and a sensible RPO and RTO, each with a one-line reason.</span></li>
+                <li><span class="num-idx">T3</span><span>Calculate how long its data would take to move over a <span class="code-tok">100 Mbps</span> line.</span></li>
+              </ol>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">References &amp; Study Legend</h3>
+                <span class="slide-tag">SLIDE 37/37</span>
+              </div>
+              <ul class="clean-list">
+                <li>West, J. (2024). <em>CompTIA Cloud+ Guide to Cloud Computing</em>, 2nd ed. Cengage. ISBN 9780357883457, Module 3.</li>
+                <li>AWS. <em>Snowball Edge availability change (November 2025)</em>. docs.aws.amazon.com/snowball</li>
+                <li>Microsoft. <em>Cloud Adoption Framework: Migrate methodology</em>. learn.microsoft.com</li>
+                <li>CompTIA. <em>Cloud+ (CV0-004) Exam Objectives</em>.</li>
+              </ul>
+              <div class="rule-banner" style="margin-top: auto;">
+                <span class="rule-tag">HIGHLIGHT SYSTEM</span>
+                Core exam keywords are marked in borderless yellow (<span class="hl">Exam Keyword</span>). Toggle ON/OFF from the left menu or press <strong>[H]</strong>; switch Night/Day with <strong>[T]</strong>.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Colophon Footer -->
+        <footer class="page-colophon">
+          <span>SEN421 · MODULE 03: MIGRATION TO THE CLOUD (SLIDES 01–37) · DR. HAZM TALAB · IAU</span>
+          <div class="colophon-links">
+            <a href="../index.html">SEN421 PORTAL ↗</a>
+            <a href="https://imd64.github.io/">NEXUS HUB ↗</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const root = document.documentElement;
+      const body = document.body;
+
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeState = document.getElementById("theme-state");
+      const hlToggle = document.getElementById("hl-toggle");
+      const hlState = document.getElementById("hl-state");
+      const railToggle = document.getElementById("rail-toggle");
+      const railCloseMobile = document.getElementById("rail-close-mobile");
+      const railBackdrop = document.getElementById("rail-backdrop");
+      const progressBar = document.getElementById("progress-bar");
+      const topbarPct = document.getElementById("topbar-pct");
+      const railProgress = document.getElementById("rail-progress");
+
+      const tabOutline = document.getElementById("tab-btn-outline");
+      const tabModules = document.getElementById("tab-btn-modules");
+      const panelOutline = document.getElementById("panel-outline");
+      const panelModules = document.getElementById("panel-modules");
+
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const sections = tocLinks
+        .map((link) => document.getElementById(link.dataset.section))
+        .filter(Boolean);
+
+      /* --------------------------------------------------------------------
+         1. Theme Persistence (Synced with nexus-theme & ca_theme)
+         -------------------------------------------------------------------- */
+      function getInitialTheme() {
+        try {
+          const saved = localStorage.getItem("nexus-theme") || localStorage.getItem("ca_theme");
+          if (saved === "light" || saved === "dark") return saved;
+        } catch (_) {}
+        return "dark";
+      }
+
+      function applyTheme(theme, persist) {
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          if (themeState) themeState.textContent = "DAY";
+        } else {
+          root.removeAttribute("data-theme");
+          if (themeState) themeState.textContent = "NIGHT";
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("nexus-theme", theme);
+            localStorage.setItem("ca_theme", theme);
+          } catch (_) {}
+        }
+      }
+
+      function toggleTheme() {
+        const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+        applyTheme(current === "dark" ? "light" : "dark", true);
+      }
+
+      applyTheme(getInitialTheme(), false);
+      themeToggle?.addEventListener("click", toggleTheme);
+
+      /* --------------------------------------------------------------------
+         2. Yellow Keyword Highlight Toggle (Synced with nexus-highlights)
+         -------------------------------------------------------------------- */
+      function applyHighlights(enabled, persist) {
+        root.classList.toggle("hl-off", !enabled);
+        if (hlToggle) hlToggle.setAttribute("aria-pressed", String(enabled));
+        if (hlState) hlState.textContent = enabled ? "ON" : "OFF";
+        if (persist) {
+          try {
+            const val = enabled ? "on" : "off";
+            localStorage.setItem("nexus-highlights", val);
+            localStorage.setItem("ca_highlights", val);
+          } catch (_) {}
+        }
+      }
+
+      const savedHL = (() => {
+        try {
+          return localStorage.getItem("nexus-highlights") || localStorage.getItem("ca_highlights");
+        } catch (_) {
+          return null;
+        }
+      })();
+      applyHighlights(savedHL !== "off", false);
+
+      function toggleHighlights() {
+        applyHighlights(root.classList.contains("hl-off"), true);
+      }
+
+      hlToggle?.addEventListener("click", toggleHighlights);
+
+      /* --------------------------------------------------------------------
+         3. Cross-Tab Real-Time Sync (storage event)
+         -------------------------------------------------------------------- */
+      window.addEventListener("storage", (event) => {
+        if (event.key === "nexus-theme" || event.key === "ca_theme") {
+          applyTheme(event.newValue === "light" ? "light" : "dark", false);
+        } else if (event.key === "nexus-highlights" || event.key === "ca_highlights") {
+          applyHighlights(event.newValue !== "off", false);
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         4. Rail Tabs (OUTLINE / MODULES (9))
+         -------------------------------------------------------------------- */
+      function switchTab(which) {
+        const showOutline = which === "outline";
+        tabOutline?.classList.toggle("is-active", showOutline);
+        tabModules?.classList.toggle("is-active", !showOutline);
+        tabOutline?.setAttribute("aria-selected", String(showOutline));
+        tabModules?.setAttribute("aria-selected", String(!showOutline));
+        panelOutline?.classList.toggle("is-hidden", !showOutline);
+        panelModules?.classList.toggle("is-hidden", showOutline);
+      }
+
+      tabOutline?.addEventListener("click", () => switchTab("outline"));
+      tabModules?.addEventListener("click", () => switchTab("modules"));
+
+      /* --------------------------------------------------------------------
+         5. Left Instrument Rail Collapse (Desktop) & Drawer (Mobile)
+         -------------------------------------------------------------------- */
+      function isMobileViewport() {
+        return window.innerWidth <= 1080;
+      }
+
+      function closeMobileRail() {
+        body.classList.remove("rail-open-mobile");
+        railToggle?.setAttribute("aria-expanded", "false");
+      }
+
+      try {
+        if (!isMobileViewport() && localStorage.getItem("nexus-rail-collapsed") === "true") {
+          body.classList.add("rail-collapsed");
+          railToggle?.setAttribute("aria-expanded", "false");
+        }
+      } catch (_) {}
+
+      function toggleRail() {
+        if (isMobileViewport()) {
+          const opening = !body.classList.contains("rail-open-mobile");
+          body.classList.toggle("rail-open-mobile", opening);
+          railToggle?.setAttribute("aria-expanded", String(opening));
+        } else {
+          const collapsing = !body.classList.contains("rail-collapsed");
+          body.classList.toggle("rail-collapsed", collapsing);
+          railToggle?.setAttribute("aria-expanded", String(!collapsing));
+          try {
+            localStorage.setItem("nexus-rail-collapsed", String(collapsing));
+          } catch (_) {}
+        }
+      }
+
+      railToggle?.addEventListener("click", toggleRail);
+      railCloseMobile?.addEventListener("click", closeMobileRail);
+      railBackdrop?.addEventListener("click", closeMobileRail);
+
+      tocLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (isMobileViewport()) closeMobileRail();
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         6. Keyboard Shortcuts: [T] Theme, [H] Highlights, [Ctrl+B / [] Rail, [Esc]
+         -------------------------------------------------------------------- */
+      document.addEventListener("keydown", (event) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if (
+          (event.ctrlKey && event.key.toLowerCase() === "b") ||
+          (!event.ctrlKey && !event.metaKey && !event.altKey && event.key === "[")
+        ) {
+          event.preventDefault();
+          toggleRail();
+          return;
+        }
+
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+        const key = event.key.toLowerCase();
+        if (key === "t") {
+          event.preventDefault();
+          toggleTheme();
+        } else if (key === "h") {
+          event.preventDefault();
+          toggleHighlights();
+        } else if (key === "escape" && body.classList.contains("rail-open-mobile")) {
+          closeMobileRail();
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         7. Scroll Progress & Real-Time Section ScrollSpy
+         -------------------------------------------------------------------- */
+      function updateScrollTelemetry() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+        const pctStr = String(pct).padStart(2, "0") + "%";
+
+        if (progressBar) progressBar.style.width = pct + "%";
+        if (topbarPct) topbarPct.textContent = pctStr + " READ";
+        if (railProgress) railProgress.textContent = pctStr;
+
+        let activeId = sections[0]?.id || "";
+        const offset = 140;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= offset) {
+            activeId = sec.id;
+          }
+        }
+        tocLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.dataset.section === activeId);
+        });
+      }
+
+      window.addEventListener("scroll", updateScrollTelemetry, { passive: true });
+      window.addEventListener("resize", updateScrollTelemetry, { passive: true });
+      updateScrollTelemetry();
+    })();
+  </script>
+</body>
+</html>

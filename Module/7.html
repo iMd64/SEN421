@@ -1,0 +1,2996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEN421 · M07 — Identity and Access Management | NEXUS Study Core</title>
+  <meta name="description" content="Complete exam study notes for SEN421 Cloud Architecture and Services Module 7: Identity and Access Management (Slides 01/37–37/37). Istanbul Aydın University, Dept. of Computer Engineering." />
+
+  <!-- Distinctive Editorial & Technical Typefaces: Syne, IBM Plex Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Inline SVG Orbital Crosshair Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2307080A'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23ECE9E2' stroke-width='1.5'/><line x1='16' y1='2' x2='16' y2='30' stroke='%23646B78' stroke-width='1'/><line x1='2' y1='16' x2='30' y2='16' stroke='%23646B78' stroke-width='1'/><rect x='13.5' y='13.5' width='5' height='5' fill='%23FF4D00'/></svg>" />
+
+  <!-- Instant Anti-FOUC Theme & Highlight Hydration -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("nexus-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+        if (localStorage.getItem("nexus-highlights") === "off") {
+          document.documentElement.classList.add("hl-off");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       NEXUS STUDY CORE — SEN421 // MODULE 07: IDENTITY & ACCESS MANAGEMENT
+       Art Direction: Orbital Flight-Manual Brutalism
+       Zero gradients · Zero glassmorphism · Zero drop shadows · Strict 0px radii
+       ========================================================================== */
+
+    :root {
+      /* Orbital Night Deck (Default) */
+      --void: #07080a;
+      --hull: #0f1115;
+      --hull-elevated: #15181f;
+      --ink: #ece9e2;
+      --ink-secondary: #9aa0ac;
+      --ink-dim: #646b78;
+      --rule: #232730;
+      --rule-strong: #3d4454;
+
+      /* Aerospace Signal & Crimson Accents */
+      --signal: #ff4d00;
+      --on-signal: #07080a;
+      --titanium: #c8bfa8;
+      --crimson: #be123c;
+      --crimson-bright: #e11d48;
+      --on-crimson: #ffffff;
+
+      /* Single Borderless Yellow Keyword Highlight */
+      --hl-bg: rgba(250, 204, 21, 0.22);
+      --hl-ink: #fef08a;
+
+      /* Typography — Strictly Syne, IBM Plex Sans, IBM Plex Mono */
+      --font-display: "Syne", "Arial Black", sans-serif;
+      --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+      --rail-width: 288px;
+      --topbar-height: 54px;
+      --ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      /* Lunar Daylight Flight Manual */
+      --void: #eae6dc;
+      --hull: #e1ddd2;
+      --hull-elevated: #d6d1c4;
+      --ink: #111317;
+      --ink-secondary: #414650;
+      --ink-dim: #6b707a;
+      --rule: #c2bcb1;
+      --rule-strong: #111317;
+
+      --signal: #d43800;
+      --on-signal: #faf8f2;
+      --titanium: #6e6146;
+      --crimson: #be123c;
+      --crimson-bright: #9f1239;
+      --on-crimson: #ffffff;
+
+      --hl-bg: #fde047;
+      --hl-ink: #111317;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--void);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--void);
+      color: var(--ink);
+      line-height: 1.62;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    ::selection {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: -2px;
+    }
+
+    /* ==========================================================================
+       SINGLE BORDERLESS YELLOW KEYWORD HIGHLIGHTER (.hl)
+       ========================================================================== */
+    .hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      padding: 0.04em 0.28em;
+      margin: 0 0.02em;
+      border: none;
+      border-bottom: none;
+      border-radius: 0;
+      font-weight: 600;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    html.hl-off .hl {
+      background-color: transparent !important;
+      color: inherit !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-bottom: none !important;
+      font-weight: inherit !important;
+    }
+
+    /* Inline Technical Code Token */
+    .code-tok {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background-color: var(--hull);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      padding: 0.08em 0.35em;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       APP SHELL: LEFT INSTRUMENT RAIL + MAIN STUDY STREAM
+       ========================================================================== */
+    .app-layout {
+      display: grid;
+      grid-template-columns: var(--rail-width) minmax(0, 1fr);
+      min-height: 100vh;
+      transition: grid-template-columns 0.2s var(--ease-mech);
+    }
+
+    body.rail-collapsed .app-layout {
+      grid-template-columns: 0px minmax(0, 1fr);
+    }
+
+    .left-rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background-color: var(--hull);
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 90;
+      transition: transform 0.2s var(--ease-mech), opacity 0.15s ease;
+    }
+
+    body.rail-collapsed .left-rail {
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+      border-right: none;
+    }
+
+    .rail-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: var(--topbar-height);
+      flex-shrink: 0;
+    }
+
+    .hub-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+    }
+
+    .hub-back:hover {
+      color: var(--signal);
+    }
+
+    .rail-close-mobile {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    /* Course Dossier Block */
+    .rail-course {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      border-left: 3px solid var(--signal);
+      flex-shrink: 0;
+    }
+
+    .rail-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .rail-code {
+      color: var(--signal);
+      font-weight: 600;
+    }
+
+    .rail-week {
+      color: var(--titanium);
+    }
+
+    .rail-course-title {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .rail-course-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-dim);
+      margin-top: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Pinned Crimson Final Exam Shortcut */
+    .rail-final-wrap {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--hull-elevated);
+      flex-shrink: 0;
+    }
+
+    .rail-final-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+      border: 1px solid var(--crimson);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .rail-final-link:hover {
+      background-color: var(--crimson-bright);
+      border-color: var(--crimson-bright);
+    }
+
+    .rail-final-badge {
+      padding: 1px 5px;
+      background-color: var(--void);
+      color: var(--ink);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      margin-right: 6px;
+    }
+
+    /* Controls Cluster inside Left Menu */
+    .rail-controls {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .rail-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .control-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.07em;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .control-btn:hover {
+      border-color: var(--ink);
+      background-color: var(--hull-elevated);
+    }
+
+    .control-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .keycap {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--rule-strong);
+      font-size: 0.63rem;
+      color: var(--titanium);
+      flex-shrink: 0;
+    }
+
+    .state-pill {
+      padding: 2px 6px;
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-secondary);
+    }
+
+    .control-btn[aria-pressed="true"] .state-pill-hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      border-color: transparent;
+    }
+
+    /* Rail Switcher Tabs (OUTLINE / MODULES (9)) */
+    .rail-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      flex-shrink: 0;
+    }
+
+    .rail-tab-btn {
+      padding: 10px 8px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      color: var(--ink-dim);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .rail-tab-btn:first-child {
+      border-right: 1px solid var(--rule);
+    }
+
+    .rail-tab-btn:hover {
+      color: var(--ink);
+      background-color: var(--hull);
+    }
+
+    .rail-tab-btn.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--signal);
+      background-color: var(--hull);
+    }
+
+    .rail-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rail-panel.is-hidden {
+      display: none;
+    }
+
+    /* TOC Index in Left Rail */
+    .rail-nav {
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rail-nav .rail-section-label {
+      padding: 0 6px 6px;
+    }
+
+    .toc-link {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+      padding: 6px 8px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.77rem;
+      line-height: 1.28;
+      border-left: 2px solid transparent;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .toc-link:hover {
+      background-color: var(--void);
+      color: var(--ink);
+    }
+
+    .toc-link.is-active {
+      background-color: var(--void);
+      color: var(--ink);
+      border-left-color: var(--signal);
+      font-weight: 600;
+    }
+
+    .toc-slide {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc-link.is-active .toc-slide {
+      color: var(--signal);
+    }
+
+    /* Modules Directory List */
+    .mod-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mod-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 10px;
+      background-color: var(--void);
+      border: 1px solid var(--rule);
+      text-decoration: none;
+      color: var(--ink-secondary);
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .mod-link:hover {
+      border-color: var(--rule-strong);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-current {
+      border-color: var(--signal);
+      border-left: 3px solid var(--signal);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-crimson {
+      border-color: var(--crimson);
+      border-left: 3px solid var(--crimson);
+    }
+
+    .mod-link.is-crimson:hover {
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+    }
+
+    .mod-link.is-crimson:hover .mod-name,
+    .mod-link.is-crimson:hover .mod-badge,
+    .mod-link.is-crimson:hover .mod-slides {
+      color: var(--on-crimson);
+    }
+
+    .mod-link-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+    }
+
+    .mod-badge {
+      color: var(--titanium);
+      font-weight: 600;
+    }
+
+    .mod-link.is-current .mod-badge {
+      color: var(--signal);
+    }
+
+    .mod-link.is-crimson .mod-badge {
+      color: var(--crimson-bright);
+    }
+
+    .mod-slides {
+      color: var(--ink-dim);
+    }
+
+    .mod-name {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    /* Fast Exam Cheat Ledger in Left Rail */
+    .rail-cheat {
+      margin-top: auto;
+      padding: 14px 18px;
+      border-top: 1px solid var(--rule);
+      background-color: var(--void);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cheat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+    }
+
+    .cheat-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cheat-key {
+      color: var(--titanium);
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+    }
+
+    .cheat-val {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rail-footer {
+      padding: 11px 18px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.07em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       TOP STICKY TELEMETRY BAR
+       ========================================================================== */
+    .main-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      height: var(--topbar-height);
+      background-color: var(--void);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 clamp(16px, 3vw, 40px);
+    }
+
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      pointer-events: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--signal);
+      transition: width 0.08s linear;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .rail-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 10px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rail-toggle-btn:hover {
+      background-color: var(--ink);
+      color: var(--void);
+      border-color: var(--ink);
+    }
+
+    .breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb strong {
+      color: var(--signal);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-secondary);
+    }
+
+    .status-square {
+      width: 6px;
+      height: 6px;
+      background-color: var(--signal);
+      display: inline-block;
+    }
+
+    .rail-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(7, 8, 10, 0.74);
+      z-index: 85;
+    }
+
+    /* ==========================================================================
+       CONTENT STREAM & STRUCTURAL PRIMITIVES
+       ========================================================================== */
+    .study-stream {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 48px) clamp(16px, 3.5vw, 44px) 96px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(44px, 5.5vw, 68px);
+    }
+
+    .part-block {
+      scroll-margin-top: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding-top: 10px;
+      padding-bottom: 14px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .part-header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .part-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+    }
+
+    .part-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .part-slides {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial Masthead Hero */
+    .dossier-hero {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(24px, 3.5vw, 38px) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1.1fr);
+      gap: 28px;
+      align-items: end;
+    }
+
+    .hero-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--titanium);
+      margin-bottom: 14px;
+    }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      background-color: var(--ink);
+      color: var(--void);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      white-space: nowrap;
+    }
+
+    .slide-tag-signal {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .dossier-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .dossier-meta {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .dossier-meta strong {
+      color: var(--ink);
+    }
+
+    /* Machined 12px 45-degree Chamfered Monolith Box */
+    .monolith-box {
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      padding: 18px 20px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .monolith-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.13em;
+      color: var(--signal);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .monolith-body {
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .monolith-body strong {
+      color: var(--ink);
+    }
+
+    /* Slide Plate Card (Flat Matte, Sharp Hairlines) */
+    .slide-plate {
+      border: 1px solid var(--rule);
+      background-color: var(--void);
+      padding: clamp(20px, 2.8vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .slide-plate-accent {
+      border-top: 2px solid var(--signal);
+    }
+
+    .plate-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .plate-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 1.9vw, 1.38rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .tag-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .plate-copy {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .plate-copy strong {
+      color: var(--ink);
+    }
+
+    /* Hairline Grids (1px structural grid, zero rounded cards) */
+    .hairline-grid {
+      display: grid;
+      gap: 1px;
+      background-color: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+    .grid-cell {
+      background-color: var(--void);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .grid-cell-hull {
+      background-color: var(--hull);
+    }
+
+    .grid-cell-signal {
+      background-color: var(--hull-elevated);
+      border-top: 2px solid var(--signal);
+    }
+
+    .cell-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--signal);
+      text-transform: uppercase;
+    }
+
+    .cell-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .cell-body {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .cell-body strong {
+      color: var(--ink);
+    }
+
+    .cell-mono {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--titanium);
+      line-height: 1.5;
+    }
+
+    /* Rule Banners */
+    .rule-banner {
+      padding: 14px 18px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--signal);
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .rule-banner strong {
+      color: var(--ink);
+    }
+
+    .rule-banner-strong {
+      background-color: var(--hull-elevated);
+      border-color: var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      color: var(--ink);
+    }
+
+    .rule-tag {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+      text-transform: uppercase;
+      margin-right: 8px;
+    }
+
+    /* Clean Bullet & Numbered Lists */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .clean-list li {
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.56;
+    }
+
+    .clean-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--signal);
+      font-family: var(--font-mono);
+    }
+
+    .clean-list strong {
+      color: var(--ink);
+    }
+
+    .num-list {
+      list-style: none;
+      border: 1px solid var(--rule);
+      background-color: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .num-list li {
+      background-color: var(--void);
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+    }
+
+    .num-list strong {
+      color: var(--ink);
+    }
+
+    .num-idx {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--signal);
+    }
+
+    /* Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule-strong);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.84rem;
+    }
+
+    .data-table thead {
+      background-color: var(--hull);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .data-table th {
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--titanium);
+    }
+
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-secondary);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover {
+      background-color: var(--hull);
+    }
+
+    .data-table td strong,
+    .data-table td:first-child {
+      color: var(--ink);
+    }
+
+    .data-table .mono {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-highlight td {
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    /* Cloud Resource Hierarchy Stack (Slide 08) */
+    .stack-shell {
+      border: 1px solid var(--rule-strong);
+      background-color: var(--void);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .stack-title {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .stack-layer {
+      border: 1px solid var(--rule-strong);
+      background-color: var(--hull);
+      padding: 7px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+    }
+
+    .stack-layer-signal {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+      font-weight: 600;
+    }
+
+    .stack-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      line-height: 1;
+    }
+
+    /* Dark Terminal Code Plate (Slide 16 JSON) */
+    .terminal-plate {
+      border: 1px solid var(--rule-strong);
+      background-color: #07080a;
+      color: #ece9e2;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    .terminal-head {
+      padding: 7px 14px;
+      background-color: #15181f;
+      border-bottom: 1px solid #232730;
+      font-size: 0.67rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #c8bfa8;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .terminal-body {
+      padding: 14px 16px;
+    }
+
+    .json-key { color: #c8bfa8; }
+    .json-str { color: #fef08a; }
+    .json-sig { color: #ff4d00; font-weight: 600; }
+
+    /* Architectural Diagram Plates */
+    .diagram-frame {
+      background-color: var(--hull);
+      border: 1px solid var(--rule);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .diagram-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Splits */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .split-7-5 {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Colophon Footer */
+    .page-colophon {
+      margin-top: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-strong);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+    }
+
+    .colophon-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .colophon-links a {
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--rule-strong);
+      padding: 6px 12px;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .colophon-links a:hover {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .app-layout,
+      body.rail-collapsed .app-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .left-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(304px, 88vw);
+        transform: translateX(-100%);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      body.rail-open-mobile .left-rail {
+        transform: translateX(0);
+      }
+
+      body.rail-open-mobile .rail-backdrop {
+        display: block;
+      }
+
+      .rail-close-mobile {
+        display: inline-block;
+      }
+
+      .dossier-hero,
+      .split-7-5 {
+        grid-template-columns: 1fr;
+      }
+
+      .cols-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .split-2,
+      .cols-2,
+      .cols-3,
+      .cols-4,
+      .cols-5 {
+        grid-template-columns: 1fr;
+      }
+
+      .code-tok {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .topbar-right .hide-sm {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="rail-backdrop" id="rail-backdrop" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <!-- =====================================================================
+         LEFT INSTRUMENT RAIL (Navigation + Controls + 2-Tab Switcher)
+         ===================================================================== -->
+    <aside class="left-rail" id="left-rail" aria-label="Course navigation and study controls">
+      <div class="rail-header">
+        <a href="https://imd64.github.io/" class="hub-back" title="Return to NEXUS Hub">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <line x1="0" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <rect x="9.5" y="9.5" width="5" height="5" fill="var(--signal)" />
+          </svg>
+          <span>NEXUS HUB</span>
+        </a>
+        <button type="button" class="rail-close-mobile" id="rail-close-mobile" aria-label="Close navigation menu">CLOSE</button>
+      </div>
+
+      <!-- Course Dossier Block -->
+      <div class="rail-course">
+        <div class="rail-code-row">
+          <span class="rail-code">SEN421</span>
+          <span class="rail-week">MODULE 07</span>
+        </div>
+        <div class="rail-course-title">Identity &amp; Access Management</div>
+        <div class="rail-course-sub">SLIDES 01–37 · EXAM NOTES</div>
+      </div>
+
+      <!-- Pinned Crimson Final Exam Shortcut -->
+      <div class="rail-final-wrap">
+        <a href="../Exam/final.html" class="rail-final-link">
+          <span><span class="rail-final-badge">FINAL</span>Final Exam Roadmap</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Instrument Controls -->
+      <div class="rail-controls">
+        <div class="rail-section-label">INSTRUMENT CONTROLS</div>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="hl-toggle"
+          aria-pressed="true"
+          title="Toggle yellow keyword highlights (Shortcut: H)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">H</span>
+            <span>HIGHLIGHTS</span>
+          </span>
+          <span class="state-pill state-pill-hl" id="hl-state">ON</span>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="theme-toggle"
+          title="Toggle Night Deck / Day Manual theme (Shortcut: T)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">T</span>
+            <span>THEME</span>
+          </span>
+          <span class="state-pill" id="theme-state">NIGHT</span>
+        </button>
+      </div>
+
+      <!-- Two-Tab Switcher: OUTLINE / MODULES (9) -->
+      <div class="rail-tabs" role="tablist" aria-label="Sidebar views">
+        <button type="button" class="rail-tab-btn is-active" id="tab-btn-outline" role="tab" aria-selected="true" aria-controls="panel-outline">OUTLINE</button>
+        <button type="button" class="rail-tab-btn" id="tab-btn-modules" role="tab" aria-selected="false" aria-controls="panel-modules">MODULES (9)</button>
+      </div>
+
+      <!-- TAB 1: OUTLINE + FAST EXAM CHEAT LEDGER -->
+      <div class="rail-panel" id="panel-outline" role="tabpanel" aria-labelledby="tab-btn-outline">
+        <nav class="rail-nav" aria-label="Module 7 outline">
+          <div class="rail-section-label">MODULE 07 INDEX (37 SLIDES)</div>
+          <a href="#overview" class="toc-link is-active" data-section="overview">
+            <span class="toc-slide">01–02</span>
+            <span>0. Title &amp; Objectives</span>
+          </a>
+          <a href="#part-1" class="toc-link" data-section="part-1">
+            <span class="toc-slide">03–05</span>
+            <span>1. Who Are You &amp; What May You Do?</span>
+          </a>
+          <a href="#part-2" class="toc-link" data-section="part-2">
+            <span class="toc-slide">06–08</span>
+            <span>2. Identities, Root &amp; Hierarchy</span>
+          </a>
+          <a href="#part-3" class="toc-link" data-section="part-3">
+            <span class="toc-slide">09–14</span>
+            <span>3. Authentication, Passwords &amp; MFA</span>
+          </a>
+          <a href="#part-4" class="toc-link" data-section="part-4">
+            <span class="toc-slide">15–20</span>
+            <span>4. Authorization &amp; Policies</span>
+          </a>
+          <a href="#part-5" class="toc-link" data-section="part-5">
+            <span class="toc-slide">21–24</span>
+            <span>5. Machine &amp; Program Identities</span>
+          </a>
+          <a href="#part-6" class="toc-link" data-section="part-6">
+            <span class="toc-slide">25–28</span>
+            <span>6. Federation, SSO &amp; Lifecycle</span>
+          </a>
+          <a href="#part-7" class="toc-link" data-section="part-7">
+            <span class="toc-slide">29–32</span>
+            <span>7. Governance &amp; Privileged Access</span>
+          </a>
+          <a href="#part-8" class="toc-link" data-section="part-8">
+            <span class="toc-slide">33–37</span>
+            <span>8. Glossary &amp; Summary</span>
+          </a>
+        </nav>
+
+        <div class="rail-cheat">
+          <div class="rail-section-label">FAST EXAM CHEAT LEDGER</div>
+          <div class="cheat-row"><span class="cheat-key">AuthN</span><span class="cheat-val">Who are you?</span></div>
+          <div class="cheat-row"><span class="cheat-key">AuthZ</span><span class="cheat-val">What may you do?</span></div>
+          <div class="cheat-row"><span class="cheat-key">NIST Pwd</span><span class="cheat-val"><span class="hl">≥15 chars</span> (no MFA), <span class="hl">≥8 chars</span> (MFA)</span></div>
+          <div class="cheat-row"><span class="cheat-key">Policy Order</span><span class="cheat-val">Implicit Deny → Allow → <span class="hl">Explicit Deny</span></span></div>
+          <div class="cheat-row"><span class="cheat-key">EC2 Metadata</span><span class="cheat-val">Require <span class="hl">IMDSv2</span> (<span class="code-tok">PUT</span> token)</span></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: COMPLETE COURSE DIRECTORY (9 MODULES + EXAM HUBS) -->
+      <div class="rail-panel is-hidden" id="panel-modules" role="tabpanel" aria-labelledby="tab-btn-modules">
+        <div class="mod-list">
+          <div class="rail-section-label">SEN421 COURSE DIRECTORY</div>
+          <a href="../index.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">PORTAL</span><span class="mod-slides">HUB</span></div>
+            <div class="mod-name">Master Study Portal</div>
+          </a>
+          <a href="../Exam/final.html" class="mod-link is-crimson">
+            <div class="mod-link-top"><span class="mod-badge">FINAL</span><span class="mod-slides">380 SLIDES</span></div>
+            <div class="mod-name">Final Exam Roadmap &amp; Vault</div>
+          </a>
+          <a href="../Exam/midterm.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">MIDTERM</span><span class="mod-slides">42 Qs</span></div>
+            <div class="mod-name">Master Midterm Revision</div>
+          </a>
+          <a href="1_2.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M1 &amp; 2</span><span class="mod-slides">53 Slides</span></div>
+            <div class="mod-name">Cloud Computing &amp; Virtual Hardware</div>
+          </a>
+          <a href="3.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M3</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Migration to the Cloud</div>
+          </a>
+          <a href="4.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M4</span><span class="mod-slides">34 Slides</span></div>
+            <div class="mod-name">Cloud Networking</div>
+          </a>
+          <a href="5.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M5</span><span class="mod-slides">42 Slides</span></div>
+            <div class="mod-name">Cloud Connectivity &amp; Troubleshooting</div>
+          </a>
+          <a href="6.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M6</span><span class="mod-slides">38 Slides</span></div>
+            <div class="mod-name">Securing Cloud Resources</div>
+          </a>
+          <a href="7.html" class="mod-link is-current" aria-current="page">
+            <div class="mod-link-top"><span class="mod-badge">M7</span><span class="mod-slides">ACTIVE · 37</span></div>
+            <div class="mod-name">Identity &amp; Access Management</div>
+          </a>
+          <a href="8.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M8</span><span class="mod-slides">43 Slides</span></div>
+            <div class="mod-name">Cloud Storage</div>
+          </a>
+          <a href="9.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M9</span><span class="mod-slides">49 Slides</span></div>
+            <div class="mod-name">Managing Cloud Performance</div>
+          </a>
+          <a href="10.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M10</span><span class="mod-slides">47 Slides</span></div>
+            <div class="mod-name">Cloud Automation</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        <span>[T] THEME · [H] HL</span>
+        <span id="rail-progress">00%</span>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         MAIN STUDY STREAM
+         ===================================================================== -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="rail-toggle-btn" id="rail-toggle" aria-expanded="true" aria-controls="left-rail">
+            <span aria-hidden="true">☰</span>
+            <span>MENU</span>
+          </button>
+          <div class="breadcrumb">
+            SEN421 <strong>//</strong> MODULE 07: IDENTITY &amp; ACCESS MANAGEMENT
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="status-indicator hide-sm">
+            <span class="status-square" aria-hidden="true"></span>
+            <span>37 SLIDES INDEXED</span>
+          </span>
+          <span id="topbar-pct">00% READ</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </header>
+
+      <main class="study-stream">
+        <!-- ===================================================================
+             OVERVIEW: HERO MASTHEAD, OBJECTIVES & 8-PART PLAN (Slides 1–2)
+             =================================================================== -->
+        <section id="overview" class="part-block">
+          <div class="dossier-hero">
+            <div>
+              <div class="hero-kicker">
+                <span class="slide-tag">SLIDE 01/37</span>
+                <span class="slide-tag">SLIDE 02/37</span>
+                <span>ISTANBUL AYDIN UNIVERSITY · COMPUTER ENGINEERING</span>
+              </div>
+
+              <h1 class="dossier-title">Identity &amp; Access Management</h1>
+
+              <p class="dossier-meta">
+                <strong>Instructor:</strong> Dr. Hazm Talab · <strong>Semester:</strong> Fall Semester<br />
+                <strong>Reading:</strong> West, J. <em>CompTIA Cloud+ Guide to Cloud Computing</em>, 2nd ed., Cengage, 2023, <span class="hl">Module 7</span>.
+              </p>
+            </div>
+
+            <div class="monolith-box">
+              <span class="monolith-label">SLIDE 02/37 // LEARNING OBJECTIVES</span>
+              <ul class="clean-list">
+                <li>Tell <span class="hl">authentication</span> from <span class="hl">authorization</span>, and decide whether a request is allowed by a set of <span class="hl">policies</span>;</li>
+                <li>Justify <span class="hl">password storage</span> and <span class="hl">MFA</span> choices — length, storage, and MFA each stop different attacks;</li>
+                <li>Give programs <span class="hl">temporary credentials</span> instead of <span class="hl">stored keys</span>, and write a complete <span class="hl">leaver process</span>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h2 class="plate-title">Today's Plan — 8 Core Parts</h2>
+              <span class="slide-tag">SLIDE 02/37</span>
+            </div>
+
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell"><span class="cell-mono">01 · Starting simple: who are you, and what may you do?</span></div>
+              <div class="grid-cell"><span class="cell-mono">02 · Identities: people, groups, roles, programs</span></div>
+              <div class="grid-cell"><span class="cell-mono">03 · Authentication: proving who you are</span></div>
+              <div class="grid-cell"><span class="cell-mono">04 · Authorization: permissions and policies</span></div>
+              <div class="grid-cell"><span class="cell-mono">05 · Identities for machines and programs</span></div>
+              <div class="grid-cell"><span class="cell-mono">06 · Federation and single sign-on</span></div>
+              <div class="grid-cell"><span class="cell-mono">07 · Governance: keeping access under control</span></div>
+              <div class="grid-cell"><span class="cell-mono">08 · Wrap-up and assignment</span></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 1: WHO ARE YOU, AND WHAT MAY YOU DO? (Slides 3–5)
+             =================================================================== -->
+        <section id="part-1" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 01</span>
+              <h2 class="part-title">Starting Simple: Who Are You, and What May You Do?</h2>
+            </div>
+            <span class="part-slides">SLIDES 03/37 – 05/37</span>
+          </div>
+
+          <!-- Slide 3/37 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Where We Are &amp; Today's Core IAM Question</h3>
+              <span class="slide-tag">SLIDE 03/37</span>
+            </div>
+            <ul class="clean-list">
+              <li>Under <span class="hl">shared responsibility</span>, the customer configures who can access its data and settings in every service model; the provider secures the platform and its own staff's access.</li>
+              <li><span class="hl">Least privilege</span>: only the access needed, only for as long as needed.</li>
+              <li>In the <strong>Capital One</strong> case, an over-privileged role turned one mistake into a major breach.</li>
+            </ul>
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">TODAY'S QUESTION</span>
+              Hundreds of people and programs need some access to the cloud account. <strong>How do we know who each one is, give each exactly what it needs, and take it back when it is no longer needed?</strong>
+            </div>
+          </article>
+
+          <!-- Slide 4/37 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Campus Card Comparison — The 4 Pillars of IAM</h3>
+              <span class="slide-tag">SLIDE 04/37</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>On Campus</th>
+                    <th>In IAM Terms</th>
+                    <th>Question</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>The card says who you are</td>
+                    <td><span class="hl">Identification</span></td>
+                    <td>Who do you claim to be?</td>
+                  </tr>
+                  <tr>
+                    <td>Your photo or PIN proves you are the card's owner</td>
+                    <td><span class="hl">Authentication</span></td>
+                    <td><strong>Can you prove it?</strong></td>
+                  </tr>
+                  <tr>
+                    <td>System decides which doors open (library yes, server room no)</td>
+                    <td><span class="hl">Authorization</span></td>
+                    <td><strong>What may you do?</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Every door records which card opened it, and when</td>
+                    <td><span class="hl">Accounting (auditing)</span></td>
+                    <td>What did you do?</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">KEY EXAM RULE</span>
+              <span class="hl">Authentication</span> asks “who are you?”; <span class="hl">authorization</span> asks “what may you do?”
+            </div>
+          </article>
+
+          <!-- Slide 5/37 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Why Identity Is the New Perimeter</h3>
+              <span class="slide-tag">SLIDE 05/37</span>
+            </div>
+            <ul class="clean-list">
+              <li>In an office, the network wall kept most people out.</li>
+              <li>In the cloud, the <span class="hl">management console</span> and <span class="hl">APIs</span> are on the internet — stolen credentials work from anywhere unless <span class="hl">MFA</span>, <span class="hl">conditional access</span>, or other controls stop them.</li>
+              <li>Proving “is this really our administrator?” protects more than any firewall.</li>
+            </ul>
+            <div class="monolith-box">
+              <span class="monolith-label">PATTERN FROM REAL INCIDENTS</span>
+              <p class="monolith-body">
+                Many cloud breaches involve no clever exploit at all: attackers simply sign in with <span class="hl">stolen credentials</span> and use whatever permissions those credentials hold.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 2: IDENTITIES — PEOPLE, GROUPS, ROLES, PROGRAMS (Slides 6–8)
+             =================================================================== -->
+        <section id="part-2" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 02</span>
+              <h2 class="part-title">Identities: People, Groups, Roles, and Programs</h2>
+            </div>
+            <span class="part-slides">SLIDES 06/37 – 08/37</span>
+          </div>
+
+          <!-- Slide 6/37 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Kinds of Identity</h3>
+              <span class="slide-tag">SLIDE 06/37</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Identity</th>
+                    <th style="width: 44%;">What It Is</th>
+                    <th style="width: 36%;">Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="hl">User</span></td>
+                    <td>One person, with their own sign-in</td>
+                    <td>Ayşe, a database administrator</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Group</span></td>
+                    <td>Collection of users used to grant permissions; not itself a sign-in</td>
+                    <td>“Database administrators”</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td><span class="hl">Role</span></td>
+                    <td><strong>AWS:</strong> identity assumed temporarily for <span class="hl">temporary credentials</span>. <strong>Azure &amp; GCP:</strong> named permission set assigned to a user, group, or program on a scope.</td>
+                    <td>AWS: “read reports bucket” assumed by app server; Azure: “Storage Blob Data Reader” on one storage account.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="hl">Workload identity</span></td>
+                    <td>An identity for a program, not a person</td>
+                    <td>The nightly backup job</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rule-banner">
+              <span class="rule-tag">BEST PRACTICE</span>
+              Grant through <span class="hl">groups</span> and <span class="hl">roles</span> rather than directly to individual users.
+            </div>
+          </article>
+
+          <!-- Slide 7/37: AWS Root User -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Protecting the AWS Account Root User</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 07/37</span>
+            </div>
+            <p class="plate-copy">
+              When an AWS account is created, its email address becomes the <span class="hl">root user</span> — it can do everything, including closing the account.
+            </p>
+            <div class="hairline-grid cols-5">
+              <div class="grid-cell">
+                <div class="cell-kicker">RULE 01</div>
+                <p class="cell-body">Protect with strongest MFA, ideally a <span class="hl">hardware security key</span>.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">RULE 02</div>
+                <p class="cell-body">Create separate administrator identities for daily work.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">RULE 03</div>
+                <p class="cell-body">Never create <span class="hl">access keys</span> for the root identity.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">RULE 04</div>
+                <p class="cell-body">Lock credentials away with a documented recovery process; use only for root-only tasks.</p>
+              </div>
+              <div class="grid-cell grid-cell-signal">
+                <div class="cell-kicker">RULE 05</div>
+                <p class="cell-body">Alert on every <span class="hl">root sign-in</span>.</p>
+              </div>
+            </div>
+            <div class="rule-banner">
+              <span class="rule-tag">ANALOGY</span>
+              Using root daily is like carrying the university master key in your pocket just to open your own office.
+            </div>
+          </article>
+
+          <!-- Slide 8/37: Cloud Resource Hierarchy -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Accounts as Boundaries (Cloud Resource Hierarchy)</h3>
+              <span class="slide-tag">SLIDE 08/37</span>
+            </div>
+
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="stack-shell">
+                  <div class="stack-title">AWS</div>
+                  <div class="stack-layer">Organization</div>
+                  <div class="stack-arrow">↓</div>
+                  <div class="stack-layer">Organizational Units</div>
+                  <div class="stack-arrow">↓</div>
+                  <div class="stack-layer stack-layer-signal">ACCOUNTS (Isolation &amp; Billing)</div>
+                  <div class="stack-arrow">↓</div>
+                  <div class="stack-layer">Resources</div>
+                </div>
+              </div>
+              <div class="grid-cell">
+                <div class="stack-shell">
+                  <div class="stack-title">Azure</div>
+                  <div class="stack-layer">(Entra ID) Management Groups</div>
+                  <div class="stack-arrow">↓</div>
+                  <div class="stack-layer stack-layer-signal">SUBSCRIPTIONS (Isolation &amp; Billing)</div>
+                  <div class="stack-arrow">↓</div>
+                  <div class="stack-layer">Resource Groups</div>
+                  <div class="stack-arrow">↓</div>
+                  <div class="stack-layer">Resources</div>
+                </div>
+              </div>
+              <div class="grid-cell">
+                <div class="stack-shell">
+                  <div class="stack-title">Google Cloud</div>
+                  <div class="stack-layer">Organization</div>
+                  <div class="stack-arrow">↓</div>
+                  <div class="stack-layer">Folders</div>
+                  <div class="stack-arrow">↓</div>
+                  <div class="stack-layer stack-layer-signal">PROJECTS (Isolation &amp; Billing)</div>
+                  <div class="stack-arrow">↓</div>
+                  <div class="stack-layer">Resources</div>
+                </div>
+              </div>
+            </div>
+
+            <ul class="clean-list">
+              <li>Separate <span class="hl">production and test</span> into separate accounts (caveat: cross-account trust or shared admins can still link them).</li>
+              <li>Set organization-wide rules once (e.g., region restrictions for <span class="hl">KVKK</span>).</li>
+              <li>Separate cost visibility per account (bills can still be consolidated).</li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 3: AUTHENTICATION — PROVING WHO YOU ARE (Slides 9–14)
+             =================================================================== -->
+        <section id="part-3" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 03</span>
+              <h2 class="part-title">Authentication: Proving Who You Are</h2>
+            </div>
+            <span class="part-slides">SLIDES 09/37 – 14/37</span>
+          </div>
+
+          <!-- Slide 9/37 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Three Kinds of Proof &amp; Multi-Factor Authentication (MFA)</h3>
+              <span class="slide-tag">SLIDE 09/37</span>
+            </div>
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">01 // KNOWLEDGE</div>
+                <div class="cell-title"><span class="hl">Something you know</span></div>
+                <p class="cell-body">A password or PIN.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">02 // POSSESSION</div>
+                <div class="cell-title"><span class="hl">Something you have</span></div>
+                <p class="cell-body">A phone or hardware security key.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">03 // INHERENCE</div>
+                <div class="cell-title"><span class="hl">Something you are</span></div>
+                <p class="cell-body">A fingerprint or face.</p>
+              </div>
+            </div>
+            <p class="plate-copy">
+              <span class="hl">Multi-factor authentication (MFA)</span> requires proof from two different categories so a stolen password alone is not enough.
+            </p>
+            <div class="split-2">
+              <div class="rule-banner rule-banner-strong">
+                <span class="rule-tag">EXAM TRAP</span>
+                A password + security question are <strong>NOT two factors</strong> (both are “something you know”).
+              </div>
+              <div class="rule-banner">
+                <span class="rule-tag">PLAN RECOVERY</span>
+                A lost phone must neither lock out an admin nor open a weak reset path.
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 10/37: NIST SP 800-63B-4 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Passwords: <span class="hl">NIST SP 800-63B-4</span> (Final July 2025)</h3>
+              <span class="slide-tag">SLIDE 10/37</span>
+            </div>
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">DO</div>
+                <ul class="clean-list">
+                  <li>Require <span class="hl">≥15 characters</span> if password-only (<span class="hl">≥8</span> with MFA).</li>
+                  <li>Allow <span class="hl">≥64 characters</span>, spaces included.</li>
+                  <li>Check new passwords against <span class="hl">leaked passwords</span>.</li>
+                  <li>Allow password managers.</li>
+                </ul>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">DO NOT</div>
+                <ul class="clean-list">
+                  <li>Force capitals, digits, and symbols mix.</li>
+                  <li>Force scheduled rotation (change only on evidence of compromise).</li>
+                  <li>Use password hints or security questions.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="rule-banner">
+              <span class="rule-tag">WHY?</span>
+              Forced complexity yields <span class="code-tok">Password1!</span>; forced rotation yields <span class="code-tok">Password2!</span> — both are guessed early.
+            </div>
+          </article>
+
+          <!-- Slide 11/37: Offline Guessing Math -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Length Beats Complexity (Offline Guessing Math)</h3>
+              <span class="slide-tag">SLIDE 11/37</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Password</th>
+                    <th>Possibilities</th>
+                    <th>Fast Hash (10^11/s)</th>
+                    <th>Slow Hash (10^5/s)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>8 lowercase letters</td>
+                    <td class="mono">26^8 ≈ 2.1 × 10^11</td>
+                    <td><span class="hl">2 seconds</span></td>
+                    <td>24 days</td>
+                  </tr>
+                  <tr>
+                    <td>8 of any 94 characters</td>
+                    <td class="mono">94^8 ≈ 6.1 × 10^15</td>
+                    <td><span class="hl">17 hours</span></td>
+                    <td>~1,900 years</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>12 lowercase letters</td>
+                    <td class="mono">26^12 ≈ 9.5 × 10^16</td>
+                    <td>11 days</td>
+                    <td><span class="hl">~30,000 years</span></td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>15 lowercase letters</td>
+                    <td class="mono">26^15 ≈ 1.7 × 10^21</td>
+                    <td><span class="hl">~530 years</span></td>
+                    <td><span class="hl">~530 million years</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="clean-list">
+              <li>12 random lowercase letters outlast 8 random complex characters (predictable phrases do not).</li>
+              <li>Slow hashing multiplies attacker work (~10^6× assumed ratio depending on settings and hardware).</li>
+              <li>Attackers try leaked lists and common patterns first — hence leaked-password checks.</li>
+            </ul>
+          </article>
+
+          <!-- Slide 12/37: Storing Passwords Correctly + SVG -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Storing Passwords Correctly</h3>
+              <span class="slide-tag">SLIDE 12/37</span>
+            </div>
+
+            <div class="diagram-frame">
+              <div class="diagram-caption">
+                <span>SLIDE 12 SCHEMATIC // SALTED SLOW PASSWORD HASHING</span>
+                <span>NEVER STORE PLAINTEXT OR PLAIN SHA-256</span>
+              </div>
+              <svg viewBox="0 0 760 104" class="diagram-svg" role="img" aria-label="Password hashing pipeline: User Password plus Random Salt into Slow Hash Function Argon2id bcrypt scrypt producing Stored Record">
+                <rect x="6" y="12" width="210" height="80" fill="var(--void)" stroke="var(--rule-strong)" stroke-width="1.4" />
+                <text x="111" y="42" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">User Password</text>
+                <text x="111" y="66" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--titanium)">+ Random Salt (unique)</text>
+
+                <line x1="216" y1="52" x2="262" y2="52" stroke="var(--signal)" stroke-width="1.8" />
+                <polygon points="262,47 272,52 262,57" fill="var(--signal)" />
+
+                <rect x="272" y="12" width="224" height="80" fill="var(--hull-elevated)" stroke="var(--signal)" stroke-width="1.6" />
+                <text x="384" y="42" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Slow Hash Function</text>
+                <text x="384" y="66" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--signal)">Argon2id / bcrypt / scrypt</text>
+
+                <line x1="496" y1="52" x2="542" y2="52" stroke="var(--ink)" stroke-width="1.6" />
+                <polygon points="542,47 552,52 542,57" fill="var(--ink)" />
+
+                <rect x="552" y="12" width="202" height="80" fill="var(--void)" stroke="var(--titanium)" stroke-width="1.4" />
+                <text x="653" y="42" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Stored Record</text>
+                <text x="653" y="66" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--titanium)">salt + alg + cost + hash</text>
+              </svg>
+            </div>
+
+            <ul class="clean-list">
+              <li>Never store plaintext passwords. <span class="hl">Salt</span> (unique random value per password) defeats precomputed tables and identical hashes.</li>
+              <li><span class="hl">Slow hash</span> (<span class="hl">Argon2id</span>, <span class="hl">bcrypt</span>, <span class="hl">scrypt</span>): at 10^5 guesses/s, 1B guesses still take only ~2.8 hours, so length still matters.</li>
+              <li>Plain <span class="hl">SHA-256</span> is wrong for passwords. Use vetted libraries or managed identity services.</li>
+            </ul>
+          </article>
+
+          <!-- Slide 13/37: Not All MFA Is Equal -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Not All MFA Is Equal</h3>
+              <span class="slide-tag">SLIDE 13/37</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Method</th><th>How It Works</th><th>Weakness</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>SMS code</td><td>Code sent by text message</td><td>SIM swap; phishable</td></tr>
+                  <tr><td>Authenticator app code</td><td>6-digit code rotating every 30s</td><td>Can be typed into a fake login page</td></tr>
+                  <tr><td>Push approval</td><td>“Is this you?” phone prompt</td><td>Push fatigue (dozens of prompts until user taps yes)</td></tr>
+                  <tr class="row-highlight"><td><span class="hl">Security key / passkey</span></td><td>Device cryptographically bound to real domain</td><td>Must be safeguarded and backed up</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">PHISHING-RESISTANT MFA</span>
+              Only security keys / passkeys are <span class="hl">phishing-resistant</span> — fake lookalike domains receive no cryptographic answer. Goal for administrators.
+            </div>
+          </article>
+
+          <!-- Slide 14/37: Provider MFA Mandates & Snowflake 2024 -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Provider MFA Mandates &amp; Case Study: Snowflake Customers (2024)</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 14/37</span>
+            </div>
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">AWS</div>
+                <p class="cell-body">MFA required for <strong>root users</strong> from 2024.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">AZURE</div>
+                <p class="cell-body">Portal sign-ins Oct 2024; CLI, PowerShell, IaC &amp; APIs Oct 1, 2025 (phased).</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">GOOGLE CLOUD</div>
+                <p class="cell-body">Phased enforcement during 2025.</p>
+              </div>
+            </div>
+            <div class="monolith-box">
+              <span class="monolith-label">CASE STUDY // SNOWFLAKE CUSTOMERS (2024)</span>
+              <p class="monolith-body">
+                Attackers used credentials stolen by infostealer <span class="hl">malware</span> (some from 2020) against customer accounts with <span class="hl">no MFA</span>. ~165 organizations notified; major data extortion. No breach of Snowflake's own platform — pure shared responsibility failure.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 4: AUTHORIZATION — PERMISSIONS AND POLICIES (Slides 15–20)
+             =================================================================== -->
+        <section id="part-4" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 04</span>
+              <h2 class="part-title">Authorization: Permissions and Policies</h2>
+            </div>
+            <span class="part-slides">SLIDES 15/37 – 20/37</span>
+          </div>
+
+          <!-- Slide 15/37 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">The 5 Parts of a Permission</h3>
+              <span class="slide-tag">SLIDE 15/37</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Part</th><th>Question</th><th>Example</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="hl">Effect</span></td><td>Allow or deny?</td><td>Allow</td></tr>
+                  <tr><td><span class="hl">Principal</span></td><td>Who?</td><td>Ayşe, through her “report-writers” group</td></tr>
+                  <tr><td><span class="hl">Action</span></td><td>Doing what?</td><td>Read files</td></tr>
+                  <tr><td><span class="hl">Resource</span></td><td>On what?</td><td>Only the <span class="code-tok">shop-reports</span> bucket</td></tr>
+                  <tr><td><span class="hl">Condition</span></td><td>Under which circumstances?</td><td>Only with MFA, only from the office network</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="plate-copy">A policy is a written set of such permissions; principal or condition may be implicit.</p>
+          </article>
+
+          <!-- Slide 16/37: AWS Policy JSON -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">A Policy, Written Down (AWS Identity-Based Policy JSON)</h3>
+              <span class="slide-tag">SLIDE 16/37</span>
+            </div>
+            <div class="split-7-5">
+              <div class="terminal-plate">
+                <div class="terminal-head"><span>AWS IAM POLICY JSON</span><span>IDENTITY-BASED</span></div>
+                <div class="terminal-body">
+<pre>{
+  <span class="json-key">"Version"</span>: <span class="json-str">"2012-10-17"</span>,
+  <span class="json-key">"Statement"</span>: [
+    {
+      <span class="json-key">"Effect"</span>: <span class="json-sig">"Allow"</span>,
+      <span class="json-key">"Action"</span>: <span class="json-str">"s3:GetObject"</span>,
+      <span class="json-key">"Resource"</span>: <span class="json-str">"arn:aws:s3:::shop-reports/*"</span>,
+      <span class="json-key">"Condition"</span>: {
+        <span class="json-key">"Bool"</span>: {<span class="json-key">"aws:MultiFactorAuthPresent"</span>: <span class="json-sig">"true"</span>}
+      }
+    }
+  ]
+}</pre>
+                </div>
+              </div>
+
+              <div class="hairline-grid" style="grid-template-columns: 1fr;">
+                <div class="grid-cell"><div class="cell-kicker">EFFECT</div><p class="cell-body">Allow or deny.</p></div>
+                <div class="grid-cell"><div class="cell-kicker">ACTION</div><p class="cell-body">Read an object (not list the bucket).</p></div>
+                <div class="grid-cell"><div class="cell-kicker">RESOURCE</div><p class="cell-body">Any object in <span class="code-tok">shop-reports</span>.</p></div>
+                <div class="grid-cell"><div class="cell-kicker">CONDITION</div><p class="cell-body">Only if request carries MFA context.</p></div>
+                <div class="grid-cell grid-cell-hull"><div class="cell-kicker">PRINCIPAL (IMPLICIT)</div><p class="cell-body">The identity this policy attaches to.</p></div>
+              </div>
+            </div>
+            <div class="rule-banner">
+              <span class="rule-tag">NOTE</span>
+              Objects encrypted with <span class="hl">KMS</span> also require KMS decrypt permission; Azure/GCP express this as <span class="hl">role assignments</span> on a scope.
+            </div>
+          </article>
+
+          <!-- Slides 17/37 & 18/37 -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Policy Evaluation Logic (AWS-Style)</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 17/37</span>
+            </div>
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 01</div>
+                <div class="cell-title">Start from “no”</div>
+                <p class="cell-body">Nothing is allowed unless a policy allows it — <span class="hl">implicit deny</span>.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">STEP 02</div>
+                <div class="cell-title">Look for an allow</div>
+                <p class="cell-body">If an applicable policy has <span class="hl">allow</span>, it may proceed…</p>
+              </div>
+              <div class="grid-cell grid-cell-signal">
+                <div class="cell-kicker">STEP 03</div>
+                <div class="cell-title">…unless explicitly denied</div>
+                <p class="cell-body">An applicable <span class="hl">explicit deny</span> always wins over any allow.</p>
+              </div>
+            </div>
+            <p class="plate-copy">
+              Full evaluation includes organization guardrails, permissions boundaries, session policies, resource policies, and cross-account rules — an allow must pass every limiting layer. An org guardrail (“never delete audit logs”) cannot be overridden even by account admins.
+            </p>
+          </article>
+
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title"><span class="hl">RBAC</span> vs. <span class="hl">ABAC</span></h3>
+                <span class="slide-tag">SLIDE 18/37</span>
+              </div>
+              <div class="hairline-grid cols-2">
+                <div class="grid-cell">
+                  <div class="cell-kicker">JOB ROLES</div>
+                  <div class="cell-title">RBAC</div>
+                  <p class="cell-body">Simple to review, but roles multiply as exceptions pile up.</p>
+                </div>
+                <div class="grid-cell grid-cell-hull">
+                  <div class="cell-kicker">ATTRIBUTES / TAGS</div>
+                  <div class="cell-title">ABAC</div>
+                  <p class="cell-body">Tags like <span class="code-tok">project=shop</span>; one rule covers hundreds of cases, only as reliable as tags.</p>
+                </div>
+              </div>
+              <div class="rule-banner rule-banner-strong" style="margin-top: auto;">
+                <span class="rule-tag">EXAM WARNING</span>
+                If tag editing is not restricted, ABAC can be bypassed by <span class="hl">re-tagging</span>.
+              </div>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Least Privilege in Practice</h3>
+                <span class="slide-tag">SLIDE 19/37</span>
+              </div>
+              <ol class="num-list">
+                <li><span class="num-idx">01</span><span>Start with the minimum (broad “read only” still exposes sensitive data).</span></li>
+                <li><span class="num-idx">02</span><span>Add permissions one at a time when real tasks fail.</span></li>
+                <li><span class="num-idx">03</span><span>Use <span class="hl">access analysis</span> reports for unused permissions (e.g., 90 days).</span></li>
+                <li><span class="num-idx">04</span><span>Review with owner before removing (seasonal/emergency jobs).</span></li>
+              </ol>
+              <p class="cell-mono">INCIDENT SHORTCUT: “GIVE IT ADMIN NOW, FIX IT LATER” — LATER RARELY COMES.</p>
+            </article>
+          </div>
+
+          <!-- Slide 20/37: Worked Exercise Mehmet's Policies -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Worked Exercise: Mehmet's Policies (P1, P2, P3)</h3>
+              <span class="slide-tag">SLIDE 20/37</span>
+            </div>
+            <div class="rule-banner">
+              <strong>P1:</strong> allow read in <span class="code-tok">shop-reports</span> &nbsp;|&nbsp;
+              <strong>P2:</strong> allow read &amp; delete in <strong>every bucket</strong> &nbsp;|&nbsp;
+              <strong>P3 (org):</strong> explicit deny delete in <span class="code-tok">audit-logs</span>.
+            </div>
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">Q1 · READ shop-reports</div>
+                <p class="cell-body"><span class="hl">YES</span> — P1 or P2 allows it.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">Q2 · DELETE shop-reports</div>
+                <p class="cell-body"><span class="hl">YES</span> — P2 allows delete everywhere (over-broad).</p>
+              </div>
+              <div class="grid-cell grid-cell-signal">
+                <div class="cell-kicker">Q3 · DELETE audit-logs</div>
+                <p class="cell-body"><span class="hl">NO</span> — <span class="hl">explicit deny</span> in P3 beats P2.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">Q4 · START NEW VM</div>
+                <p class="cell-body"><span class="hl">NO</span> — <span class="hl">implicit deny</span> (nothing allows it).</p>
+              </div>
+            </div>
+            <div class="rule-banner">
+              <span class="rule-tag">FOLLOW-UP</span>
+              <strong>P2</strong> violates <span class="hl">least privilege</span> and should be removed.
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 5: IDENTITIES FOR MACHINES AND PROGRAMS (Slides 21–24)
+             =================================================================== -->
+        <section id="part-5" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 05</span>
+              <h2 class="part-title">Identities for Machines and Programs</h2>
+            </div>
+            <span class="part-slides">SLIDES 21/37 – 24/37</span>
+          </div>
+
+          <!-- Slide 21/37 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Programs Need Identities Too</h3>
+              <span class="slide-tag">SLIDE 21/37</span>
+            </div>
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">WRONG // STORED ACCESS KEY</div>
+                <p class="cell-body">Long-lived key in a file; copied into images, backups, and Git; rarely deleted.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">RIGHT // WORKLOAD IDENTITY</div>
+                <p class="cell-body">Temporary credentials refreshed by SDK, auto-expire in hours (still keep least-privilege).</p>
+              </div>
+            </div>
+            <p class="cell-mono">AWS <span class="hl">IAM roles for EC2</span> (instance profiles) · <span class="hl">Azure managed identities</span> · <span class="hl">Google service accounts</span></p>
+          </article>
+
+          <!-- Slide 22/37: Metadata Service -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">The Metadata Service: Convenient, and a Target (AWS EC2)</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 22/37</span>
+            </div>
+            <p class="plate-copy">
+              Each cloud VM can reach a link-local <span class="hl">metadata service</span> that hands out settings and temporary role credentials.
+            </p>
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">CAPITAL ONE ATTACK // <span class="hl">SSRF</span></div>
+                <p class="cell-body">Attacker forced the WAF server to query the metadata service and return temporary role credentials.</p>
+              </div>
+              <div class="grid-cell grid-cell-signal">
+                <div class="cell-kicker">DEFENSE // REQUIRE <span class="hl">IMDSv2</span></div>
+                <p class="cell-body">Requires a session token obtained via a <span class="code-tok">PUT</span> request first — blocks many SSRF paths (not full RCE). Disable metadata where unused.</p>
+              </div>
+            </div>
+            <div class="rule-banner">
+              <span class="rule-tag">TWO LESSONS</span>
+              A role is safer than a static key, but it is still a credential and must follow <span class="hl">least privilege</span>.
+            </div>
+          </article>
+
+          <!-- Slide 23/37: Workload Identity Federation SVG -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Deploying Without Stored Keys: <span class="hl">Workload Identity Federation</span></h3>
+              <span class="slide-tag">SLIDE 23/37</span>
+            </div>
+
+            <div class="diagram-frame">
+              <div class="diagram-caption">
+                <span>SLIDE 23 SCHEMATIC // OIDC PIPELINE FEDERATION</span>
+                <span>ZERO STATIC KEYS IN CI/CD</span>
+              </div>
+              <svg viewBox="0 0 780 112" class="diagram-svg" role="img" aria-label="CI/CD Pipeline sends short-lived signed OIDC token to Cloud Trust Rule which returns Temporary Credentials">
+                <rect x="6" y="14" width="196" height="84" fill="var(--void)" stroke="var(--rule-strong)" stroke-width="1.4" />
+                <text x="104" y="46" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">CI/CD Pipeline</text>
+                <text x="104" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--titanium)">(GitHub Actions)</text>
+
+                <line x1="202" y1="56" x2="274" y2="56" stroke="var(--signal)" stroke-width="1.8" />
+                <polygon points="274,51 284,56 274,61" fill="var(--signal)" />
+                <text x="242" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="var(--signal)">1. OIDC TOKEN</text>
+
+                <rect x="284" y="14" width="222" height="84" fill="var(--hull-elevated)" stroke="var(--signal)" stroke-width="1.6" />
+                <text x="395" y="40" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Cloud Trust Rule</text>
+                <text x="395" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="var(--titanium)">Checks issuer, audience,</text>
+                <text x="395" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="var(--titanium)">claims (repo + main)</text>
+
+                <line x1="506" y1="56" x2="568" y2="56" stroke="var(--ink)" stroke-width="1.6" />
+                <polygon points="568,51 578,56 568,61" fill="var(--ink)" />
+                <text x="541" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="var(--ink)">2. RETURNS</text>
+
+                <rect x="578" y="14" width="196" height="84" fill="var(--void)" stroke="var(--titanium)" stroke-width="1.4" />
+                <text x="676" y="46" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Temp Credentials</text>
+                <text x="676" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--titanium)">Specific role · No key</text>
+              </svg>
+            </div>
+
+            <ul class="clean-list">
+              <li>No long-lived cloud access key needs to be stored in the pipeline.</li>
+              <li>Trust rule verifies <strong>issuer, audience, and claims</strong> (e.g., one repo + <span class="code-tok">main</span> branch); branch limits require controlling workflow edits and branch protection.</li>
+              <li>Built on <span class="hl">OpenID Connect</span>.</li>
+            </ul>
+          </article>
+
+          <!-- Slide 24/37: Access Keys -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">If You Must Use Access Keys</h3>
+              <span class="slide-tag">SLIDE 24/37</span>
+            </div>
+            <ul class="clean-list">
+              <li>One key per person or program — never share keys; enforce least privilege.</li>
+              <li>Store in a <span class="hl">secrets manager</span>, never in code.</li>
+              <li><span class="hl">Rotate with overlap</span>: create new → switch → test → disable old; prune unused keys (e.g., 90 days).</li>
+              <li>Alert on usage from unusual origins.</li>
+            </ul>
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">IF A KEY LEAKS</span>
+              <span class="hl">Deactivate first</span>, inspect the <span class="hl">audit log</span>, and remove anything created (new users, keys, sessions).
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 6: FEDERATION AND SINGLE SIGN-ON (Slides 25–28)
+             =================================================================== -->
+        <section id="part-6" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 06</span>
+              <h2 class="part-title">Federation and Single Sign-On</h2>
+            </div>
+            <span class="part-slides">SLIDES 25/37 – 28/37</span>
+          </div>
+
+          <!-- Slide 25/37 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">One Identity, Many Systems: IdP, Federation, and SSO</h3>
+              <span class="slide-tag">SLIDE 25/37</span>
+            </div>
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">DIRECTORY</div>
+                <div class="cell-title"><span class="hl">Identity provider (IdP)</span></div>
+                <p class="cell-body">Central directory (Entra ID, Google Workspace, Okta).</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">TRUST</div>
+                <div class="cell-title"><span class="hl">Federation</span></div>
+                <p class="cell-body">Apps trust the IdP instead of keeping separate user/password lists.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">EXPERIENCE</div>
+                <div class="cell-title"><span class="hl">Single sign-on (SSO)</span></div>
+                <p class="cell-body">Sign in once with MFA; each app still handles its own authorization.</p>
+              </div>
+            </div>
+            <ul class="clean-list">
+              <li>Single place to enforce MFA &amp; password rules, and halt new sign-ins (open sessions still last until expiry/revocation).</li>
+              <li>Fewer passwords → fewer reused passwords.</li>
+            </ul>
+          </article>
+
+          <!-- Slide 26/37: 6-Step Federated Sign-In Sequence Diagram SVG -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">How a Federated Sign-In Works (6-Step Sequence)</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 26/37</span>
+            </div>
+
+            <div class="diagram-frame">
+              <div class="diagram-caption">
+                <span>SLIDE 26 SEQUENCE DIAGRAM // FEDERATED SIGN-IN</span>
+                <span>APPLICATION NEVER SEES THE PASSWORD</span>
+              </div>
+              <svg viewBox="0 0 780 250" class="diagram-svg" role="img" aria-label="6-step federated sign-in sequence between User Browser, Cloud Console, and Identity Provider">
+                <!-- Actors -->
+                <rect x="20" y="8" width="180" height="34" fill="var(--void)" stroke="var(--ink)" stroke-width="1.4" />
+                <text x="110" y="29" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ink)">USER'S BROWSER</text>
+
+                <rect x="300" y="8" width="180" height="34" fill="var(--void)" stroke="var(--titanium)" stroke-width="1.4" />
+                <text x="390" y="29" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--titanium)">CLOUD CONSOLE / APP</text>
+
+                <rect x="580" y="8" width="180" height="34" fill="var(--hull-elevated)" stroke="var(--signal)" stroke-width="1.6" />
+                <text x="670" y="29" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--signal)">IDENTITY PROVIDER (IdP)</text>
+
+                <!-- Lifelines -->
+                <line x1="110" y1="42" x2="110" y2="242" stroke="var(--rule-strong)" stroke-width="1.2" />
+                <line x1="390" y1="42" x2="390" y2="242" stroke="var(--rule-strong)" stroke-width="1.2" />
+                <line x1="670" y1="42" x2="670" y2="242" stroke="var(--rule-strong)" stroke-width="1.2" />
+
+                <!-- Step 1 -->
+                <line x1="110" y1="68" x2="382" y2="68" stroke="var(--ink)" stroke-width="1.5" />
+                <polygon points="382,64 390,68 382,72" fill="var(--ink)" />
+                <text x="250" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink)">1. Open console</text>
+
+                <!-- Step 2 -->
+                <line x1="390" y1="100" x2="118" y2="100" stroke="var(--titanium)" stroke-width="1.5" stroke-dasharray="4 3" />
+                <polygon points="118,96 110,100 118,104" fill="var(--titanium)" />
+                <text x="250" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--titanium)">2. Redirect: sign in at IdP</text>
+
+                <!-- Step 3 -->
+                <line x1="110" y1="134" x2="662" y2="134" stroke="var(--signal)" stroke-width="1.8" />
+                <polygon points="662,130 670,134 662,138" fill="var(--signal)" />
+                <text x="390" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--signal)">3. Password + MFA (only IdP sees them)</text>
+
+                <!-- Step 4 -->
+                <line x1="670" y1="168" x2="118" y2="168" stroke="var(--titanium)" stroke-width="1.6" />
+                <polygon points="118,164 110,168 118,172" fill="var(--titanium)" />
+                <text x="390" y="162" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink)">4. Signed short-lived token (“Ayşe”)</text>
+
+                <!-- Step 5 -->
+                <line x1="110" y1="202" x2="382" y2="202" stroke="var(--ink)" stroke-width="1.6" />
+                <polygon points="382,198 390,202 382,206" fill="var(--ink)" />
+                <text x="250" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink)">5. Present token</text>
+
+                <!-- Step 6 -->
+                <rect x="404" y="194" width="356" height="42" fill="var(--void)" stroke="var(--signal)" stroke-width="1.4" />
+                <text x="582" y="212" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="var(--signal)">6. VERIFY TOKEN &amp; AUTHORIZE</text>
+                <text x="582" y="228" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="var(--ink-secondary)">signature · issuer · audience · expiry → permissions</text>
+              </svg>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">VALIDATION</span>
+              Application never sees the password — validates <span class="hl">signature, issuer, audience, expiry</span>, then applies its own authorization.
+            </div>
+          </article>
+
+          <!-- Slides 27/37 & 28/37 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Federation Standards: SAML 2.0, OIDC, OAuth 2.0, SCIM</h3>
+              <span class="slide-tag">SLIDE 27/37</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Standard</th><th>Answers</th><th>Typical Use</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="hl">SAML 2.0</span></td><td>Who is this user? (authentication)</td><td>Enterprise SSO to business apps &amp; cloud consoles (XML-based).</td></tr>
+                  <tr><td><span class="hl">OpenID Connect (OIDC)</span></td><td>Who is this user? (authentication)</td><td>“Sign in with Google/Microsoft”; web/mobile apps; CI/CD pipelines.</td></tr>
+                  <tr><td><span class="hl">OAuth 2.0</span></td><td>What may this app do? (authorization)</td><td>“Allow app to read calendar”; service-to-service access.</td></tr>
+                  <tr><td><span class="hl">SCIM</span></td><td>Keep user lists in step</td><td>Provision/update/remove accounts &amp; groups (does not sign anyone in).</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cell-mono">NOTE: OIDC IS BUILT ON TOP OF OAUTH 2.0.</p>
+          </article>
+
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Joiners, Movers, Leavers &amp; Privilege Creep</h3>
+              <span class="slide-tag">SLIDE 28/37</span>
+            </div>
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">01 // JOINER</div>
+                <p class="cell-body">Receives role-based access on day one — never copy a colleague's access.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">02 // MOVER</div>
+                <p class="cell-body">Add new team access <strong>AND remove old access</strong>.</p>
+              </div>
+              <div class="grid-cell grid-cell-signal">
+                <div class="cell-kicker">03 // LEAVER</div>
+                <p class="cell-body">Verified sequence: disable sign-in, revoke sessions/tokens, remove grants/keys, remove local/app accounts, rotate shared secrets, confirm.</p>
+              </div>
+            </div>
+            <div class="monolith-box">
+              <span class="monolith-label"><span class="hl">PRIVILEGE CREEP</span></span>
+              <p class="monolith-body">
+                Movers get new access and keep old access — after 5 team changes, one person can do almost everything. <span class="hl">SCIM</span> automates much of this; still verify systems SCIM does not reach.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 7: GOVERNANCE — KEEPING ACCESS UNDER CONTROL (Slides 29–32)
+             =================================================================== -->
+        <section id="part-7" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 07</span>
+              <h2 class="part-title">Governance: Keeping Access Under Control</h2>
+            </div>
+            <span class="part-slides">SLIDES 29/37 – 32/37</span>
+          </div>
+
+          <!-- Slide 29/37 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Privileged Access</h3>
+              <span class="slide-tag">SLIDE 29/37</span>
+            </div>
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">TEMPORARY ADMIN</div>
+                <div class="cell-title"><span class="hl">Just-in-time access</span></div>
+                <p class="cell-body">Request admin for a task via MFA + approval; auto-expires in hours; every activation logged (e.g., Microsoft Entra PIM).</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">DUAL CONTROL</div>
+                <div class="cell-title"><span class="hl">Separation of duties</span></div>
+                <p class="cell-body">No single person can both create and approve a payment or production release.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">EMERGENCY</div>
+                <div class="cell-title"><span class="hl">Break-glass account</span></div>
+                <p class="cell-body">Emergency admin independent of normal IdP/MFA, regularly tested, alerts on every use.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slides 30/37 & 31/37 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title"><span class="hl">Conditional Access</span></h3>
+                <span class="slide-tag">SLIDE 30/37</span>
+              </div>
+              <div class="hairline-grid cols-3">
+                <div class="grid-cell"><div class="cell-kicker">WHERE</div><p class="cell-body">Expected country, office, or VPN.</p></div>
+                <div class="grid-cell"><div class="cell-kicker">DEVICE</div><p class="cell-body">Managed, updated company laptop.</p></div>
+                <div class="grid-cell"><div class="cell-kicker">RISK</div><p class="cell-body">Impossible travel, known-bad IP.</p></div>
+              </div>
+              <div class="rule-banner" style="margin-top: auto;">
+                <span class="rule-tag">ZERO TRUST IN PRACTICE</span>
+                Allow, require extra proof, or block — risk signals are not absolute proof (VPNs confuse location).
+              </div>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Review, Record, Repeat</h3>
+                <span class="slide-tag">SLIDE 31/37</span>
+              </div>
+              <ul class="clean-list">
+                <li><span class="hl">Access reviews</span>: quarterly manager confirmation; unconfirmed access removed.</li>
+                <li><span class="hl">Accounting</span>: audit log; shared “admin” login destroys attribution.</li>
+                <li><span class="hl">Alerts</span>: root sign-in, new admin, MFA removed, permission changes, break-glass use, <span class="code-tok">*</span> policy.</li>
+              </ul>
+              <p class="cell-mono" style="margin-top: auto;"><span class="hl">KVKK</span> &amp; <span class="hl">GDPR</span> REQUIRE PROVING WHO CAN ACCESS PERSONAL DATA.</p>
+            </article>
+          </div>
+
+          <!-- Slide 32/37: Worked Exercise (5 Scenarios) -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Worked Exercise: Name the IAM Problem &amp; Fix (5 Scenarios)</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 32/37</span>
+            </div>
+            <ol class="num-list">
+              <li><span class="num-idx">01</span><span><strong>5 devs share one admin login:</strong> <span class="hl">no accountability</span> &amp; single leak exposes all → individual identities in a group + MFA.</span></li>
+              <li><span class="num-idx">02</span><span><strong>Staff left 6 months ago can still sign in:</strong> missing <span class="hl">leaver process</span> → disable, revoke sessions/keys, remove local accounts, verify, automate with SSO + SCIM.</span></li>
+              <li><span class="num-idx">03</span><span><strong>Backup script uses access key in file:</strong> <span class="hl">long-lived key</span> → attach a <span class="hl">role</span> to the machine.</span></li>
+              <li><span class="num-idx">04</span><span><strong>Root account used daily without MFA:</strong> <span class="hl">root misuse</span> → strong MFA, separate admin identities, lock root away.</span></li>
+              <li><span class="num-idx">05</span><span><strong>Tester still deletes prod DBs after 3 team moves:</strong> <span class="hl">privilege creep</span> → access reviews + removal on every move.</span></li>
+            </ol>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 8: WRAP-UP, MASTER GLOSSARY, SUMMARY & TASKS (Slides 33–37)
+             =================================================================== -->
+        <section id="part-8" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 08</span>
+              <h2 class="part-title">Wrap-Up, Master Glossary, Summary &amp; Assignment</h2>
+            </div>
+            <span class="part-slides">SLIDES 33/37 – 37/37</span>
+          </div>
+
+          <!-- Slides 33/37 & 34/37: Complete 18-Term Revision Glossary -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Words from the IAM Topic (18-Term Revision Glossary)</h3>
+              <div class="tag-group">
+                <span class="slide-tag">SLIDE 33/37</span>
+                <span class="slide-tag">SLIDE 34/37</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th style="width: 34%;">Term</th><th>One-Line Meaning</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="hl">Authentication / authorization</span></td><td>Who are you? / What may you do? (Accounting: recording it.)</td></tr>
+                  <tr><td><span class="hl">User / group / workload identity</span></td><td>A person / users grouped to grant permissions / a program's identity.</td></tr>
+                  <tr><td><span class="hl">Role</span></td><td>AWS: identity assumed for temporary credentials. Azure, GCP: permission set assigned on a scope.</td></tr>
+                  <tr><td><span class="hl">AWS root user</span></td><td>All-powerful first identity of an AWS account; locked away.</td></tr>
+                  <tr><td><span class="hl">MFA</span></td><td>Proof from two different kinds: know, have, are.</td></tr>
+                  <tr><td><span class="hl">Phishing-resistant MFA</span></td><td>Security keys and passkeys cryptographically bound to the real website.</td></tr>
+                  <tr><td><span class="hl">Salt / slow hash</span></td><td>Random value per password / hash designed to be computationally expensive.</td></tr>
+                  <tr><td><span class="hl">Policy parts</span></td><td>Effect, principal, action, resource, condition.</td></tr>
+                  <tr><td><span class="hl">Implicit / explicit deny</span></td><td>No by default / a no that beats every yes.</td></tr>
+                  <tr><td><span class="hl">RBAC / ABAC</span></td><td>Permissions by job role / by attributes (often tags) of users, resources, context.</td></tr>
+                  <tr><td><span class="hl">Metadata service</span></td><td>Link-local address on a cloud machine that hands out its role credentials.</td></tr>
+                  <tr><td><span class="hl">Workload identity federation</span></td><td>Pipelines prove identity with short-lived tokens, not stored keys.</td></tr>
+                  <tr><td><span class="hl">IdP / federation / SSO</span></td><td>The directory / trusting it / signing in once (apps still authorize).</td></tr>
+                  <tr><td><span class="hl">SAML / OIDC / OAuth 2.0 / SCIM</span></td><td>Sign-in / sign-in built on OAuth / delegated access / account provisioning.</td></tr>
+                  <tr><td><span class="hl">Joiner / mover / leaver</span></td><td>Access at start / change / end of a job.</td></tr>
+                  <tr><td><span class="hl">Privilege creep</span></td><td>Access that piles up over time across role changes.</td></tr>
+                  <tr><td><span class="hl">Just-in-time / break-glass</span></td><td>Temporary admin rights / tested emergency account outside normal IdP.</td></tr>
+                  <tr><td><span class="hl">Conditional access</span></td><td>Allow, require extra proof, or block by location, device, and risk.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Slide 35/37: 8-Point Summary -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">8-Point Lecture Summary</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 35/37</span>
+            </div>
+            <ol class="num-list">
+              <li><span class="num-idx">01</span><span><span class="hl">Authentication</span> is who you are; <span class="hl">authorization</span> is what you may do.</span></li>
+              <li><span class="num-idx">02</span><span>Grant through <span class="hl">groups</span> and <span class="hl">roles</span>; lock the <span class="hl">root identity</span> away.</span></li>
+              <li><span class="num-idx">03</span><span>Passwords: length, leak checks, slow salted hashes — not forced complexity or rotation.</span></li>
+              <li><span class="num-idx">04</span><span><span class="hl">MFA</span> everywhere; <span class="hl">phishing-resistant</span> keys for administrators.</span></li>
+              <li><span class="num-idx">05</span><span>Policies start from no; <span class="hl">explicit deny</span> beats every allow; every limiting layer must agree.</span></li>
+              <li><span class="num-idx">06</span><span>Programs use roles and <span class="hl">temporary credentials</span>, not stored keys.</span></li>
+              <li><span class="num-idx">07</span><span><span class="hl">Federation</span> and <span class="hl">SSO</span> centralize sign-in; leavers still need sessions and keys revoked.</span></li>
+              <li><span class="num-idx">08</span><span>Review access regularly: <span class="hl">privilege creep</span> is the default if you do not.</span></li>
+            </ol>
+          </article>
+
+          <!-- Slides 36/37 & 37/37 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">What to Do Next (4 Paper Tasks)</h3>
+                <span class="slide-tag">SLIDE 36/37</span>
+              </div>
+              <p class="plate-copy"><strong>Reading:</strong> Module 7 in full + self-checks. Preview Module 8, <em>Cloud Storage</em>.</p>
+              <ol class="num-list">
+                <li><span class="num-idx">T1</span><span>List the online shop's identities: at least 3 groups of people and 3 programs.</span></li>
+                <li><span class="num-idx">T2</span><span>Write one policy per identity (effect, principal, action, resource, condition).</span></li>
+                <li><span class="num-idx">T3</span><span>Specify which identities use temporary credentials; justify any stored-key exception and its controls.</span></li>
+                <li><span class="num-idx">T4</span><span>Write the complete developer leaver sequence (sessions, keys, and accounts outside the IdP).</span></li>
+              </ol>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">References &amp; Study Legend</h3>
+                <span class="slide-tag">SLIDE 37/37</span>
+              </div>
+              <ul class="clean-list" style="font-size: 0.78rem;">
+                <li>West, J. (2023). <em>CompTIA Cloud+ Guide to Cloud Computing</em>, 2nd ed. Cengage, Module 7.</li>
+                <li>NIST (July 2025). <em>Digital Identity Guidelines</em>. SP 800-63B-4.</li>
+                <li>M'Raihi, D. et al. (2011). <em>TOTP</em>. RFC 6238.</li>
+                <li>Hardt, D. (2012). <em>OAuth 2.0 Authorization Framework</em>. RFC 6749.</li>
+                <li>OpenID Foundation (2014). <em>OpenID Connect Core 1.0</em>.</li>
+                <li>FIDO Alliance &amp; W3C. <em>Web Authentication (WebAuthn)</em>.</li>
+                <li>Mandiant (2024). <em>UNC5537 Targets Snowflake Customer Instances</em>.</li>
+                <li>AWS IAM User Guide (“Policy evaluation logic”); Microsoft Mandatory MFA &amp; ARM overview.</li>
+                <li>CompTIA. <em>Cloud+ (CV0-004) Exam Objectives</em>.</li>
+              </ul>
+              <div class="rule-banner" style="margin-top: auto;">
+                <span class="rule-tag">HIGHLIGHT SYSTEM</span>
+                Core exam keywords are marked in borderless yellow (<span class="hl">Exam Keyword</span>). Toggle ON/OFF in the left menu or press <strong>[H]</strong>; switch Night/Day with <strong>[T]</strong>.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Colophon Footer -->
+        <footer class="page-colophon">
+          <span>SEN421 · IDENTITY &amp; ACCESS MANAGEMENT · MODULE 07 (SLIDES 01–37)</span>
+          <div class="colophon-links">
+            <a href="6.html">← M6</a>
+            <a href="../index.html">PORTAL</a>
+            <a href="8.html">M8 →</a>
+            <a href="https://imd64.github.io/">RETURN TO NEXUS HUB ↗</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const root = document.documentElement;
+      const body = document.body;
+
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeState = document.getElementById("theme-state");
+      const hlToggle = document.getElementById("hl-toggle");
+      const hlState = document.getElementById("hl-state");
+      const railToggle = document.getElementById("rail-toggle");
+      const railCloseMobile = document.getElementById("rail-close-mobile");
+      const railBackdrop = document.getElementById("rail-backdrop");
+      const progressBar = document.getElementById("progress-bar");
+      const topbarPct = document.getElementById("topbar-pct");
+      const railProgress = document.getElementById("rail-progress");
+
+      const tabOutline = document.getElementById("tab-btn-outline");
+      const tabModules = document.getElementById("tab-btn-modules");
+      const panelOutline = document.getElementById("panel-outline");
+      const panelModules = document.getElementById("panel-modules");
+
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const sections = tocLinks
+        .map((link) => document.getElementById(link.dataset.section))
+        .filter(Boolean);
+
+      /* 1. Theme Persistence (nexus-theme) */
+      function getInitialTheme() {
+        try {
+          const saved = localStorage.getItem("nexus-theme");
+          if (saved === "light" || saved === "dark") return saved;
+        } catch (_) {}
+        return "dark";
+      }
+
+      function applyTheme(theme, persist) {
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          if (themeState) themeState.textContent = "DAY";
+        } else {
+          root.removeAttribute("data-theme");
+          if (themeState) themeState.textContent = "NIGHT";
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("nexus-theme", theme);
+          } catch (_) {}
+        }
+      }
+
+      function toggleTheme() {
+        const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+        applyTheme(current === "dark" ? "light" : "dark", true);
+      }
+
+      applyTheme(getInitialTheme(), false);
+      themeToggle?.addEventListener("click", toggleTheme);
+
+      /* 2. Yellow Keyword Highlight Toggle (nexus-highlights) */
+      function applyHighlights(enabled, persist) {
+        root.classList.toggle("hl-off", !enabled);
+        if (hlToggle) hlToggle.setAttribute("aria-pressed", String(enabled));
+        if (hlState) hlState.textContent = enabled ? "ON" : "OFF";
+        if (persist) {
+          try {
+            localStorage.setItem("nexus-highlights", enabled ? "on" : "off");
+          } catch (_) {}
+        }
+      }
+
+      const savedHL = (() => {
+        try {
+          return localStorage.getItem("nexus-highlights");
+        } catch (_) {
+          return null;
+        }
+      })();
+      applyHighlights(savedHL !== "off", false);
+
+      function toggleHighlights() {
+        applyHighlights(root.classList.contains("hl-off"), true);
+      }
+
+      hlToggle?.addEventListener("click", toggleHighlights);
+
+      /* 3. Cross-Tab Real-Time Sync */
+      window.addEventListener("storage", (event) => {
+        if (event.key === "nexus-theme") {
+          applyTheme(event.newValue === "light" ? "light" : "dark", false);
+        } else if (event.key === "nexus-highlights") {
+          applyHighlights(event.newValue !== "off", false);
+        }
+      });
+
+      /* 4. Rail Tabs */
+      function switchTab(which) {
+        const showOutline = which === "outline";
+        tabOutline?.classList.toggle("is-active", showOutline);
+        tabModules?.classList.toggle("is-active", !showOutline);
+        tabOutline?.setAttribute("aria-selected", String(showOutline));
+        tabModules?.setAttribute("aria-selected", String(!showOutline));
+        panelOutline?.classList.toggle("is-hidden", !showOutline);
+        panelModules?.classList.toggle("is-hidden", showOutline);
+      }
+
+      tabOutline?.addEventListener("click", () => switchTab("outline"));
+      tabModules?.addEventListener("click", () => switchTab("modules"));
+
+      /* 5. Left Instrument Rail Collapse (Desktop) & Drawer (Mobile) */
+      function isMobileViewport() {
+        return window.innerWidth <= 1080;
+      }
+
+      function closeMobileRail() {
+        body.classList.remove("rail-open-mobile");
+        railToggle?.setAttribute("aria-expanded", "false");
+      }
+
+      try {
+        if (!isMobileViewport() && localStorage.getItem("nexus-rail-collapsed") === "true") {
+          body.classList.add("rail-collapsed");
+          railToggle?.setAttribute("aria-expanded", "false");
+        }
+      } catch (_) {}
+
+      function toggleRail() {
+        if (isMobileViewport()) {
+          const opening = !body.classList.contains("rail-open-mobile");
+          body.classList.toggle("rail-open-mobile", opening);
+          railToggle?.setAttribute("aria-expanded", String(opening));
+        } else {
+          const collapsing = !body.classList.contains("rail-collapsed");
+          body.classList.toggle("rail-collapsed", collapsing);
+          railToggle?.setAttribute("aria-expanded", String(!collapsing));
+          try {
+            localStorage.setItem("nexus-rail-collapsed", String(collapsing));
+          } catch (_) {}
+        }
+      }
+
+      railToggle?.addEventListener("click", toggleRail);
+      railCloseMobile?.addEventListener("click", closeMobileRail);
+      railBackdrop?.addEventListener("click", closeMobileRail);
+
+      tocLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (isMobileViewport()) closeMobileRail();
+        });
+      });
+
+      /* 6. Keyboard Shortcuts */
+      document.addEventListener("keydown", (event) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if (
+          (event.ctrlKey && event.key.toLowerCase() === "b") ||
+          (!event.ctrlKey && !event.metaKey && !event.altKey && event.key === "[")
+        ) {
+          event.preventDefault();
+          toggleRail();
+          return;
+        }
+
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+        const key = event.key.toLowerCase();
+        if (key === "t") {
+          event.preventDefault();
+          toggleTheme();
+        } else if (key === "h") {
+          event.preventDefault();
+          toggleHighlights();
+        } else if (key === "escape" && body.classList.contains("rail-open-mobile")) {
+          closeMobileRail();
+        }
+      });
+
+      /* 7. Scroll Progress & ScrollSpy */
+      function updateScrollTelemetry() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+        const pctStr = String(pct).padStart(2, "0") + "%";
+
+        if (progressBar) progressBar.style.width = pct + "%";
+        if (topbarPct) topbarPct.textContent = pctStr + " READ";
+        if (railProgress) railProgress.textContent = pctStr;
+
+        let activeId = sections[0]?.id || "";
+        const offset = 140;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= offset) {
+            activeId = sec.id;
+          }
+        }
+        tocLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.dataset.section === activeId);
+        });
+      }
+
+      window.addEventListener("scroll", updateScrollTelemetry, { passive: true });
+      window.addEventListener("resize", updateScrollTelemetry, { passive: true });
+      updateScrollTelemetry();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEN421 · M08 — Cloud Storage | NEXUS Study Core</title>
+  <meta name="description" content="Complete exam study notes for SEN421 Cloud Architecture and Services Module 8: Cloud Storage (Slides 01/43–43/43). Istanbul Aydın University, Dept. of Computer Engineering." />
+
+  <!-- Distinctive Editorial & Technical Typefaces: Syne, IBM Plex Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Inline SVG Orbital Crosshair Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2307080A'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23ECE9E2' stroke-width='1.5'/><line x1='16' y1='2' x2='16' y2='30' stroke='%23646B78' stroke-width='1'/><line x1='2' y1='16' x2='30' y2='16' stroke='%23646B78' stroke-width='1'/><rect x='13.5' y='13.5' width='5' height='5' fill='%23FF4D00'/></svg>" />
+
+  <!-- Instant Anti-FOUC Theme & Highlight Hydration -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("nexus-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+        if (localStorage.getItem("nexus-highlights") === "off") {
+          document.documentElement.classList.add("hl-off");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       NEXUS STUDY CORE — SEN421 // MODULE 08: CLOUD STORAGE
+       Art Direction: Orbital Flight-Manual Brutalism
+       Zero gradients · Zero glassmorphism · Zero drop shadows · Strict 0px radii
+       ========================================================================== */
+
+    :root {
+      /* Orbital Night Deck (Default) */
+      --void: #07080a;
+      --hull: #0f1115;
+      --hull-elevated: #15181f;
+      --ink: #ece9e2;
+      --ink-secondary: #9aa0ac;
+      --ink-dim: #646b78;
+      --rule: #232730;
+      --rule-strong: #3d4454;
+
+      /* Aerospace Signal & Crimson Accents */
+      --signal: #ff4d00;
+      --on-signal: #07080a;
+      --titanium: #c8bfa8;
+      --crimson: #be123c;
+      --crimson-bright: #e11d48;
+      --on-crimson: #ffffff;
+
+      /* Single Borderless Yellow Keyword Highlight */
+      --hl-bg: rgba(250, 204, 21, 0.22);
+      --hl-ink: #fef08a;
+
+      /* Typography — Strictly Syne, IBM Plex Sans, IBM Plex Mono */
+      --font-display: "Syne", "Arial Black", sans-serif;
+      --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+      --rail-width: 296px;
+      --topbar-height: 54px;
+      --ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      /* Lunar Daylight Manual */
+      --void: #eae6dc;
+      --hull: #e1ddd2;
+      --hull-elevated: #d6d1c4;
+      --ink: #111317;
+      --ink-secondary: #414650;
+      --ink-dim: #6b707a;
+      --rule: #c2bcb1;
+      --rule-strong: #111317;
+
+      --signal: #d43800;
+      --on-signal: #faf8f2;
+      --titanium: #6e6146;
+      --crimson: #9f1239;
+      --crimson-bright: #be123c;
+      --on-crimson: #ffffff;
+
+      --hl-bg: #fde047;
+      --hl-ink: #111317;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--void);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--void);
+      color: var(--ink);
+      line-height: 1.62;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    ::selection {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: -2px;
+    }
+
+    /* ==========================================================================
+       SINGLE BORDERLESS YELLOW KEYWORD HIGHLIGHTER (.hl)
+       ========================================================================== */
+    .hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      padding: 0.04em 0.28em;
+      margin: 0 0.02em;
+      border: none;
+      border-bottom: none;
+      border-radius: 0;
+      font-weight: 600;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    html.hl-off .hl {
+      background-color: transparent !important;
+      color: inherit !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-bottom: none !important;
+      font-weight: inherit !important;
+    }
+
+    /* Inline Technical Code Token */
+    .code-tok {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      padding: 0.08em 0.36em;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       APP SHELL: LEFT INSTRUMENT RAIL + MAIN STUDY STREAM
+       ========================================================================== */
+    .app-layout {
+      display: grid;
+      grid-template-columns: var(--rail-width) minmax(0, 1fr);
+      min-height: 100vh;
+      transition: grid-template-columns 0.2s var(--ease-mech);
+    }
+
+    body.rail-collapsed .app-layout {
+      grid-template-columns: 0px minmax(0, 1fr);
+    }
+
+    .left-rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background-color: var(--hull);
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 90;
+      transition: transform 0.2s var(--ease-mech), opacity 0.15s ease;
+    }
+
+    body.rail-collapsed .left-rail {
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+      border-right: none;
+    }
+
+    .rail-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: var(--topbar-height);
+      flex-shrink: 0;
+    }
+
+    .hub-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+    }
+
+    .hub-back:hover {
+      color: var(--signal);
+    }
+
+    .rail-close-mobile {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    /* Course Dossier Block */
+    .rail-course {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      border-left: 3px solid var(--signal);
+      flex-shrink: 0;
+    }
+
+    .rail-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .rail-code {
+      color: var(--signal);
+      font-weight: 600;
+    }
+
+    .rail-week {
+      color: var(--titanium);
+    }
+
+    .rail-course-title {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .rail-course-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-dim);
+      margin-top: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Pinned Crimson Final Exam Shortcut */
+    .rail-final-wrap {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--hull-elevated);
+      flex-shrink: 0;
+    }
+
+    .rail-final-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+      border: 1px solid var(--crimson);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .rail-final-link:hover {
+      background-color: var(--crimson-bright);
+      border-color: var(--crimson-bright);
+    }
+
+    .rail-final-badge {
+      padding: 1px 5px;
+      background-color: var(--void);
+      color: var(--ink);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      margin-right: 6px;
+    }
+
+    /* Controls Cluster inside Left Menu */
+    .rail-controls {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .rail-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .control-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.07em;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .control-btn:hover {
+      border-color: var(--ink);
+      background-color: var(--hull-elevated);
+    }
+
+    .control-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .keycap {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--rule-strong);
+      font-size: 0.63rem;
+      color: var(--titanium);
+      flex-shrink: 0;
+    }
+
+    .state-pill {
+      padding: 2px 6px;
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-secondary);
+    }
+
+    .control-btn[aria-pressed="true"] .state-pill-hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      border-color: transparent;
+    }
+
+    /* Rail Switcher Tabs (OUTLINE / MODULES (9)) */
+    .rail-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      flex-shrink: 0;
+    }
+
+    .rail-tab-btn {
+      padding: 10px 8px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      color: var(--ink-dim);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .rail-tab-btn:first-child {
+      border-right: 1px solid var(--rule);
+    }
+
+    .rail-tab-btn:hover {
+      color: var(--ink);
+      background-color: var(--hull);
+    }
+
+    .rail-tab-btn.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--signal);
+      background-color: var(--hull);
+    }
+
+    .rail-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rail-panel.is-hidden {
+      display: none;
+    }
+
+    /* TOC Index in Left Rail */
+    .rail-nav {
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rail-nav .rail-section-label {
+      padding: 0 6px 6px;
+    }
+
+    .toc-link {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+      padding: 6px 8px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.77rem;
+      line-height: 1.28;
+      border-left: 2px solid transparent;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .toc-link:hover {
+      background-color: var(--void);
+      color: var(--ink);
+    }
+
+    .toc-link.is-active {
+      background-color: var(--void);
+      color: var(--ink);
+      border-left-color: var(--signal);
+      font-weight: 600;
+    }
+
+    .toc-slide {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc-link.is-active .toc-slide {
+      color: var(--signal);
+    }
+
+    /* Modules Directory List */
+    .mod-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mod-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 10px;
+      background-color: var(--void);
+      border: 1px solid var(--rule);
+      text-decoration: none;
+      color: var(--ink-secondary);
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .mod-link:hover {
+      border-color: var(--rule-strong);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-current {
+      border-color: var(--signal);
+      border-left: 3px solid var(--signal);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-crimson {
+      border-color: var(--crimson);
+      border-left: 3px solid var(--crimson);
+    }
+
+    .mod-link.is-crimson:hover {
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+    }
+
+    .mod-link.is-crimson:hover .mod-name,
+    .mod-link.is-crimson:hover .mod-badge,
+    .mod-link.is-crimson:hover .mod-slides {
+      color: var(--on-crimson);
+    }
+
+    .mod-link-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+    }
+
+    .mod-badge {
+      color: var(--titanium);
+      font-weight: 600;
+    }
+
+    .mod-link.is-current .mod-badge {
+      color: var(--signal);
+    }
+
+    .mod-link.is-crimson .mod-badge {
+      color: var(--crimson-bright);
+    }
+
+    .mod-slides {
+      color: var(--ink-dim);
+    }
+
+    .mod-name {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    /* Fast Exam Cheat Ledger in Left Rail */
+    .rail-cheat {
+      margin-top: auto;
+      padding: 14px 18px;
+      border-top: 1px solid var(--rule);
+      background-color: var(--void);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cheat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+    }
+
+    .cheat-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cheat-key {
+      color: var(--titanium);
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+    }
+
+    .cheat-val {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rail-footer {
+      padding: 11px 18px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.07em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       TOP STICKY TELEMETRY BAR
+       ========================================================================== */
+    .main-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      height: var(--topbar-height);
+      background-color: var(--void);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 clamp(16px, 3vw, 40px);
+    }
+
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      pointer-events: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--signal);
+      transition: width 0.08s linear;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .rail-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 10px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rail-toggle-btn:hover {
+      background-color: var(--ink);
+      color: var(--void);
+      border-color: var(--ink);
+    }
+
+    .breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb strong {
+      color: var(--signal);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-secondary);
+    }
+
+    .status-square {
+      width: 6px;
+      height: 6px;
+      background-color: var(--signal);
+      display: inline-block;
+    }
+
+    .rail-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(7, 8, 10, 0.74);
+      z-index: 85;
+    }
+
+    /* ==========================================================================
+       CONTENT STREAM & STRUCTURAL PRIMITIVES
+       ========================================================================== */
+    .study-stream {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 48px) clamp(16px, 3.5vw, 44px) 96px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(44px, 5.5vw, 68px);
+    }
+
+    .part-block {
+      scroll-margin-top: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding-top: 10px;
+      padding-bottom: 14px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .part-header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .part-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+    }
+
+    .part-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .part-slides {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial Masthead Hero */
+    .dossier-hero {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(24px, 3.5vw, 38px) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1.1fr);
+      gap: 28px;
+      align-items: end;
+    }
+
+    .hero-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--titanium);
+      margin-bottom: 14px;
+    }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      background-color: var(--ink);
+      color: var(--void);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      white-space: nowrap;
+    }
+
+    .slide-tag-signal {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .dossier-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .dossier-meta {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .dossier-meta strong {
+      color: var(--ink);
+    }
+
+    /* Machined 12px 45-degree Chamfered Monolith Box */
+    .monolith-box {
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      padding: 18px 20px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .monolith-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.13em;
+      color: var(--signal);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .monolith-body {
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .monolith-body strong {
+      color: var(--ink);
+    }
+
+    /* Slide Plate Card (Flat Matte, Sharp Hairlines) */
+    .slide-plate {
+      border: 1px solid var(--rule);
+      background-color: var(--void);
+      padding: clamp(20px, 2.8vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .slide-plate-accent {
+      border-top: 2px solid var(--signal);
+    }
+
+    .plate-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .plate-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 1.9vw, 1.38rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .tag-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .plate-copy {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .plate-copy strong {
+      color: var(--ink);
+    }
+
+    /* Hairline Grids (1px structural grid, zero rounded cards) */
+    .hairline-grid {
+      display: grid;
+      gap: 1px;
+      background-color: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+    .grid-cell {
+      background-color: var(--void);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .grid-cell-hull {
+      background-color: var(--hull);
+    }
+
+    .grid-cell-signal {
+      background-color: var(--hull-elevated);
+      border-top: 2px solid var(--signal);
+    }
+
+    .cell-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--signal);
+      text-transform: uppercase;
+    }
+
+    .cell-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .cell-body {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .cell-body strong {
+      color: var(--ink);
+    }
+
+    .cell-mono {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--titanium);
+      line-height: 1.5;
+    }
+
+    /* Rule Banners */
+    .rule-banner {
+      padding: 14px 18px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--signal);
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .rule-banner strong {
+      color: var(--ink);
+    }
+
+    .rule-banner-strong {
+      background-color: var(--hull-elevated);
+      border-color: var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      color: var(--ink);
+    }
+
+    .rule-tag {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+      text-transform: uppercase;
+      margin-right: 8px;
+    }
+
+    /* Clean Bullet & Numbered Lists */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .clean-list li {
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.56;
+    }
+
+    .clean-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--signal);
+      font-family: var(--font-mono);
+    }
+
+    .clean-list strong {
+      color: var(--ink);
+    }
+
+    .num-list {
+      list-style: none;
+      border: 1px solid var(--rule);
+      background-color: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .num-list li {
+      background-color: var(--void);
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+    }
+
+    .num-list strong {
+      color: var(--ink);
+    }
+
+    .num-idx {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--signal);
+    }
+
+    /* Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule-strong);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.84rem;
+    }
+
+    .data-table thead {
+      background-color: var(--hull);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .data-table th {
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--titanium);
+    }
+
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-secondary);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover {
+      background-color: var(--hull);
+    }
+
+    .data-table td strong,
+    .data-table td:first-child {
+      color: var(--ink);
+    }
+
+    .data-table .mono {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-highlight td {
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    /* Dark Formula / Terminal Plate */
+    .formula-plate {
+      border: 1px solid var(--rule-strong);
+      background-color: #07080a;
+      color: #ece9e2;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.6;
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+
+    .formula-plate .f-accent { color: #ff4d00; font-weight: 600; }
+    .formula-plate .f-hl { color: #fef08a; font-weight: 600; }
+    .formula-plate .f-dim { color: #9aa0ac; }
+
+    /* Architectural Diagram Plates */
+    .diagram-frame {
+      background-color: var(--hull);
+      border: 1px solid var(--rule);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .diagram-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Block Matrix (Slide 8) & RAID Strip Cells (Slide 21) */
+    .block-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-align: center;
+    }
+
+    .blk {
+      padding: 8px 4px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-dim);
+    }
+
+    .blk-active {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+      font-weight: 600;
+    }
+
+    .raid-strips {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-align: center;
+    }
+
+    .raid-strips-2 {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 120px;
+      margin: 0 auto;
+    }
+
+    .rs-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .rs-cell {
+      padding: 5px 2px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+    }
+
+    .rs-parity {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+      font-weight: 600;
+    }
+
+    .rs-mirror {
+      background-color: var(--hull-elevated);
+      border-color: var(--titanium);
+      color: var(--titanium);
+    }
+
+    /* Proportional Cost Bars (Slide 27) */
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .bar-track {
+      height: 14px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+    }
+
+    .bar-fill {
+      height: 100%;
+      background-color: var(--titanium);
+    }
+
+    .bar-fill-signal {
+      background-color: var(--signal);
+    }
+
+    /* Splits */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .split-7-5 {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Colophon Footer */
+    .page-colophon {
+      margin-top: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-strong);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+    }
+
+    .colophon-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .colophon-links a {
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--rule-strong);
+      padding: 6px 12px;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .colophon-links a:hover {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .app-layout,
+      body.rail-collapsed .app-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .left-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(304px, 88vw);
+        transform: translateX(-100%);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      body.rail-open-mobile .left-rail {
+        transform: translateX(0);
+      }
+
+      body.rail-open-mobile .rail-backdrop {
+        display: block;
+      }
+
+      .rail-close-mobile {
+        display: inline-block;
+      }
+
+      .dossier-hero,
+      .split-7-5 {
+        grid-template-columns: 1fr;
+      }
+
+      .cols-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .split-2,
+      .cols-2,
+      .cols-3,
+      .cols-4,
+      .cols-5 {
+        grid-template-columns: 1fr;
+      }
+
+      .code-tok {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .topbar-right .hide-sm {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="rail-backdrop" id="rail-backdrop" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <!-- =====================================================================
+         LEFT INSTRUMENT RAIL (Navigation + Controls + 2-Tab Switcher)
+         ===================================================================== -->
+    <aside class="left-rail" id="left-rail" aria-label="Course navigation and study controls">
+      <div class="rail-header">
+        <a href="https://imd64.github.io/" class="hub-back" title="Return to NEXUS Hub">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <line x1="0" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <rect x="9.5" y="9.5" width="5" height="5" fill="var(--signal)" />
+          </svg>
+          <span>NEXUS HUB</span>
+        </a>
+        <button type="button" class="rail-close-mobile" id="rail-close-mobile" aria-label="Close navigation menu">CLOSE</button>
+      </div>
+
+      <!-- Course Dossier Block -->
+      <div class="rail-course">
+        <div class="rail-code-row">
+          <span class="rail-code">SEN421</span>
+          <span class="rail-week">MODULE 08</span>
+        </div>
+        <div class="rail-course-title">Cloud Storage</div>
+        <div class="rail-course-sub">SLIDES 01–43 · EXAM NOTES</div>
+      </div>
+
+      <!-- Pinned Crimson Final Exam Shortcut -->
+      <div class="rail-final-wrap">
+        <a href="../Exam/final.html" class="rail-final-link">
+          <span><span class="rail-final-badge">FINAL</span>FINAL EXAM ROADMAP</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- Instrument Controls -->
+      <div class="rail-controls">
+        <div class="rail-section-label">INSTRUMENT CONTROLS</div>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="hl-toggle"
+          aria-pressed="true"
+          title="Toggle yellow keyword highlights (Shortcut: H)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">H</span>
+            <span>HIGHLIGHTS</span>
+          </span>
+          <span class="state-pill state-pill-hl" id="hl-state">ON</span>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="theme-toggle"
+          title="Toggle Night Deck / Day Manual theme (Shortcut: T)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">T</span>
+            <span>THEME</span>
+          </span>
+          <span class="state-pill" id="theme-state">NIGHT</span>
+        </button>
+      </div>
+
+      <!-- Two-Tab Switcher: OUTLINE / MODULES (9) -->
+      <div class="rail-tabs" role="tablist" aria-label="Sidebar views">
+        <button type="button" class="rail-tab-btn is-active" id="tab-btn-outline" role="tab" aria-selected="true" aria-controls="panel-outline">OUTLINE</button>
+        <button type="button" class="rail-tab-btn" id="tab-btn-modules" role="tab" aria-selected="false" aria-controls="panel-modules">MODULES (9)</button>
+      </div>
+
+      <!-- TAB 1: OUTLINE + FAST EXAM CHEAT LEDGER -->
+      <div class="rail-panel" id="panel-outline" role="tabpanel" aria-labelledby="tab-btn-outline">
+        <nav class="rail-nav" aria-label="Module 8 outline">
+          <div class="rail-section-label">MODULE 08 INDEX (43 SLIDES)</div>
+          <a href="#overview" class="toc-link is-active" data-section="overview">
+            <span class="toc-slide">01–02</span>
+            <span>0. Title &amp; Objectives</span>
+          </a>
+          <a href="#part-1" class="toc-link" data-section="part-1">
+            <span class="toc-slide">03–06</span>
+            <span>1. Three Questions About Data</span>
+          </a>
+          <a href="#part-2" class="toc-link" data-section="part-2">
+            <span class="toc-slide">07–13</span>
+            <span>2. Block, File &amp; Object Storage</span>
+          </a>
+          <a href="#part-3" class="toc-link" data-section="part-3">
+            <span class="toc-slide">14–18</span>
+            <span>3. Performance &amp; Limits</span>
+          </a>
+          <a href="#part-4" class="toc-link" data-section="part-4">
+            <span class="toc-slide">19–24</span>
+            <span>4. Durability, RAID &amp; Redundancy</span>
+          </a>
+          <a href="#part-5" class="toc-link" data-section="part-5">
+            <span class="toc-slide">25–29</span>
+            <span>5. Cost, Tiers &amp; Lifecycle</span>
+          </a>
+          <a href="#part-6" class="toc-link" data-section="part-6">
+            <span class="toc-slide">30–34</span>
+            <span>6. Backups &amp; 3-2-1 Rule</span>
+          </a>
+          <a href="#part-7" class="toc-link" data-section="part-7">
+            <span class="toc-slide">35–38</span>
+            <span>7. Protecting Stored Data</span>
+          </a>
+          <a href="#part-8" class="toc-link" data-section="part-8">
+            <span class="toc-slide">39–43</span>
+            <span>8. Wrap-Up &amp; Glossary</span>
+          </a>
+        </nav>
+
+        <div class="rail-cheat">
+          <div class="rail-section-label">FAST EXAM CHEAT LEDGER</div>
+          <div class="cheat-row"><span class="cheat-key">Throughput</span><span class="cheat-val"><span class="hl">IOPS × Op Size</span> (1 KiB = 1,024 B)</span></div>
+          <div class="cheat-row"><span class="cheat-key">AWS gp3</span><span class="cheat-val">3,000 IOPS / 125 MiB/s → <span class="hl">≈ 42.7 KiB</span></span></div>
+          <div class="cheat-row"><span class="cheat-key">11 Nines</span><span class="cheat-val">10^-11 ≠ availability; deletion uncovered</span></div>
+          <div class="cheat-row"><span class="cheat-key">RAID (n, c)</span><span class="cheat-val">0:nc | 1:c | 5:(n-1)c | 6:(n-2)c | 10:nc/2</span></div>
+          <div class="cheat-row"><span class="cheat-key">3-2-1-1-0</span><span class="cheat-val">3 copies, 2 media, 1 offsite, <span class="hl">1 WORM</span>, 0 err</span></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: COMPLETE COURSE DIRECTORY (9 MODULES + EXAM HUBS) -->
+      <div class="rail-panel is-hidden" id="panel-modules" role="tabpanel" aria-labelledby="tab-btn-modules">
+        <div class="mod-list">
+          <div class="rail-section-label">SEN421 COURSE DIRECTORY</div>
+          <a href="../index.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">PORTAL</span><span class="mod-slides">HUB</span></div>
+            <div class="mod-name">Master Study Portal</div>
+          </a>
+          <a href="../Exam/final.html" class="mod-link is-crimson">
+            <div class="mod-link-top"><span class="mod-badge">FINAL</span><span class="mod-slides">380 SLIDES</span></div>
+            <div class="mod-name">Final Exam Roadmap</div>
+          </a>
+          <a href="../Exam/midterm.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">MIDTERM</span><span class="mod-slides">42 Qs</span></div>
+            <div class="mod-name">Midterm Revision</div>
+          </a>
+          <a href="1_2.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M1 &amp; 2</span><span class="mod-slides">53 Slides</span></div>
+            <div class="mod-name">Cloud Computing &amp; Virtual Hardware</div>
+          </a>
+          <a href="3.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M3</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Migration to the Cloud</div>
+          </a>
+          <a href="4.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M4</span><span class="mod-slides">34 Slides</span></div>
+            <div class="mod-name">Cloud Networking</div>
+          </a>
+          <a href="5.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M5</span><span class="mod-slides">42 Slides</span></div>
+            <div class="mod-name">Cloud Connectivity &amp; Troubleshooting</div>
+          </a>
+          <a href="6.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M6</span><span class="mod-slides">38 Slides</span></div>
+            <div class="mod-name">Securing Cloud Resources</div>
+          </a>
+          <a href="7.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M7</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Identity &amp; Access Management</div>
+          </a>
+          <a href="8.html" class="mod-link is-current" aria-current="page">
+            <div class="mod-link-top"><span class="mod-badge">M8</span><span class="mod-slides">ACTIVE · 43</span></div>
+            <div class="mod-name">Cloud Storage</div>
+          </a>
+          <a href="9.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M9</span><span class="mod-slides">49 Slides</span></div>
+            <div class="mod-name">Managing Cloud Performance</div>
+          </a>
+          <a href="10.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M10</span><span class="mod-slides">47 Slides</span></div>
+            <div class="mod-name">Cloud Automation</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        <span>[T] THEME · [H] HL</span>
+        <span id="rail-progress">00%</span>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         MAIN STUDY STREAM
+         ===================================================================== -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="rail-toggle-btn" id="rail-toggle" aria-expanded="true" aria-controls="left-rail">
+            <span aria-hidden="true">☰</span>
+            <span>MENU</span>
+          </button>
+          <div class="breadcrumb">
+            SEN421 <strong>//</strong> MODULE 08: CLOUD STORAGE
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="status-indicator hide-sm">
+            <span class="status-square" aria-hidden="true"></span>
+            <span>43 SLIDES INDEXED</span>
+          </span>
+          <span id="topbar-pct">00% READ</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </header>
+
+      <main class="study-stream">
+        <!-- ===================================================================
+             OVERVIEW: HERO MASTHEAD, OBJECTIVES & 8-PART PLAN (Slides 1–2)
+             =================================================================== -->
+        <section id="overview" class="part-block">
+          <div class="dossier-hero">
+            <div>
+              <div class="hero-kicker">
+                <span class="slide-tag">SLIDE 01/43</span>
+                <span class="slide-tag">SLIDE 02/43</span>
+                <span>ISTANBUL AYDIN UNIVERSITY · COMPUTER ENGINEERING</span>
+              </div>
+
+              <h1 class="dossier-title">Cloud Storage</h1>
+
+              <p class="dossier-meta">
+                <strong>Instructor:</strong> Dr. Hazm Talab · <strong>Semester:</strong> Fall Semester<br />
+                <strong>Reading:</strong> West, J. <em>CompTIA Cloud+ Guide to Cloud Computing</em>, 2nd ed., Cengage, 2023, <span class="hl">Module 8</span>.
+              </p>
+            </div>
+
+            <div class="monolith-box">
+              <span class="monolith-label">SLIDE 02/43 // LEARNING OBJECTIVES</span>
+              <ul class="clean-list">
+                <li>Choose <span class="hl">block</span>, <span class="hl">file</span>, or <span class="hl">object storage</span> and a tier for a data set, and justify the choice;</li>
+                <li>Calculate which <span class="hl">performance limit</span> a workload reaches;</li>
+                <li>Design a backup that survives a <span class="hl">stolen administrator key</span>, and say how its <span class="hl">restore is tested</span>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h2 class="plate-title">Today's Plan — 8 Core Parts</h2>
+              <span class="slide-tag">SLIDE 02/43</span>
+            </div>
+
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell"><span class="cell-mono">01 · Three questions about any data</span></div>
+              <div class="grid-cell"><span class="cell-mono">02 · Block, file, and object storage</span></div>
+              <div class="grid-cell"><span class="cell-mono">03 · Performance: how fast is fast enough?</span></div>
+              <div class="grid-cell"><span class="cell-mono">04 · Durability: how not to lose data</span></div>
+              <div class="grid-cell"><span class="cell-mono">05 · Cost: storage tiers &amp; lifecycle rules</span></div>
+              <div class="grid-cell"><span class="cell-mono">06 · Backups &amp; recovery testing</span></div>
+              <div class="grid-cell"><span class="cell-mono">07 · Protecting stored data</span></div>
+              <div class="grid-cell"><span class="cell-mono">08 · Wrap-up and assignment</span></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 1: THREE QUESTIONS ABOUT ANY DATA (Slides 3–6)
+             =================================================================== -->
+        <section id="part-1" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 01</span>
+              <h2 class="part-title">Starting Simple: Three Questions About Any Data</h2>
+            </div>
+            <span class="part-slides">SLIDES 03/43 – 06/43</span>
+          </div>
+
+          <!-- Slide 3/43 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Where We Are &amp; Today's Core Storage Question</h3>
+              <span class="slide-tag">SLIDE 03/43</span>
+            </div>
+            <ul class="clean-list">
+              <li>A cloud VM has a <span class="hl">local disk</span> (lost on stop/replace) and <span class="hl">network disks</span> (survive the VM unless set to delete with it).</li>
+              <li><span class="hl">RPO</span> = max acceptable data loss; <span class="hl">RTO</span> = max acceptable downtime.</li>
+              <li>Stored data is encrypted at rest and controlled by IAM policies.</li>
+            </ul>
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">TODAY'S QUESTION</span>
+              The online shop keeps product photos, a customer database, 10-year invoices, and nightly logs. <strong>Should all of it go in the same place? What will it cost, and what happens when something breaks?</strong>
+            </div>
+          </article>
+
+          <!-- Slide 4/43: 4 Shop Data Profiles -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">The Shop's Four Data Profiles</h3>
+              <span class="slide-tag">SLIDE 04/43</span>
+            </div>
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell grid-cell-signal">
+                <div class="cell-kicker">01 // CRITICAL</div>
+                <div class="cell-title">Customer &amp; Order Database</div>
+                <p class="cell-body">Changed in small pieces all day; must answer in <span class="hl">milliseconds</span>; losing it stops the business.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">02 // WEB READS</div>
+                <div class="cell-title">Product Photos (200,000 Files)</div>
+                <p class="cell-body">Written once, read by every visitor's browser; suppliers can resend if needed.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">03 // 10-YR LEGAL</div>
+                <div class="cell-title">Invoices</div>
+                <p class="cell-body">Written once, rarely read; law requires keeping them for <span class="hl">ten years</span> (cannot be recreated).</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">04 // APPEND-ONLY</div>
+                <div class="cell-title">Nightly Logs</div>
+                <p class="cell-body">Grow every day; read rarely, mostly while recent; older logs cool down quickly.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 5/43: Home vs Cloud Comparison -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Where You Keep Things: Home vs. Cloud</h3>
+              <span class="slide-tag">SLIDE 05/43</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>At Home</th><th>In the Cloud</th><th>Typical Strength</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Desk: daily active items within reach</td><td><span class="hl">Block storage</span> on fast SSDs</td><td>Small, fast reads &amp; writes for one machine</td></tr>
+                  <tr><td>Shared family bookshelf</td><td><span class="hl">File storage</span></td><td>Shared by many machines as folders</td></tr>
+                  <tr><td>Rented storage unit: large, a trip away</td><td><span class="hl">Object storage</span> (standard tier)</td><td>Huge, reached over the web from anywhere</td></tr>
+                  <tr><td>Bank deposit box: rarely opened, very safe</td><td><span class="hl">Archive tier</span></td><td>Cheapest to keep; slow or costly to open</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">DECISION ORDER</span>
+              Choose first by how the <strong>data is used</strong>; then by <strong>speed and cost</strong>.
+            </div>
+          </article>
+
+          <!-- Slide 6/43: Three Questions Mapping -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Three Questions About Any Data</h3>
+              <span class="slide-tag">SLIDE 06/43</span>
+            </div>
+            <ol class="num-list">
+              <li><span class="num-idx">Q1</span><span><strong>How is it used?</strong> Changed constantly, shared as a folder, or written once/read over web → decides <span class="hl">kind of storage</span> (block, file, object — Part 2).</span></li>
+              <li><span class="num-idx">Q2</span><span><strong>How fast must it come back?</strong> Milliseconds, seconds, or tomorrow → decides <span class="hl">performance &amp; tier</span> (Parts 3 &amp; 5).</span></li>
+              <li><span class="num-idx">Q3</span><span><strong>How long kept, how bad if lost, how fast restored?</strong> → decides <span class="hl">redundancy &amp; backups</span> (Parts 4 &amp; 6).</span></li>
+            </ol>
+            <div class="rule-banner">
+              <span class="rule-tag">CUSTOMER DB EXAMPLE</span>
+              (1) Small frequent edits → <strong>block</strong>; (2) Milliseconds → <strong>fast SSD IOPS</strong>; (3) Fatal if lost, restore in hours → <strong>high redundancy + isolated backups</strong>.
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 2: BLOCK, FILE, AND OBJECT STORAGE (Slides 7–13)
+             =================================================================== -->
+        <section id="part-2" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 02</span>
+              <h2 class="part-title">Three Kinds of Storage: Block, File, Object</h2>
+            </div>
+            <span class="part-slides">SLIDES 07/43 – 13/43</span>
+          </div>
+
+          <!-- Slide 7/43: 3-Column Wireframes -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Three Ways to Reach Stored Data</h3>
+              <span class="slide-tag">SLIDE 07/43</span>
+            </div>
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">01 // BLOCK</div>
+                <div class="cell-title">One Server → Volume</div>
+                <p class="cell-mono">App + OS File System ↓ read/write block 4 ↓ Volume [0][1][2][3][4][5]</p>
+                <p class="cell-body">File system lives on <strong>your machine</strong>; usually attached to one server.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">02 // FILE</div>
+                <div class="cell-title">Servers A, B, C → File Server</div>
+                <p class="cell-mono">A / B / C ↓ NFS or SMB ↓ File Server (folders &amp; files)</p>
+                <p class="cell-body">File system lives on the <strong>storage service</strong>; mounted by many servers.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">03 // OBJECT</div>
+                <div class="cell-title">Apps / Web / Backup → Bucket</div>
+                <p class="cell-mono">app / web / backup ↓ HTTPS PUT/GET ↓ Bucket (key → object)</p>
+                <p class="cell-body">No file system: <strong>flat namespace</strong> of keys reachable from anywhere.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slides 8/43, 9/43 & 10/43 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Block Storage: A Disk</h3>
+              <span class="slide-tag">SLIDE 08/43</span>
+            </div>
+            <div class="split-7-5">
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <p class="plate-copy">
+                  <span class="hl">Block storage</span> looks like a raw disk; the OS formats it and reads/writes fixed-size <span class="hl">blocks</span> anywhere. Best for <span class="hl">OS disks</span> and <span class="hl">databases</span>. Multi-attach requires cluster coordination; you pay for provisioned size and performance.
+                </p>
+                <p class="cell-mono">ON-PREM: <span class="hl">SAN</span> · CLOUD: <span class="hl">AWS EBS</span>, <span class="hl">Azure Managed Disks</span>, <span class="hl">GCP Persistent Disk / Hyperdisk</span></p>
+              </div>
+              <div class="diagram-frame">
+                <div class="diagram-caption"><span>orders.db</span><span>BLOCKS 2, 3, 9</span></div>
+                <div class="block-grid">
+                  <div class="blk">0</div><div class="blk">1</div><div class="blk blk-active">2</div><div class="blk blk-active">3</div>
+                  <div class="blk">4</div><div class="blk">5</div><div class="blk">6</div><div class="blk">7</div>
+                  <div class="blk">8</div><div class="blk blk-active">9</div><div class="blk">10</div><div class="blk">11</div>
+                </div>
+                <p class="cell-body">Changing one row rewrites <strong>one block</strong>, not the whole file.</p>
+              </div>
+            </div>
+          </article>
+
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">File Storage: Shared Folder</h3>
+                <span class="slide-tag">SLIDE 09/43</span>
+              </div>
+              <p class="plate-copy">
+                <span class="hl">File storage</span> is a network folder tree shared concurrently via <span class="hl">NFS</span> (Linux) or <span class="hl">SMB</span> (Windows) with <span class="hl">file locking</span>.
+              </p>
+              <div class="formula-plate">
+                App 1 · App 2 · App 3 ── NFS / SMB ──► <span class="f-hl">/shop</span><br />
+                ├── templates/ (invoice.html, email.html)<br />
+                └── uploads/
+              </div>
+              <p class="cell-mono">ON-PREM: <span class="hl">NAS</span> · CLOUD: <span class="hl">Amazon EFS/FSx</span>, <span class="hl">Azure Files</span>, <span class="hl">GCP Filestore</span></p>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Object Storage: Web Warehouse</h3>
+                <span class="slide-tag">SLIDE 10/43</span>
+              </div>
+              <p class="plate-copy">
+                <span class="hl">Object storage</span> stores data + unique <span class="hl">key</span> + <span class="hl">metadata</span> in a <span class="hl">bucket</span> via HTTPS (<span class="code-tok">PUT/GET/DELETE</span>). Flat namespace (no real folders); replaced as a whole; virtually unlimited.
+              </p>
+              <div class="formula-plate">
+                <span class="f-accent">BUCKET: shop-photos</span><br />
+                key: <span class="f-hl">photos/2026/shoe-17.jpg</span> · meta: image/jpeg<br />
+                key: <span class="f-hl">photos/2026/bag-04.jpg</span>  · meta: image/jpeg
+              </div>
+              <p class="cell-mono">CLOUD: <span class="hl">Amazon S3</span>, <span class="hl">Google Cloud Storage</span>, <span class="hl">Azure Blob Storage</span></p>
+            </article>
+          </div>
+
+          <!-- Slide 11/43: Side-by-Side Comparison Table -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Side-by-Side: Block vs. File vs. Object</h3>
+              <span class="slide-tag">SLIDE 11/43</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Dimension</th><th>Block</th><th>File</th><th>Object</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Looks like</td><td>A disk</td><td>A shared folder</td><td>A web address per object</td></tr>
+                  <tr><td>Used by</td><td>One machine</td><td>Many machines</td><td>Any allowed program, anywhere</td></tr>
+                  <tr><td>Access</td><td class="mono">Disk commands</td><td class="mono">NFS, SMB</td><td class="mono">HTTPS (PUT, GET, DELETE)</td></tr>
+                  <tr><td>Edit part of file</td><td><strong>Yes</strong></td><td><strong>Yes</strong></td><td>Usually <span class="hl">no</span> (replace whole object)</td></tr>
+                  <tr><td>Delay per request</td><td><span class="hl">Lowest</span></td><td>Low</td><td>Higher</td></tr>
+                  <tr><td>Capacity</td><td>Size of volume</td><td>Large</td><td><span class="hl">Practically unlimited</span></td></tr>
+                  <tr><td>Cost per GB</td><td>Often highest</td><td>Varies</td><td><span class="hl">Often lowest</span> (+ requests)</td></tr>
+                  <tr><td>Typical use</td><td>Databases, OS disks</td><td>Shared content</td><td>Photos, backups, logs, archives</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Slides 12/43 & 13/43 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Where Do Databases Fit?</h3>
+                <span class="slide-tag">SLIDE 12/43</span>
+              </div>
+              <ul class="clean-list">
+                <li><strong>Self-managed DB on VM:</strong> live data files → <span class="hl">block volume</span>; nightly backups → <span class="hl">object bucket</span>.</li>
+                <li><strong>Managed DB</strong> (<span class="code-tok">Amazon RDS</span>, <span class="code-tok">Azure SQL</span>, <span class="code-tok">Cloud SQL</span>): provider runs disks; you set backup schedule, retention, restore, and IAM.</li>
+              </ul>
+              <div class="rule-banner rule-banner-strong" style="margin-top: auto;">
+                <span class="rule-tag">RULE OF THUMB</span>
+                Live small edits: <strong>block</strong>. Shared folders: <strong>file</strong>. Written once / read many / long-term: <strong>object</strong>.
+              </div>
+            </article>
+
+            <article class="slide-plate slide-plate-accent">
+              <div class="plate-head">
+                <h3 class="plate-title">Worked Exercise: Which Kind?</h3>
+                <span class="slide-tag slide-tag-signal">SLIDE 13/43</span>
+              </div>
+              <ol class="num-list">
+                <li><span class="num-idx">01</span><span>PostgreSQL orders/customers DB → <span class="hl">Block</span> (or managed DB).</span></li>
+                <li><span class="num-idx">02</span><span>200,000 product photos → <span class="hl">Object</span> (HTTPS web reads, unlimited).</span></li>
+                <li><span class="num-idx">03</span><span>Template folder shared by 4 app servers → <span class="hl">File</span> (with file locking).</span></li>
+                <li><span class="num-idx">04</span><span>10-year order invoices → <span class="hl">Object</span> (archive tier + deletion lock).</span></li>
+                <li><span class="num-idx">05</span><span>Nightly DB backup → <span class="hl">Object</span> (separate account &amp; region).</span></li>
+              </ol>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 3: PERFORMANCE — HOW FAST IS FAST ENOUGH? (Slides 14–18)
+             =================================================================== -->
+        <section id="part-3" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 03</span>
+              <h2 class="part-title">Performance: How Fast Is Fast Enough?</h2>
+            </div>
+            <span class="part-slides">SLIDES 14/43 – 18/43</span>
+          </div>
+
+          <!-- Slide 14/43 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Three Numbers That Describe Storage Speed</h3>
+              <span class="slide-tag">SLIDE 14/43</span>
+            </div>
+            <ul class="clean-list">
+              <li><span class="hl">IOPS</span> (operations/sec): matters for <strong>databases</strong> (many small random requests).</li>
+              <li><span class="hl">Throughput (MiB/s)</span>: matters for sequential <strong>video, backups, analytics</strong>.</li>
+              <li><span class="hl">Latency (ms)</span>: matters for anything a <strong>user waits on</strong>.</li>
+            </ul>
+            <div class="formula-plate">
+              <span class="f-accent">CORE FORMULA:</span> <span class="f-hl">throughput = IOPS × size of each operation</span><br />
+              Example: 3,000 × 16 KiB = 48,000 KiB/s ÷ 1,024 ≈ <span class="f-hl">46.9 MiB/s</span><br />
+              <span class="f-dim">1 KiB = 1,024 bytes · 1 MiB = 1,024 KiB · Compare only at identical op size &amp; R/W mix.</span>
+            </div>
+          </article>
+
+          <!-- Slide 15/43: HDD vs SSD + Inline SVG -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Why Spinning Disks Are Slow at Small Requests (HDD vs. SSD)</h3>
+              <span class="slide-tag">SLIDE 15/43</span>
+            </div>
+            <div class="split-7-5">
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <p class="plate-copy">
+                  An HDD must mechanically move its arm (<span class="hl">seek</span>) and wait for the platter to spin (<span class="hl">rotation</span>):
+                </p>
+                <div class="formula-plate">
+                  7,200 RPM: 1 full turn = 60 ÷ 7,200 = <span class="f-hl">8.3 ms</span> → avg half-turn = <span class="f-hl">4.2 ms</span><br />
+                  Typical arm seek = <span class="f-hl">~8.5 ms</span> → 1 random op = <span class="f-hl">~12.7 ms</span><br />
+                  Max random IOPS = 1,000 ÷ 12.7 ≈ <span class="f-accent">79 IOPS</span> (no queue/cache)
+                </div>
+                <p class="plate-copy">
+                  An <span class="hl">SSD</span> has no moving parts (&lt;1 ms, thousands–hundreds of thousands of IOPS). HDDs remain in the cloud for cheap sequential backups, logs, and archives.
+                </p>
+              </div>
+
+              <div class="diagram-frame">
+                <div class="diagram-caption"><span>SLIDE 15 SCHEMATIC</span><span>HDD SEEK + ROTATION</span></div>
+                <svg viewBox="0 0 280 206" class="diagram-svg" style="max-width: 260px; margin: 0 auto;" role="img" aria-label="Spinning HDD platter showing track, wanted data sector, rotation direction, and actuator arm seek">
+                  <circle cx="155" cy="95" r="76" fill="none" stroke="var(--rule-strong)" stroke-width="1.6" />
+                  <circle cx="155" cy="95" r="54" fill="none" stroke="var(--titanium)" stroke-width="1.2" stroke-dasharray="4 3" />
+                  <circle cx="155" cy="95" r="14" fill="var(--void)" stroke="var(--ink)" stroke-width="1.4" />
+                  <path d="M 155 41 A 54 54 0 0 1 196 59" fill="none" stroke="var(--signal)" stroke-width="6" />
+                  <text x="196" y="28" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--signal)">WANTED DATA</text>
+                  <path d="M 122 65 A 42 42 0 0 1 155 52" fill="none" stroke="var(--ink)" stroke-width="1.8" />
+                  <polygon points="155,52 148,48 149,56" fill="var(--ink)" />
+                  <text x="94" y="78" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink)">ROTATION</text>
+                  <circle cx="40" cy="156" r="10" fill="var(--void)" stroke="var(--titanium)" stroke-width="1.6" />
+                  <line x1="40" y1="156" x2="118" y2="120" stroke="var(--ink)" stroke-width="3.5" />
+                  <rect x="114" y="116" width="7" height="7" fill="var(--signal)" />
+                  <text x="54" y="184" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--titanium)">ARM MOVES: SEEK</text>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 16/43: AWS gp3 Baseline Curve SVG -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">One Volume, Two Limits (AWS <span class="code-tok">gp3</span> Baseline Curve)</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 16/43</span>
+            </div>
+
+            <div class="split-7-5">
+              <div class="diagram-frame">
+                <div class="diagram-caption"><span>AWS GP3: 3,000 IOPS / 125 MiB/s</span><span>CROSSOVER: 42.7 KiB</span></div>
+                <svg viewBox="0 0 540 264" class="diagram-svg" role="img" aria-label="AWS gp3 curve plotting IOPS limit slope meeting 125 MiB/s throughput ceiling at 42.7 KiB">
+                  <line x1="60" y1="215" x2="510" y2="215" stroke="var(--ink)" stroke-width="1.5" />
+                  <line x1="60" y1="30" x2="60" y2="215" stroke="var(--ink)" stroke-width="1.5" />
+                  <line x1="60" y1="170" x2="510" y2="170" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 3" />
+                  <line x1="60" y1="125" x2="510" y2="125" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 3" />
+                  <line x1="60" y1="80" x2="510" y2="80" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 3" />
+
+                  <text x="52" y="219" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">0</text>
+                  <text x="52" y="174" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">50</text>
+                  <text x="52" y="129" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">100</text>
+                  <text x="52" y="84" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">150</text>
+                  <text x="12" y="20" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--titanium)">THROUGHPUT (MiB/s)</text>
+
+                  <!-- X axis: 0=60, 42.7=133, 64=170, 128=280, 192=390, 256=500 -->
+                  <text x="60" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">0</text>
+                  <text x="133" y="246" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--signal)">42.7</text>
+                  <text x="170" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">64</text>
+                  <text x="280" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">128</text>
+                  <text x="390" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">192</text>
+                  <text x="500" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">256</text>
+                  <text x="280" y="260" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--titanium)">OPERATION SIZE (KiB)</text>
+
+                  <!-- Unconstrained IOPS extension -->
+                  <line x1="133" y1="102.5" x2="176" y2="36" stroke="var(--ink-dim)" stroke-width="1.4" stroke-dasharray="4 3" />
+                  <!-- Actual curve: (60,215) -> (133,102.5) -> (500,102.5) -->
+                  <polyline points="60,215 133,102.5 500,102.5" fill="none" stroke="var(--signal)" stroke-width="3" />
+                  <line x1="133" y1="102.5" x2="133" y2="232" stroke="var(--signal)" stroke-width="1.2" stroke-dasharray="3 3" />
+
+                  <!-- Points -->
+                  <circle cx="87.5" cy="172.8" r="4" fill="var(--ink)" />
+                  <text x="148" y="182" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink)">16 KiB: 46.9 MiB/s</text>
+                  <circle cx="133" cy="102.5" r="4.5" fill="var(--signal)" />
+                  <circle cx="170" cy="102.5" r="4" fill="var(--titanium)" />
+                  <text x="170" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--titanium)">64 KiB</text>
+                  <circle cx="500" cy="102.5" r="4" fill="var(--titanium)" />
+                  <text x="494" y="120" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--titanium)">256 KiB</text>
+                  <text x="330" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--signal)">THROUGHPUT CEILING: 125 MiB/s</text>
+                </svg>
+              </div>
+
+              <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+                <ul class="clean-list">
+                  <li><strong>Small ops (&lt; 42.7 KiB):</strong> hit <span class="hl">IOPS limit</span> first (bandwidth &lt; 125 MiB/s).</li>
+                  <li><strong>Large ops (&gt; 42.7 KiB):</strong> hit <span class="hl">throughput limit</span> first (IOPS drops below 3,000).</li>
+                  <li><strong>Crossover:</strong> <span class="code-tok">125 × 1,024 ÷ 3,000 ≈ 42.7 KiB</span>.</li>
+                </ul>
+                <div class="monolith-box">
+                  <span class="monolith-label">GOLDEN PERFORMANCE RULE</span>
+                  <p class="monolith-body">Whichever <strong>limit is reached first</strong> is the one you get.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slides 17/43 & 18/43 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Worked Exercise: Which Limit?</h3>
+                <span class="slide-tag">SLIDE 17/43</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Workload</th><th>Size</th><th>Limit</th><th>Actual Result</th></tr></thead>
+                  <tbody>
+                    <tr><td>1. DB reads</td><td class="mono">16 KiB</td><td>IOPS</td><td class="mono"><span class="hl">3,000 IOPS</span>, 46.9 MiB/s</td></tr>
+                    <tr><td>2. Backup</td><td class="mono">64 KiB</td><td>Throughput</td><td class="mono"><span class="hl">125 MiB/s</span>, 2,000 IOPS</td></tr>
+                    <tr><td>3. Video</td><td class="mono">256 KiB</td><td>Throughput</td><td class="mono"><span class="hl">125 MiB/s</span>, 500 IOPS</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="cell-body">
+                <strong>Case 2 math:</strong> <span class="code-tok">125 × 1,024 = 128,000 KiB/s ÷ 64 = 2,000 IOPS</span>. Buying more IOPS gives <strong>zero gain</strong> when throughput-capped!
+              </p>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Local vs. Network &amp; VM Bandwidth Cap</h3>
+                <span class="slide-tag">SLIDE 18/43</span>
+              </div>
+              <div class="hairline-grid cols-2">
+                <div class="grid-cell">
+                  <div class="cell-kicker">PHYSICAL HOST</div>
+                  <p class="cell-body"><strong>Local disk:</strong> fastest, no network — <span class="hl">lost</span> when VM stops or is replaced.</p>
+                </div>
+                <div class="grid-cell grid-cell-hull">
+                  <div class="cell-kicker">NETWORK PATH</div>
+                  <p class="cell-body"><strong>Block / File / Object:</strong> survives VM, but capped by <span class="hl">per-instance EBS bandwidth</span>.</p>
+                </div>
+              </div>
+              <div class="rule-banner rule-banner-strong" style="margin-top: auto;">
+                <span class="rule-tag">BOTTLENECK TRAP</span>
+                <strong>A fast volume on a small machine is a waste.</strong>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 4: DURABILITY — HOW NOT TO LOSE DATA (Slides 19–24)
+             =================================================================== -->
+        <section id="part-4" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 04</span>
+              <h2 class="part-title">Durability: How Not to Lose Data</h2>
+            </div>
+            <span class="part-slides">SLIDES 19/43 – 24/43</span>
+          </div>
+
+          <!-- Slides 19/43 & 20/43 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title"><span class="hl">Durability</span> vs. <span class="hl">Availability</span></h3>
+                <span class="slide-tag">SLIDE 19/43</span>
+              </div>
+              <div class="hairline-grid cols-2">
+                <div class="grid-cell">
+                  <div class="cell-kicker">REACHABLE NOW?</div>
+                  <div class="cell-title">Availability</div>
+                  <p class="cell-mono">client ── ✕ ── data intact</p>
+                  <p class="cell-body">Object storage typically 99.9%–99.99%.</p>
+                </div>
+                <div class="grid-cell grid-cell-signal">
+                  <div class="cell-kicker">STILL EXISTS?</div>
+                  <div class="cell-title">Durability</div>
+                  <p class="cell-mono">client ────→ data gone!</p>
+                  <p class="cell-body">Only another external copy can recover it.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="slide-plate slide-plate-accent">
+              <div class="plate-head">
+                <h3 class="plate-title">What “Eleven Nines” Covers &amp; Doesn't</h3>
+                <span class="slide-tag slide-tag-signal">SLIDE 20/43</span>
+              </div>
+              <p class="plate-copy">
+                <span class="hl">99.999999999%</span> (<span class="code-tok">10^-11</span>/yr): 10M objects → <span class="code-tok">10^-4</span> expected loss/yr. Covers <strong>failed disks/servers/racks</strong> — does <strong>NOT</strong> cover accidental deletion, buggy lifecycle rules, or an attacker using your keys.
+              </p>
+              <div class="rule-banner rule-banner-strong" style="margin-top: auto;">
+                <span class="rule-tag">GOLDEN RULE</span>
+                Durability protects against the <strong>provider's failures</strong>. Backups protect against <strong>yours</strong>.
+              </div>
+            </article>
+          </div>
+
+          <!-- Slide 21/43: RAID Visual Strip Layouts -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">In Your Own Data Center: <span class="hl">RAID</span> Strip Layouts</h3>
+              <span class="slide-tag">SLIDE 21/43</span>
+            </div>
+
+            <div class="hairline-grid cols-5">
+              <div class="grid-cell">
+                <div class="cell-kicker">RAID 0 · STRIPING</div>
+                <div class="raid-strips">
+                  <div class="rs-col"><span class="rs-cell">A1</span><span class="rs-cell">A5</span></div>
+                  <div class="rs-col"><span class="rs-cell">A2</span><span class="rs-cell">A6</span></div>
+                  <div class="rs-col"><span class="rs-cell">A3</span><span class="rs-cell">A7</span></div>
+                  <div class="rs-col"><span class="rs-cell">A4</span><span class="rs-cell">A8</span></div>
+                </div>
+                <p class="cell-mono">Survives: <strong>none</strong></p>
+              </div>
+
+              <div class="grid-cell">
+                <div class="cell-kicker">RAID 1 · MIRROR</div>
+                <div class="raid-strips raid-strips-2">
+                  <div class="rs-col"><span class="rs-cell">A1</span><span class="rs-cell">A2</span></div>
+                  <div class="rs-col"><span class="rs-cell rs-mirror">A1</span><span class="rs-cell rs-mirror">A2</span></div>
+                </div>
+                <p class="cell-mono">Survives: <strong>all but 1</strong></p>
+              </div>
+
+              <div class="grid-cell">
+                <div class="cell-kicker">RAID 5 · 1 PARITY</div>
+                <div class="raid-strips">
+                  <div class="rs-col"><span class="rs-cell">A1</span><span class="rs-cell">A4</span></div>
+                  <div class="rs-col"><span class="rs-cell">A2</span><span class="rs-cell">A5</span></div>
+                  <div class="rs-col"><span class="rs-cell">A3</span><span class="rs-cell rs-parity">P2</span></div>
+                  <div class="rs-col"><span class="rs-cell rs-parity">P1</span><span class="rs-cell">A6</span></div>
+                </div>
+                <p class="cell-mono">Survives: <strong>any 1</strong></p>
+              </div>
+
+              <div class="grid-cell">
+                <div class="cell-kicker">RAID 6 · 2 PARITY</div>
+                <div class="raid-strips">
+                  <div class="rs-col"><span class="rs-cell">A1</span><span class="rs-cell">A3</span></div>
+                  <div class="rs-col"><span class="rs-cell">A2</span><span class="rs-cell rs-parity">P2</span></div>
+                  <div class="rs-col"><span class="rs-cell rs-parity">P1</span><span class="rs-cell rs-parity">Q2</span></div>
+                  <div class="rs-col"><span class="rs-cell rs-parity">Q1</span><span class="rs-cell">A4</span></div>
+                </div>
+                <p class="cell-mono">Survives: <strong>any 2</strong></p>
+              </div>
+
+              <div class="grid-cell">
+                <div class="cell-kicker">RAID 10 · 1+0</div>
+                <div class="raid-strips">
+                  <div class="rs-col"><span class="rs-cell">A1</span><span class="rs-cell">A3</span></div>
+                  <div class="rs-col"><span class="rs-cell rs-mirror">A1</span><span class="rs-cell rs-mirror">A3</span></div>
+                  <div class="rs-col"><span class="rs-cell">A2</span><span class="rs-cell">A4</span></div>
+                  <div class="rs-col"><span class="rs-cell rs-mirror">A2</span><span class="rs-cell rs-mirror">A4</span></div>
+                </div>
+                <p class="cell-mono">Survives: <strong>1 / pair</strong></p>
+              </div>
+            </div>
+            <p class="plate-copy">RAID 0 is faster, not safer. In RAID 5/6 parity rotates across disks to avoid a single-disk bottleneck.</p>
+          </article>
+
+          <!-- Slide 22/43: RAID Math Table -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">RAID Math Worked Example: Six 4 TB Disks (<span class="code-tok">n = 6, c = 4 TB</span>)</h3>
+              <span class="slide-tag">SLIDE 22/43</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Level</th><th>Mechanism</th><th>Usable Space</th><th>Fault Tolerance</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">RAID 0</td><td>Striping across all disks</td><td class="mono"><span class="hl">nc = 24 TB</span></td><td>None (1 failure loses all)</td></tr>
+                  <tr><td class="mono">RAID 1</td><td>All six disks mirrored</td><td class="mono"><span class="hl">c = 4 TB</span></td><td>Any 5 failures</td></tr>
+                  <tr><td class="mono">RAID 10</td><td>3 mirrored pairs, striped</td><td class="mono"><span class="hl">nc/2 = 12 TB</span></td><td>1 disk per pair</td></tr>
+                  <tr><td class="mono">RAID 5</td><td>Data + 1 disk parity</td><td class="mono"><span class="hl">(n − 1)c = 20 TB</span></td><td>Any 1 disk</td></tr>
+                  <tr><td class="mono">RAID 6</td><td>Data + 2 disks parity</td><td class="mono"><span class="hl">(n − 2)c = 16 TB</span></td><td>Any 2 disks</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cell-body">RAID protects against disk hardware failure — NOT deletion, fire, or ransomware.</p>
+          </article>
+
+          <!-- Slides 23/43 & 24/43 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Cloud Redundancy (<span class="hl">LRS, ZRS, GRS, GZRS</span>)</h3>
+                <span class="slide-tag">SLIDE 23/43</span>
+              </div>
+              <div class="hairline-grid cols-3">
+                <div class="grid-cell"><div class="cell-kicker">LRS</div><p class="cell-body">3 copies in 1 DC; survives disk/server.</p></div>
+                <div class="grid-cell"><div class="cell-kicker">ZRS</div><p class="cell-body">3 zones in 1 region; survives 1 zone loss.</p></div>
+                <div class="grid-cell grid-cell-hull"><div class="cell-kicker">GRS / GZRS</div><p class="cell-body">Async 2nd region; survives region loss (+ egress &amp; <span class="hl">KVKK</span> check).</p></div>
+              </div>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Synchronous vs. Asynchronous Replication</h3>
+                <span class="slide-tag">SLIDE 24/43</span>
+              </div>
+              <div class="hairline-grid cols-2">
+                <div class="grid-cell">
+                  <div class="cell-kicker"><span class="hl">SYNCHRONOUS</span></div>
+                  <p class="cell-body">Confirms only after far copy stores it (<span class="hl">RPO = 0</span>), but waits full RTT (Istanbul–Frankfurt ≥ 19 ms/write).</p>
+                </div>
+                <div class="grid-cell grid-cell-hull">
+                  <div class="cell-kicker"><span class="hl">ASYNCHRONOUS</span></div>
+                  <p class="cell-body">Confirms immediately; copies later (sec/min). Fast across countries, but <span class="hl">RPO &gt; 0</span>.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 5: COST — STORAGE TIERS & LIFECYCLE RULES (Slides 25–29)
+             =================================================================== -->
+        <section id="part-5" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 05</span>
+              <h2 class="part-title">Cost: Storage Tiers and Lifecycle Rules</h2>
+            </div>
+            <span class="part-slides">SLIDES 25/43 – 29/43</span>
+          </div>
+
+          <!-- Slide 25/43: Storage Tiers Trade-off SVG -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Storage Tiers: Storage Cost vs. Retrieval Cost &amp; Delay</h3>
+              <span class="slide-tag">SLIDE 25/43</span>
+            </div>
+            <div class="split-7-5">
+              <div class="diagram-frame">
+                <div class="diagram-caption"><span>SLIDE 25 TRADE-OFF CURVES</span><span>HOT → COOL → COLD → ARCHIVE</span></div>
+                <svg viewBox="0 0 420 206" class="diagram-svg" role="img" aria-label="Descending storage cost curve and ascending read cost and delay curve across Hot, Cool, Cold, Archive">
+                  <line x1="40" y1="160" x2="385" y2="160" stroke="var(--ink)" stroke-width="1.5" />
+                  <line x1="40" y1="22" x2="40" y2="160" stroke="var(--ink)" stroke-width="1.5" />
+                  <text x="85" y="178" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ink)">HOT</text>
+                  <text x="170" y="178" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ink)">COOL</text>
+                  <text x="255" y="178" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ink)">COLD</text>
+                  <text x="340" y="178" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ink)">ARCHIVE</text>
+
+                  <path d="M 75 44 Q 155 96 350 144" fill="none" stroke="var(--titanium)" stroke-width="3" />
+                  <text x="80" y="30" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--titanium)">STORAGE $/GB ↓</text>
+
+                  <path d="M 75 148 Q 225 138 350 38" fill="none" stroke="var(--signal)" stroke-width="3" />
+                  <text x="358" y="28" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--signal)">READ COST &amp; DELAY ↑</text>
+                </svg>
+              </div>
+              <div class="monolith-box" style="display: flex; flex-direction: column; justify-content: center;">
+                <span class="monolith-label">EARLY DELETION PENALTY</span>
+                <p class="monolith-body">
+                  Cooler tiers enforce a <span class="hl">minimum stay</span>: deleting or moving an object out early still bills the full minimum period. Choose by <strong>read frequency</strong> and <strong>retention length</strong>.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 26/43: Storage Tiers Detail Table -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Storage Tiers in Detail &amp; Provider Mapping</h3>
+              <span class="slide-tag">SLIDE 26/43</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Tier</th><th>Read Frequency</th><th>Minimum Stay</th><th>Retrieval Latency &amp; Fee</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="hl">Hot</span> (Standard)</td><td>Often</td><td class="mono">None</td><td>Immediate, cheap</td></tr>
+                  <tr><td><span class="hl">Cool</span></td><td>~Once / month</td><td class="mono">Typically 30d</td><td>Immediate, fee/GB</td></tr>
+                  <tr><td><span class="hl">Cold</span></td><td>Few times / yr</td><td class="mono">Typically 90d</td><td>Immediate, higher fee</td></tr>
+                  <tr class="row-highlight"><td><span class="hl">Archive</span></td><td>Rarely / never</td><td class="mono">90–365d</td><td>ms (GCP) to hours (AWS Glacier Deep Archive / Azure rehydrate); highest fee</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="split-2">
+              <div class="rule-banner">
+                <span class="rule-tag">ARCHIVE MINIMUM STAYS</span>
+                AWS Glacier Flex: <strong>90d</strong> · Deep Archive: <strong>180d</strong> · Azure Archive: <strong>180d</strong> · Google Archive: <strong>365d</strong>.
+              </div>
+              <div class="rule-banner">
+                <span class="rule-tag">PROVIDER NAMES</span>
+                AWS: Standard, Standard-IA, Glacier · Azure: Hot, Cool, Cold, Archive · GCP: Standard, Nearline, Coldline, Archive.
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 27/43: 100 TB Cost Math -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">100 TB Kept for 1 Year — Storage Cost Comparison</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 27/43</span>
+            </div>
+            <div class="split-2">
+              <div class="bar-list">
+                <div><div class="bar-meta"><span>Hot ($0.020/GB·mo)</span><strong>$24,000</strong></div><div class="bar-track"><div class="bar-fill bar-fill-signal" style="width: 100%;"></div></div></div>
+                <div><div class="bar-meta"><span>Cool ($0.010/GB·mo)</span><strong>$12,000</strong></div><div class="bar-track"><div class="bar-fill" style="width: 50%;"></div></div></div>
+                <div><div class="bar-meta"><span>Cold ($0.004/GB·mo)</span><strong>$4,800</strong></div><div class="bar-track"><div class="bar-fill" style="width: 20%;"></div></div></div>
+                <div><div class="bar-meta"><span>Archive ($0.001/GB·mo)</span><strong>$1,200</strong></div><div class="bar-track"><div class="bar-fill" style="width: 5%;"></div></div></div>
+                <div><div class="bar-meta"><span>Mixed (10% Hot + 90% Archive)</span><strong>$3,480 (85.5% saved)</strong></div><div class="bar-track"><div class="bar-fill bar-fill-signal" style="width: 14.5%;"></div></div></div>
+              </div>
+              <div class="formula-plate" style="display: flex; flex-direction: column; justify-content: center;">
+                <span class="f-accent">100 TB = 100,000 GB × rate × 12 mo:</span><br />
+                Mixed = (10,000 × $0.020 × 12) + (90,000 × $0.001 × 12)<br />
+                = $2,400 + $1,080 = <span class="f-hl">$3,480 / year</span><br />
+                <span class="f-dim">Retrieval, requests, early deletion, and egress billed extra.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slides 28/43 & 29/43 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title"><span class="hl">Lifecycle Rules</span>: Automated Tiering &amp; Deletion</h3>
+              <span class="slide-tag">SLIDE 28/43</span>
+            </div>
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell"><div class="cell-kicker">DAY 0 → HOT</div><p class="cell-body">Customers download recent invoices.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">30 DAYS → COOL</div><p class="cell-body">Occasional customer questions.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">1 YEAR → ARCHIVE</div><p class="cell-body">Retained for legal compliance.</p></div>
+              <div class="grid-cell grid-cell-hull"><div class="cell-kicker">10 YEARS → DELETE</div><p class="cell-body">Legal retention expired (no hold).</p></div>
+            </div>
+            <p class="plate-copy">
+              Under <span class="hl">KVKK</span>, retention is both a minimum and a maximum (keeping PII longer than needed is a violation). Watch minimum stays, per-object transition fees on tiny files, and old versions in versioned buckets.
+            </p>
+          </article>
+
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Provisioning, Deduplication &amp; Compression</h3>
+              <span class="slide-tag">SLIDE 29/43</span>
+            </div>
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker"><span class="hl">THIN</span> VS. <span class="hl">THICK</span> PROVISIONING</div>
+                <p class="cell-mono">3 TB promised (vol 1–3) over 2 TB pool · 1.2 TB used</p>
+                <p class="cell-body">Thin allocates on write (can overcommit — monitor actual pool!). Thick reserves full size upfront.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker"><span class="hl">DEDUPLICATION</span> &amp; <span class="hl">COMPRESSION</span></div>
+                <p class="cell-body">10 VMs from 1 image share OS blocks once. Compression works well on text/logs, poorly on photos/videos. <strong>Encrypted data barely compresses or deduplicates.</strong></p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 6: BACKUPS & RECOVERY TESTING (Slides 30–34)
+             =================================================================== -->
+        <section id="part-6" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 06</span>
+              <h2 class="part-title">Backups &amp; Recovery Testing</h2>
+            </div>
+            <span class="part-slides">SLIDES 30/43 – 34/43</span>
+          </div>
+
+          <!-- Slide 30/43 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">RPO and RTO on a Timeline</h3>
+              <span class="slide-tag">SLIDE 30/43</span>
+            </div>
+            <div class="hairline-grid cols-5">
+              <div class="grid-cell"><div class="cell-kicker">01:00</div><p class="cell-body">Last backup completed.</p></div>
+              <div class="grid-cell grid-cell-hull"><div class="cell-kicker">← 15h RPO →</div><p class="cell-body">Data written after 01:00 is lost.</p></div>
+              <div class="grid-cell grid-cell-signal"><div class="cell-kicker">16:00</div><p class="cell-body"><strong>Failure event!</strong></p></div>
+              <div class="grid-cell grid-cell-hull"><div class="cell-kicker">← 4h RTO →</div><p class="cell-body">Service downtime window.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">20:00</div><p class="cell-body">Service restored online.</p></div>
+            </div>
+          </article>
+
+          <!-- Slide 31/43: Blast Radius Isolation -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">A Copy Is Not Always a Backup (Isolation)</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 31/43</span>
+            </div>
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">PRODUCTION ACCOUNT (SINGLE BLAST RADIUS)</div>
+                <p class="cell-body">Database + live replica (copies deletions/ransomware instantly) + snapshots in the same account → <strong>one stolen admin key deletes all three</strong>.</p>
+              </div>
+              <div class="grid-cell grid-cell-signal">
+                <div class="cell-kicker">SEPARATE BACKUP ACCOUNT (2ND REGION)</div>
+                <p class="cell-body">Locked <span class="hl">immutable (WORM)</span> copies under an isolated identity boundary.</p>
+              </div>
+            </div>
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">LITMUS TEST</span>
+              If an attacker fully controlled the production account, could they delete this copy? If yes, it is <strong>not</strong> a real backup.
+            </div>
+          </article>
+
+          <!-- Slide 32/43: Full, Incremental, Differential -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Backup Types: Full, Incremental, and Differential</h3>
+              <span class="slide-tag">SLIDE 32/43</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Type</th><th>Daily Backup Size</th><th>Thursday Restore Chain</th><th>Trade-Off</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="hl">Full</span></td><td>Largest</td><td class="mono">Latest Full (1 copy)</td><td>Simplest restore; most space &amp; time.</td></tr>
+                  <tr><td><span class="hl">Incremental</span></td><td>Smallest each day</td><td class="mono">Sun Full + Mon + Tue + Wed</td><td>Slowest restore; 1 broken link breaks chain.</td></tr>
+                  <tr><td><span class="hl">Differential</span></td><td>Grows until next Full</td><td class="mono">Sun Full + Wed (always 2)</td><td>Balanced backup growth &amp; fast 2-file restore.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Slides 33/43 & 34/43 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">The <span class="hl">3-2-1-1-0</span> Rule</h3>
+                <span class="slide-tag">SLIDE 33/43</span>
+              </div>
+              <ul class="clean-list">
+                <li><strong>3</strong> copies (prod + 2 backups), <strong>2</strong> storage media/services, <strong>1</strong> offsite (2nd region + separate account).</li>
+                <li><strong>1</strong> immutable/locked (WORM), <strong>0</strong> errors on tested restore.</li>
+                <li>Verify 2nd region is <span class="hl">KVKK</span>-compliant and decryption keys survive the disaster.</li>
+              </ul>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">A Backup Never Restored Is a Hope</h3>
+                <span class="slide-tag">SLIDE 34/43</span>
+              </div>
+              <div class="formula-plate">
+                <span class="f-accent">RESTORE TIME CHECK (5 TB @ 1 Gbps):</span><br />
+                (5 × 10^12 × 8) ÷ 10^9 = 40,000 s ≈ <span class="f-hl">11.1 hours</span> (before overhead!)
+              </div>
+              <ul class="clean-list">
+                <li>Test restores on schedule into a <strong>separate environment</strong> (never overwrite prod).</li>
+                <li>Protect non-exportable KMS keys from deletion; document 3 a.m. restore runbooks.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 7: PROTECTING STORED DATA & RANSOMWARE (Slides 35–38)
+             =================================================================== -->
+        <section id="part-7" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 07</span>
+              <h2 class="part-title">Protecting Stored Data &amp; Ransomware Defense</h2>
+            </div>
+            <span class="part-slides">SLIDES 35/43 – 38/43</span>
+          </div>
+
+          <!-- Slides 35/43 & 36/43 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Object Storage Controls &amp; Versioning + Object Lock Timeline</h3>
+              <div class="tag-group">
+                <span class="slide-tag">SLIDE 35/43</span>
+                <span class="slide-tag">SLIDE 36/43</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Control</th><th>What It Does</th><th>Limits / Nuances</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="hl">Block public access</span></td><td>Account/bucket override blocking accidental public grants</td><td>Enable at account level first.</td></tr>
+                  <tr><td><span class="hl">Time-limited link</span></td><td>Presigned URL / Azure SAS expiring in e.g. 15 min</td><td>Anyone holding link can use it until expiry.</td></tr>
+                  <tr><td><span class="hl">Versioning</span></td><td>Overwrites keep old versions; deletes insert delete marker</td><td>Version-delete permission can still permanently erase v1.</td></tr>
+                  <tr class="row-highlight"><td><span class="hl">Object Lock (WORM)</span></td><td>Blocks version edits/deletes until retention date</td><td><strong>Compliance mode:</strong> even root cannot shorten. <strong>Governance mode:</strong> specially permitted admins can.</td></tr>
+                  <tr><td>Access logs</td><td>Records who read/changed each object and when</td><td>Must be enabled explicitly.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rule-banner">
+              <span class="rule-tag">SLIDE 36 TIMELINE</span>
+              1. Upload v1 → 2. Overwrite (v1, v2) → 3. Delete (adds marker; v1/v2 restorable) → 4. Permanent delete v1: <strong>Versioning-only = v1 gone</strong> vs. <strong>Versioning + Object Lock = REFUSED until lock date</strong>.
+            </div>
+          </article>
+
+          <!-- Slide 37/43: Codefinger Jan 2025 -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Case Study: Codefinger S3 Ransomware (Jan 2025, Halcyon)</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 37/43</span>
+            </div>
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell">
+                <div class="cell-kicker">01 // ENTRY</div>
+                <p class="cell-body">Leaked access keys with read/write.<br /><strong>Control:</strong> roles, short-lived creds, least privilege.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">02 // <span class="hl">SSE-C</span></div>
+                <p class="cell-body">Rewrote objects encrypted with attacker's SSE-C key.<br /><strong>Control:</strong> IAM/bucket policy denying unused SSE-C.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">03 // EXPIRY</div>
+                <p class="cell-body">Set 7-day lifecycle rule to delete originals.<br /><strong>Control:</strong> Versioning + Object Lock + lifecycle alerts.</p>
+              </div>
+              <div class="grid-cell grid-cell-signal">
+                <div class="cell-kicker">04 // EXTORTION</div>
+                <p class="cell-body">Left ransom note in bucket.<br /><strong>Control:</strong> isolated backup account + tested restore.</p>
+              </div>
+            </div>
+            <div class="rule-banner">
+              <span class="rule-tag">SSE-C VS. KMS CMK</span>
+              AWS does not store <strong>SSE-C</strong> keys (only the attacker held it); SSE-C is completely separate from KMS customer-managed keys.
+            </div>
+          </article>
+
+          <!-- Slide 38/43: 5-Scenario Exercise -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Worked Exercise: Name the Storage Problem &amp; Fix</h3>
+              <span class="slide-tag">SLIDE 38/43</span>
+            </div>
+            <ol class="num-list">
+              <li><span class="num-idx">01</span><span><strong>Photo bucket deleted despite 11 nines:</strong> durability does not cover deletion → <span class="hl">versioning + Object Lock</span> &amp; isolated backups.</span></li>
+              <li><span class="num-idx">02</span><span><strong>Snapshots in same account as prod:</strong> one stolen admin key deletes both → separate backup account &amp; region + lock.</span></li>
+              <li><span class="num-idx">03</span><span><strong>Archive invoices needed by tomorrow:</strong> retrieval delay &amp; cost → verify retrieval time beforehand &amp; trigger restore immediately.</span></li>
+              <li><span class="num-idx">04</span><span><strong>DB slow on small VM despite 16k IOPS volume:</strong> VM storage bandwidth cap → confirm with queue depth/throttling metrics before resizing.</span></li>
+              <li><span class="num-idx">05</span><span><strong>Whole bucket made public for 1 price list:</strong> over-exposure → enable <span class="hl">block public access</span> &amp; share single file via <span class="hl">time-limited link</span>.</span></li>
+            </ol>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 8: WRAP-UP, GLOSSARY, SUMMARY & REFERENCES (Slides 39–43)
+             =================================================================== -->
+        <section id="part-8" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 08</span>
+              <h2 class="part-title">Wrap-Up, Master Glossary, Summary &amp; Assignment</h2>
+            </div>
+            <span class="part-slides">SLIDES 39/43 – 43/43</span>
+          </div>
+
+          <!-- Slides 39/43 & 40/43: 20-Term Glossary -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Words from the Storage Topic (20-Term Revision Glossary)</h3>
+              <div class="tag-group">
+                <span class="slide-tag">SLIDE 39/43</span>
+                <span class="slide-tag">SLIDE 40/43</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th style="width: 34%;">Term</th><th>One-Line Meaning</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="hl">Block / file / object</span></td><td>A disk / a shared folder / objects in buckets reached via HTTPS API.</td></tr>
+                  <tr><td><span class="hl">SAN / NAS</span></td><td>On-prem block storage network / network-attached file storage.</td></tr>
+                  <tr><td><span class="hl">NFS / SMB</span></td><td>Network File System (Linux) / Server Message Block (Windows).</td></tr>
+                  <tr><td><span class="hl">Bucket / key / metadata</span></td><td>Container / object's unique flat name / descriptive attributes.</td></tr>
+                  <tr><td><span class="hl">Provision</span></td><td>Reserve capacity or performance in advance and pay for it.</td></tr>
+                  <tr><td><span class="hl">IOPS / throughput / latency</span></td><td>Operations per sec / MiB per sec / time per operation.</td></tr>
+                  <tr><td><span class="hl">Durability / availability</span></td><td>Data still exists over a period / data is reachable right now.</td></tr>
+                  <tr><td><span class="hl">RAID 0 / 1 / 5 / 6 / 10</span></td><td>Striping / mirroring / 1 parity / 2 parities / striped mirrored pairs.</td></tr>
+                  <tr><td><span class="hl">Thin / thick provisioning</span></td><td>Allocate on write (may overcommit) / reserve full size upfront.</td></tr>
+                  <tr><td><span class="hl">Deduplication / compression</span></td><td>Store identical blocks once / store data in fewer bytes.</td></tr>
+                  <tr><td><span class="hl">RPO / RTO</span></td><td>Max acceptable data loss / max acceptable downtime.</td></tr>
+                  <tr><td><span class="hl">LRS / ZRS / GRS</span></td><td>Copies in 1 DC / across zones / across 2 regions.</td></tr>
+                  <tr><td><span class="hl">Synchronous / asynchronous</span></td><td>Confirmed after both copies store it / copy follows later.</td></tr>
+                  <tr><td><span class="hl">Hot / cool / cold / archive</span></td><td>Storage tiers from fast &amp; costly to slow &amp; cheap to store.</td></tr>
+                  <tr><td><span class="hl">Minimum stay</span></td><td>Pay full minimum period even if deleted early.</td></tr>
+                  <tr><td><span class="hl">Lifecycle rule</span></td><td>Automatic tier transition or deletion by age or prefix/tag.</td></tr>
+                  <tr><td><span class="hl">Snapshot / backup</span></td><td>Point-in-time volume copy / isolated, locked, tested restorable copy.</td></tr>
+                  <tr><td><span class="hl">Full / incremental / differential</span></td><td>Everything / changes since last backup / changes since last full.</td></tr>
+                  <tr><td><span class="hl">3-2-1</span></td><td>3 copies, 2 media types, 1 offsite (+ 1 immutable, 0 restore errors).</td></tr>
+                  <tr><td><span class="hl">Versioning / Object Lock</span></td><td>Keep prior versions / WORM lock blocking delete/edit until date.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Slide 41/43: 7-Point Summary -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">7-Point Lecture Summary</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 41/43</span>
+            </div>
+            <ol class="num-list">
+              <li><span class="num-idx">01</span><span>Typical choices: <span class="hl">block</span> for live DBs &amp; OS disks, <span class="hl">file</span> for shared folders, <span class="hl">object</span> for web reads, backups, and archives.</span></li>
+              <li><span class="num-idx">02</span><span>Speed is <span class="hl">IOPS, throughput, and latency</span>; the first limit reached is what you get.</span></li>
+              <li><span class="num-idx">03</span><span><span class="hl">Durability ≠ availability</span>, and neither protects against your own deletion.</span></li>
+              <li><span class="num-idx">04</span><span>Choose redundancy (LRS, ZRS, GRS) by RPO, RTO, and failure scope.</span></li>
+              <li><span class="num-idx">05</span><span><span class="hl">Tiers and lifecycle rules</span> cut cost dramatically; watch minimum stays and retrieval delays.</span></li>
+              <li><span class="num-idx">06</span><span>A real backup survives a stolen admin key: separate account, locked, usable keys, tested restore.</span></li>
+              <li><span class="num-idx">07</span><span>Block public access, share via time-limited links, and lock what must not change.</span></li>
+            </ol>
+          </article>
+
+          <!-- Slides 42/43 & 43/43 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">What to Do Next (3 Paper Tasks)</h3>
+                <span class="slide-tag">SLIDE 42/43</span>
+              </div>
+              <p class="plate-copy"><strong>Reading:</strong> Module 8 in full + self-checks. Preview Module 9, <em>Managing Cloud Performance</em>.</p>
+              <ol class="num-list">
+                <li><span class="num-idx">T1</span><span>For all 5 shop data sets (DB, photos, templates, invoices, logs), choose kind, tier, and redundancy with a 1-line reason.</span></li>
+                <li><span class="num-idx">T2</span><span>Write a lifecycle rule for 20 TB of logs kept 1 year (Slide 27 prices); compute cost with vs. without the rule.</span></li>
+                <li><span class="num-idx">T3</span><span>Design the DB backup plan: frequency, type, location, lock protection, and restore test procedure.</span></li>
+              </ol>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">References &amp; Study Legend</h3>
+                <span class="slide-tag">SLIDE 43/43</span>
+              </div>
+              <ul class="clean-list" style="font-size: 0.78rem;">
+                <li>West, J. (2023). <em>CompTIA Cloud+ Guide to Cloud Computing</em>, 2nd ed. Cengage, Module 8.</li>
+                <li>Patterson, D., Gibson, G., Katz, R. (1988). <em>A Case for Redundant Arrays of Inexpensive Disks (RAID)</em>. ACM SIGMOD.</li>
+                <li>AWS S3 User Guide (“Storage classes”, “Object Lock”) &amp; Amazon EBS volume types.</li>
+                <li>Google Cloud Storage classes; Microsoft Azure access tiers &amp; storage redundancy.</li>
+                <li>Halcyon RISE Team (Jan 2025). <em>Ransomware Encrypting S3 Buckets with SSE-C</em>.</li>
+                <li>CompTIA. <em>Cloud+ (CV0-004) Exam Objectives</em>.</li>
+              </ul>
+              <div class="rule-banner" style="margin-top: auto;">
+                <span class="rule-tag">HIGHLIGHT SYSTEM</span>
+                Core exam keywords are marked in borderless yellow (<span class="hl">Exam Keyword</span>). Toggle ON/OFF in the left menu or press <strong>[H]</strong>; switch Night/Day with <strong>[T]</strong>.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Colophon Footer -->
+        <footer class="page-colophon">
+          <span>SEN421 · CLOUD STORAGE · MODULE 08 (SLIDES 01–43)</span>
+          <div class="colophon-links">
+            <a href="7.html">← M7</a>
+            <a href="../index.html">SEN421 PORTAL ↗</a>
+            <a href="9.html">M9 →</a>
+            <a href="https://imd64.github.io/">RETURN TO NEXUS HUB ↗</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const root = document.documentElement;
+      const body = document.body;
+
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeState = document.getElementById("theme-state");
+      const hlToggle = document.getElementById("hl-toggle");
+      const hlState = document.getElementById("hl-state");
+      const railToggle = document.getElementById("rail-toggle");
+      const railCloseMobile = document.getElementById("rail-close-mobile");
+      const railBackdrop = document.getElementById("rail-backdrop");
+      const progressBar = document.getElementById("progress-bar");
+      const topbarPct = document.getElementById("topbar-pct");
+      const railProgress = document.getElementById("rail-progress");
+
+      const tabOutline = document.getElementById("tab-btn-outline");
+      const tabModules = document.getElementById("tab-btn-modules");
+      const panelOutline = document.getElementById("panel-outline");
+      const panelModules = document.getElementById("panel-modules");
+
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const sections = tocLinks
+        .map((link) => document.getElementById(link.dataset.section))
+        .filter(Boolean);
+
+      /* 1. Theme Persistence (nexus-theme) */
+      function getInitialTheme() {
+        try {
+          const saved = localStorage.getItem("nexus-theme");
+          if (saved === "light" || saved === "dark") return saved;
+        } catch (_) {}
+        return "dark";
+      }
+
+      function applyTheme(theme, persist) {
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          if (themeState) themeState.textContent = "DAY";
+        } else {
+          root.removeAttribute("data-theme");
+          if (themeState) themeState.textContent = "NIGHT";
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("nexus-theme", theme);
+          } catch (_) {}
+        }
+      }
+
+      function toggleTheme() {
+        const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+        applyTheme(current === "dark" ? "light" : "dark", true);
+      }
+
+      applyTheme(getInitialTheme(), false);
+      themeToggle?.addEventListener("click", toggleTheme);
+
+      /* 2. Yellow Keyword Highlight Toggle (nexus-highlights) */
+      function applyHighlights(enabled, persist) {
+        root.classList.toggle("hl-off", !enabled);
+        if (hlToggle) hlToggle.setAttribute("aria-pressed", String(enabled));
+        if (hlState) hlState.textContent = enabled ? "ON" : "OFF";
+        if (persist) {
+          try {
+            localStorage.setItem("nexus-highlights", enabled ? "on" : "off");
+          } catch (_) {}
+        }
+      }
+
+      const savedHL = (() => {
+        try {
+          return localStorage.getItem("nexus-highlights");
+        } catch (_) {
+          return null;
+        }
+      })();
+      applyHighlights(savedHL !== "off", false);
+
+      function toggleHighlights() {
+        applyHighlights(root.classList.contains("hl-off"), true);
+      }
+
+      hlToggle?.addEventListener("click", toggleHighlights);
+
+      /* 3. Cross-Tab Real-Time Sync */
+      window.addEventListener("storage", (event) => {
+        if (event.key === "nexus-theme") {
+          applyTheme(event.newValue === "light" ? "light" : "dark", false);
+        } else if (event.key === "nexus-highlights") {
+          applyHighlights(event.newValue !== "off", false);
+        }
+      });
+
+      /* 4. Rail Tabs */
+      function switchTab(which) {
+        const showOutline = which === "outline";
+        tabOutline?.classList.toggle("is-active", showOutline);
+        tabModules?.classList.toggle("is-active", !showOutline);
+        tabOutline?.setAttribute("aria-selected", String(showOutline));
+        tabModules?.setAttribute("aria-selected", String(!showOutline));
+        panelOutline?.classList.toggle("is-hidden", !showOutline);
+        panelModules?.classList.toggle("is-hidden", showOutline);
+      }
+
+      tabOutline?.addEventListener("click", () => switchTab("outline"));
+      tabModules?.addEventListener("click", () => switchTab("modules"));
+
+      /* 5. Left Instrument Rail Collapse (Desktop) & Drawer (Mobile) */
+      function isMobileViewport() {
+        return window.innerWidth <= 1080;
+      }
+
+      function closeMobileRail() {
+        body.classList.remove("rail-open-mobile");
+        railToggle?.setAttribute("aria-expanded", "false");
+      }
+
+      try {
+        if (!isMobileViewport() && localStorage.getItem("nexus-rail-collapsed") === "true") {
+          body.classList.add("rail-collapsed");
+          railToggle?.setAttribute("aria-expanded", "false");
+        }
+      } catch (_) {}
+
+      function toggleRail() {
+        if (isMobileViewport()) {
+          const opening = !body.classList.contains("rail-open-mobile");
+          body.classList.toggle("rail-open-mobile", opening);
+          railToggle?.setAttribute("aria-expanded", String(opening));
+        } else {
+          const collapsing = !body.classList.contains("rail-collapsed");
+          body.classList.toggle("rail-collapsed", collapsing);
+          railToggle?.setAttribute("aria-expanded", String(!collapsing));
+          try {
+            localStorage.setItem("nexus-rail-collapsed", String(collapsing));
+          } catch (_) {}
+        }
+      }
+
+      railToggle?.addEventListener("click", toggleRail);
+      railCloseMobile?.addEventListener("click", closeMobileRail);
+      railBackdrop?.addEventListener("click", closeMobileRail);
+
+      tocLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (isMobileViewport()) closeMobileRail();
+        });
+      });
+
+      /* 6. Keyboard Shortcuts */
+      document.addEventListener("keydown", (event) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if (
+          (event.ctrlKey && event.key.toLowerCase() === "b") ||
+          (!event.ctrlKey && !event.metaKey && !event.altKey && event.key === "[")
+        ) {
+          event.preventDefault();
+          toggleRail();
+          return;
+        }
+
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+        const key = event.key.toLowerCase();
+        if (key === "t") {
+          event.preventDefault();
+          toggleTheme();
+        } else if (key === "h") {
+          event.preventDefault();
+          toggleHighlights();
+        } else if (key === "escape" && body.classList.contains("rail-open-mobile")) {
+          closeMobileRail();
+        }
+      });
+
+      /* 7. Scroll Progress & ScrollSpy */
+      function updateScrollTelemetry() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+        const pctStr = String(pct).padStart(2, "0") + "%";
+
+        if (progressBar) progressBar.style.width = pct + "%";
+        if (topbarPct) topbarPct.textContent = pctStr + " READ";
+        if (railProgress) railProgress.textContent = pctStr;
+
+        let activeId = sections[0]?.id || "";
+        const offset = 140;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= offset) {
+            activeId = sec.id;
+          }
+        }
+        tocLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.dataset.section === activeId);
+        });
+      }
+
+      window.addEventListener("scroll", updateScrollTelemetry, { passive: true });
+      window.addEventListener("resize", updateScrollTelemetry, { passive: true });
+      updateScrollTelemetry();
+    })();
+  </script>
+</body>
+</html>

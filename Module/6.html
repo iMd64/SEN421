@@ -1,0 +1,2985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEN421 · M06 — Securing Cloud Resources | NEXUS Study Core</title>
+  <meta name="description" content="Complete exam study notes for SEN421 Cloud Architecture and Services Module 6: Securing Cloud Resources (Slides 01/38–38/38). Istanbul Aydın University, Dept. of Computer Engineering." />
+
+  <!-- Distinctive Editorial & Technical Typefaces: Syne, IBM Plex Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Inline SVG Orbital Reticle Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2307080A'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23ECE9E2' stroke-width='1.5'/><line x1='16' y1='2' x2='16' y2='30' stroke='%23646B78' stroke-width='1'/><line x1='2' y1='16' x2='30' y2='16' stroke='%23646B78' stroke-width='1'/><rect x='13.5' y='13.5' width='5' height='5' fill='%23FF4D00'/></svg>" />
+
+  <!-- Instant Anti-FOUC Theme & Highlight Hydration -->
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("nexus-theme");
+        if (theme === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+        var hl = localStorage.getItem("nexus-highlights");
+        if (hl === "off") {
+          document.documentElement.classList.add("hl-off");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       NEXUS STUDY CORE — SEN421 // MODULE 06: SECURING CLOUD RESOURCES
+       Art Direction: Orbital Flight-Manual Brutalism
+       Zero gradients · Zero glassmorphism · Zero drop shadows · Strict 0px radii
+       ========================================================================== */
+
+    :root {
+      /* Orbital Night Deck (Default) */
+      --void: #07080a;
+      --hull: #0f1115;
+      --hull-elevated: #15181f;
+      --ink: #ece9e2;
+      --ink-secondary: #9aa0ac;
+      --ink-dim: #646b78;
+      --rule: #232730;
+      --rule-strong: #3d4454;
+
+      /* Aerospace Signal & Crimson Accents */
+      --signal: #ff4d00;
+      --on-signal: #07080a;
+      --titanium: #c8bfa8;
+      --crimson: #be123c;
+      --crimson-hover: #e11d48;
+      --on-crimson: #ffffff;
+
+      /* Single Borderless Yellow Keyword Highlight */
+      --hl-bg: rgba(250, 204, 21, 0.22);
+      --hl-ink: #fef08a;
+
+      /* Typography — Strictly Syne, IBM Plex Sans, IBM Plex Mono */
+      --font-display: "Syne", "Arial Black", sans-serif;
+      --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+      --rail-width: 292px;
+      --topbar-height: 54px;
+      --ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="light"] {
+      /* Lunar Daylight Manual */
+      --void: #eae6dc;
+      --hull: #e1ddd2;
+      --hull-elevated: #d6d1c4;
+      --ink: #111317;
+      --ink-secondary: #414650;
+      --ink-dim: #6b707a;
+      --rule: #c2bcb1;
+      --rule-strong: #111317;
+
+      --signal: #d43800;
+      --on-signal: #faf8f2;
+      --titanium: #6e6146;
+      --crimson: #9f1239;
+      --crimson-hover: #be123c;
+      --on-crimson: #ffffff;
+
+      --hl-bg: #fde047;
+      --hl-ink: #111317;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--void);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--void);
+      color: var(--ink);
+      line-height: 1.62;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    ::selection {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: -2px;
+    }
+
+    /* ==========================================================================
+       SINGLE BORDERLESS YELLOW KEYWORD HIGHLIGHTER (.hl)
+       ========================================================================== */
+    .hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      padding: 0.04em 0.28em;
+      margin: 0 0.02em;
+      border: none;
+      border-bottom: none;
+      border-radius: 0;
+      font-weight: 600;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    html.hl-off .hl {
+      background-color: transparent !important;
+      color: inherit !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-bottom: none !important;
+      font-weight: inherit !important;
+    }
+
+    /* Monospace Code / Formula Token */
+    .code-tok {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      padding: 0.06em 0.36em;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       APP SHELL: LEFT INSTRUMENT RAIL + MAIN STUDY STREAM
+       ========================================================================== */
+    .app-layout {
+      display: grid;
+      grid-template-columns: var(--rail-width) minmax(0, 1fr);
+      min-height: 100vh;
+      transition: grid-template-columns 0.2s var(--ease-mech);
+    }
+
+    body.rail-collapsed .app-layout {
+      grid-template-columns: 0px minmax(0, 1fr);
+    }
+
+    .left-rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background-color: var(--hull);
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 90;
+      transition: transform 0.2s var(--ease-mech), opacity 0.15s ease;
+    }
+
+    body.rail-collapsed .left-rail {
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+      border-right: none;
+    }
+
+    .rail-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: var(--topbar-height);
+      flex-shrink: 0;
+    }
+
+    .hub-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+    }
+
+    .hub-back:hover {
+      color: var(--signal);
+    }
+
+    .rail-close-mobile {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    /* Course Dossier Plate */
+    .rail-course {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      border-left: 3px solid var(--signal);
+      flex-shrink: 0;
+    }
+
+    .rail-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .rail-code {
+      color: var(--signal);
+      font-weight: 600;
+    }
+
+    .rail-week {
+      color: var(--titanium);
+    }
+
+    .rail-course-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .rail-course-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-dim);
+      margin-top: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Pinned Crimson Final Exam Shortcut */
+    .rail-final-wrap {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--hull-elevated);
+      flex-shrink: 0;
+    }
+
+    .rail-final-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+      border: 1px solid var(--crimson);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .rail-final-link:hover {
+      background-color: var(--crimson-hover);
+      border-color: var(--crimson-hover);
+    }
+
+    .rail-final-badge {
+      padding: 1px 5px;
+      background-color: var(--void);
+      color: var(--ink);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      margin-right: 6px;
+    }
+
+    /* Controls Cluster inside Left Menu */
+    .rail-controls {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .rail-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .control-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.07em;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .control-btn:hover {
+      border-color: var(--ink);
+      background-color: var(--hull-elevated);
+    }
+
+    .control-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .keycap {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--rule-strong);
+      font-size: 0.63rem;
+      color: var(--titanium);
+      flex-shrink: 0;
+    }
+
+    .state-pill {
+      padding: 2px 6px;
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-secondary);
+    }
+
+    .control-btn[aria-pressed="true"] .state-pill-hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      border-color: transparent;
+    }
+
+    /* Rail Switcher Tabs (OUTLINE / MODULES (9)) */
+    .rail-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      flex-shrink: 0;
+    }
+
+    .rail-tab-btn {
+      padding: 10px 8px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      color: var(--ink-dim);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .rail-tab-btn:first-child {
+      border-right: 1px solid var(--rule);
+    }
+
+    .rail-tab-btn:hover {
+      color: var(--ink);
+      background-color: var(--hull);
+    }
+
+    .rail-tab-btn.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--signal);
+      background-color: var(--hull);
+    }
+
+    .rail-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rail-panel.is-hidden {
+      display: none;
+    }
+
+    /* TOC Index in Left Rail */
+    .rail-nav {
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rail-nav .rail-section-label {
+      padding: 0 6px 6px;
+    }
+
+    .toc-link {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+      padding: 6px 8px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.77rem;
+      line-height: 1.28;
+      border-left: 2px solid transparent;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .toc-link:hover {
+      background-color: var(--void);
+      color: var(--ink);
+    }
+
+    .toc-link.is-active {
+      background-color: var(--void);
+      color: var(--ink);
+      border-left-color: var(--signal);
+      font-weight: 600;
+    }
+
+    .toc-slide {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc-link.is-active .toc-slide {
+      color: var(--signal);
+    }
+
+    /* Modules Directory List */
+    .mod-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mod-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 10px;
+      background-color: var(--void);
+      border: 1px solid var(--rule);
+      text-decoration: none;
+      color: var(--ink-secondary);
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .mod-link:hover {
+      border-color: var(--rule-strong);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-current {
+      border-color: var(--signal);
+      border-left: 3px solid var(--signal);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-crimson {
+      border-color: var(--crimson);
+      border-left: 3px solid var(--crimson);
+    }
+
+    .mod-link.is-crimson:hover {
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+    }
+
+    .mod-link.is-crimson:hover .mod-name,
+    .mod-link.is-crimson:hover .mod-badge,
+    .mod-link.is-crimson:hover .mod-slides {
+      color: var(--on-crimson);
+    }
+
+    .mod-link-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+    }
+
+    .mod-badge {
+      color: var(--titanium);
+      font-weight: 600;
+    }
+
+    .mod-link.is-current .mod-badge {
+      color: var(--signal);
+    }
+
+    .mod-link.is-crimson .mod-badge {
+      color: var(--crimson-hover);
+    }
+
+    .mod-slides {
+      color: var(--ink-dim);
+    }
+
+    .mod-name {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    /* Exam Formula & Deadline Box in Left Rail */
+    .rail-cheat {
+      margin-top: auto;
+      padding: 14px 18px;
+      border-top: 1px solid var(--rule);
+      background-color: var(--void);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cheat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+    }
+
+    .cheat-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cheat-key {
+      color: var(--titanium);
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+    }
+
+    .cheat-val {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rail-footer {
+      padding: 11px 18px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.07em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       TOP STICKY TELEMETRY BAR
+       ========================================================================== */
+    .main-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      height: var(--topbar-height);
+      background-color: var(--void);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 clamp(16px, 3vw, 40px);
+    }
+
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      pointer-events: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--signal);
+      transition: width 0.08s linear;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .rail-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 10px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rail-toggle-btn:hover {
+      background-color: var(--ink);
+      color: var(--void);
+      border-color: var(--ink);
+    }
+
+    .breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb strong {
+      color: var(--signal);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-secondary);
+    }
+
+    .status-square {
+      width: 6px;
+      height: 6px;
+      background-color: var(--signal);
+      display: inline-block;
+    }
+
+    .rail-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(7, 8, 10, 0.74);
+      z-index: 85;
+    }
+
+    /* ==========================================================================
+       CONTENT STREAM & STRUCTURAL PRIMITIVES
+       ========================================================================== */
+    .study-stream {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 48px) clamp(16px, 3.5vw, 44px) 96px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(44px, 5.5vw, 68px);
+    }
+
+    .part-block {
+      scroll-margin-top: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding-top: 10px;
+      padding-bottom: 14px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .part-header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .part-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+    }
+
+    .part-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .part-slides {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial Masthead Hero */
+    .dossier-hero {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(24px, 3.5vw, 38px) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1.1fr);
+      gap: 28px;
+      align-items: end;
+    }
+
+    .hero-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--titanium);
+      margin-bottom: 14px;
+    }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      background-color: var(--ink);
+      color: var(--void);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      white-space: nowrap;
+    }
+
+    .slide-tag-signal {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .dossier-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .dossier-meta {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .dossier-meta strong {
+      color: var(--ink);
+    }
+
+    /* Machined 12px 45-degree Chamfered Monolith Box (ONLY chamfered element) */
+    .monolith-box {
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      padding: 18px 20px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .monolith-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.13em;
+      color: var(--signal);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .monolith-body {
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .monolith-body strong {
+      color: var(--ink);
+    }
+
+    /* Slide Plate Card (Flat Matte, Sharp Hairlines) */
+    .slide-plate {
+      border: 1px solid var(--rule);
+      background-color: var(--void);
+      padding: clamp(20px, 2.8vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .slide-plate-accent {
+      border-top: 2px solid var(--signal);
+    }
+
+    .plate-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .plate-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 1.9vw, 1.38rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .tag-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .plate-copy {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .plate-copy strong {
+      color: var(--ink);
+    }
+
+    /* Hairline Grids (1px structural grid, zero rounded cards) */
+    .hairline-grid {
+      display: grid;
+      gap: 1px;
+      background-color: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .grid-cell {
+      background-color: var(--void);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .grid-cell-hull {
+      background-color: var(--hull);
+    }
+
+    .grid-cell-signal {
+      background-color: var(--hull-elevated);
+      border-top: 2px solid var(--signal);
+    }
+
+    .cell-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--signal);
+      text-transform: uppercase;
+    }
+
+    .cell-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .cell-metric {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cell-body {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .cell-body strong {
+      color: var(--ink);
+    }
+
+    .cell-mono {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--titanium);
+      line-height: 1.5;
+    }
+
+    .cell-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Rule Banners */
+    .rule-banner {
+      padding: 14px 18px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--signal);
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .rule-banner strong {
+      color: var(--ink);
+    }
+
+    .rule-banner-strong {
+      background-color: var(--hull-elevated);
+      border-color: var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      color: var(--ink);
+    }
+
+    .rule-tag {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+      text-transform: uppercase;
+      margin-right: 8px;
+    }
+
+    /* Clean Bullet & Numbered Lists */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .clean-list li {
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.56;
+    }
+
+    .clean-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--signal);
+      font-family: var(--font-mono);
+    }
+
+    .clean-list strong {
+      color: var(--ink);
+    }
+
+    .num-list {
+      list-style: none;
+      border: 1px solid var(--rule);
+      background-color: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .num-list li {
+      background-color: var(--void);
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+    }
+
+    .num-list strong {
+      color: var(--ink);
+    }
+
+    .num-idx {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--signal);
+    }
+
+    /* Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule-strong);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.84rem;
+    }
+
+    .data-table thead {
+      background-color: var(--hull);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .data-table th {
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--titanium);
+    }
+
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-secondary);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover {
+      background-color: var(--hull);
+    }
+
+    .data-table td strong,
+    .data-table td:first-child {
+      color: var(--ink);
+    }
+
+    .data-table .center {
+      text-align: center;
+    }
+
+    .data-table .mono {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-locked td {
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    /* Shared Responsibility Ownership Badges (Slide 7) */
+    .owner-you {
+      display: inline-block;
+      min-width: 92px;
+      padding: 3px 8px;
+      background-color: var(--signal);
+      color: var(--on-signal);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .owner-provider {
+      display: inline-block;
+      min-width: 92px;
+      padding: 3px 8px;
+      background-color: var(--hull);
+      color: var(--ink-secondary);
+      border: 1px solid var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .owner-shared {
+      display: inline-block;
+      min-width: 92px;
+      padding: 3px 8px;
+      background-color: var(--hull-elevated);
+      color: var(--titanium);
+      border: 1px solid var(--titanium);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Defense in Depth Nested Concentric Structural Schematic (Slide 8) */
+    .did-layer {
+      border: 1px solid var(--rule-strong);
+      background-color: var(--void);
+      padding: 10px 12px 12px;
+    }
+
+    .did-layer-hull {
+      background-color: var(--hull);
+    }
+
+    .did-layer-elev {
+      background-color: var(--hull-elevated);
+    }
+
+    .did-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--titanium);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .did-core {
+      background-color: var(--signal);
+      color: var(--on-signal);
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* Formula Plate */
+    .formula-bar {
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      padding: 13px 18px;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    /* Architectural Diagram Plates */
+    .diagram-frame {
+      background-color: var(--hull);
+      border: 1px solid var(--rule);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .diagram-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Splits */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .split-7-5 {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Colophon Footer */
+    .page-colophon {
+      margin-top: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-strong);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+    }
+
+    .colophon-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .colophon-links a {
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--rule-strong);
+      padding: 6px 12px;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .colophon-links a:hover {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .app-layout,
+      body.rail-collapsed .app-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .left-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(304px, 88vw);
+        transform: translateX(-100%);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      body.rail-open-mobile .left-rail {
+        transform: translateX(0);
+      }
+
+      body.rail-open-mobile .rail-backdrop {
+        display: block;
+      }
+
+      .rail-close-mobile {
+        display: inline-block;
+      }
+
+      .dossier-hero,
+      .split-7-5 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .split-2,
+      .cols-2,
+      .cols-3,
+      .cols-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .code-tok {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .topbar-right .hide-sm {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="rail-backdrop" id="rail-backdrop" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <!-- =====================================================================
+         LEFT INSTRUMENT RAIL (Navigation + Controls + 2-Tab Switcher)
+         ===================================================================== -->
+    <aside class="left-rail" id="left-rail" aria-label="Course navigation and study controls">
+      <div class="rail-header">
+        <a href="https://imd64.github.io/" class="hub-back" title="Return to NEXUS Hub">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <line x1="0" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <rect x="9.5" y="9.5" width="5" height="5" fill="var(--signal)" />
+          </svg>
+          <span>NEXUS HUB</span>
+        </a>
+        <button type="button" class="rail-close-mobile" id="rail-close-mobile" aria-label="Close navigation menu">CLOSE</button>
+      </div>
+
+      <!-- Course Dossier Plate -->
+      <div class="rail-course">
+        <div class="rail-code-row">
+          <span class="rail-code">SEN421</span>
+          <span class="rail-week">MODULE 06</span>
+        </div>
+        <div class="rail-course-title">Securing Cloud Resources</div>
+        <div class="rail-course-sub">SLIDES 01–38 · EXAM NOTES</div>
+      </div>
+
+      <!-- Pinned Crimson Final Exam Shortcut -->
+      <div class="rail-final-wrap">
+        <a href="../Exam/final.html" class="rail-final-link">
+          <span><span class="rail-final-badge">FINAL</span>Final Exam Roadmap</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Instrument Controls -->
+      <div class="rail-controls">
+        <div class="rail-section-label">INSTRUMENT CONTROLS</div>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="hl-toggle"
+          aria-pressed="true"
+          title="Toggle yellow keyword highlights (Shortcut: H)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">H</span>
+            <span>HIGHLIGHTS</span>
+          </span>
+          <span class="state-pill state-pill-hl" id="hl-state">ON</span>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="theme-toggle"
+          title="Toggle Night Deck / Day Manual theme (Shortcut: T)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">T</span>
+            <span>THEME</span>
+          </span>
+          <span class="state-pill" id="theme-state">NIGHT</span>
+        </button>
+      </div>
+
+      <!-- Two-Tab Switcher: OUTLINE / MODULES (9) -->
+      <div class="rail-tabs" role="tablist" aria-label="Sidebar views">
+        <button type="button" class="rail-tab-btn is-active" id="tab-btn-outline" role="tab" aria-selected="true" aria-controls="panel-outline">OUTLINE</button>
+        <button type="button" class="rail-tab-btn" id="tab-btn-modules" role="tab" aria-selected="false" aria-controls="panel-modules">MODULES (9)</button>
+      </div>
+
+      <!-- TAB 1: OUTLINE + EXAM FORMULA & DEADLINE BOX -->
+      <div class="rail-panel" id="panel-outline" role="tabpanel" aria-labelledby="tab-btn-outline">
+        <nav class="rail-nav" aria-label="Module 6 outline">
+          <div class="rail-section-label">MODULE 06 INDEX (38 SLIDES)</div>
+          <a href="#overview" class="toc-link is-active" data-section="overview">
+            <span class="toc-slide">01–02</span>
+            <span>0. Title &amp; Objectives</span>
+          </a>
+          <a href="#part-1" class="toc-link" data-section="part-1">
+            <span class="toc-slide">03–05</span>
+            <span>1. What Goes Wrong</span>
+          </a>
+          <a href="#part-2" class="toc-link" data-section="part-2">
+            <span class="toc-slide">06–09</span>
+            <span>2. Security Principles</span>
+          </a>
+          <a href="#part-3" class="toc-link" data-section="part-3">
+            <span class="toc-slide">10–12</span>
+            <span>3. Risk &amp; ALE Math</span>
+          </a>
+          <a href="#part-4" class="toc-link" data-section="part-4">
+            <span class="toc-slide">13–19</span>
+            <span>4. Encryption &amp; Keys</span>
+          </a>
+          <a href="#part-5" class="toc-link" data-section="part-5">
+            <span class="toc-slide">20–24</span>
+            <span>5. Data &amp; Law (KVKK/GDPR)</span>
+          </a>
+          <a href="#part-6" class="toc-link" data-section="part-6">
+            <span class="toc-slide">25–28</span>
+            <span>6. Hardening &amp; Edge</span>
+          </a>
+          <a href="#part-7" class="toc-link" data-section="part-7">
+            <span class="toc-slide">29–33</span>
+            <span>7. Detection &amp; Response</span>
+          </a>
+          <a href="#part-8" class="toc-link" data-section="part-8">
+            <span class="toc-slide">34–38</span>
+            <span>8. Glossary &amp; Summary</span>
+          </a>
+        </nav>
+
+        <div class="rail-cheat">
+          <div class="rail-section-label">EXAM FORMULA &amp; DEADLINE BOX</div>
+          <div class="cheat-row"><span class="cheat-key">Risk Model</span><span class="cheat-val">Risk = Likelihood × Impact</span></div>
+          <div class="cheat-row"><span class="cheat-key">Single Loss</span><span class="cheat-val">SLE = Value × EF</span></div>
+          <div class="cheat-row"><span class="cheat-key">Annual Loss</span><span class="cheat-val">ALE = SLE × ARO</span></div>
+          <div class="cheat-row"><span class="cheat-key">Breach Notice</span><span class="cheat-val"><span class="hl">≤ 72 hours</span></span></div>
+          <div class="cheat-row"><span class="cheat-key">KVKK Contract</span><span class="cheat-val"><span class="hl">5 business days</span></span></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: COMPLETE COURSE DIRECTORY (9 MODULES + EXAM HUBS) -->
+      <div class="rail-panel is-hidden" id="panel-modules" role="tabpanel" aria-labelledby="tab-btn-modules">
+        <div class="mod-list">
+          <div class="rail-section-label">SEN421 COURSE DIRECTORY</div>
+          <a href="../index.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">PORTAL</span><span class="mod-slides">HUB</span></div>
+            <div class="mod-name">Master Study Portal</div>
+          </a>
+          <a href="../Exam/final.html" class="mod-link is-crimson">
+            <div class="mod-link-top"><span class="mod-badge">FINAL</span><span class="mod-slides">380 SLIDES</span></div>
+            <div class="mod-name">Final Exam Roadmap &amp; Vault</div>
+          </a>
+          <a href="../Exam/midterm.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">MIDTERM</span><span class="mod-slides">42 Qs</span></div>
+            <div class="mod-name">42 Scenario Questions</div>
+          </a>
+          <a href="1_2.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M1 &amp; 2</span><span class="mod-slides">53 Slides</span></div>
+            <div class="mod-name">Cloud Computing &amp; Virtual Hardware</div>
+          </a>
+          <a href="3.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M3</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Migration to the Cloud</div>
+          </a>
+          <a href="4.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M4</span><span class="mod-slides">34 Slides</span></div>
+            <div class="mod-name">Cloud Networking</div>
+          </a>
+          <a href="5.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M5</span><span class="mod-slides">42 Slides</span></div>
+            <div class="mod-name">Cloud Connectivity &amp; Troubleshooting</div>
+          </a>
+          <a href="6.html" class="mod-link is-current" aria-current="page">
+            <div class="mod-link-top"><span class="mod-badge">M6</span><span class="mod-slides">ACTIVE · 38</span></div>
+            <div class="mod-name">Securing Cloud Resources</div>
+          </a>
+          <a href="7.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M7</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Identity &amp; Access Management</div>
+          </a>
+          <a href="8.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M8</span><span class="mod-slides">43 Slides</span></div>
+            <div class="mod-name">Cloud Storage</div>
+          </a>
+          <a href="9.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M9</span><span class="mod-slides">49 Slides</span></div>
+            <div class="mod-name">Managing Cloud Performance</div>
+          </a>
+          <a href="10.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M10</span><span class="mod-slides">47 Slides</span></div>
+            <div class="mod-name">Cloud Automation</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        <span>[T] THEME · [H] HL</span>
+        <span id="rail-progress">00%</span>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         MAIN STUDY STREAM
+         ===================================================================== -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="rail-toggle-btn" id="rail-toggle" aria-expanded="true" aria-controls="left-rail">
+            <span aria-hidden="true">☰</span>
+            <span>MENU</span>
+          </button>
+          <div class="breadcrumb">
+            SEN421 <strong>//</strong> MODULE 06: SECURING CLOUD RESOURCES
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="status-indicator hide-sm">
+            <span class="status-square" aria-hidden="true"></span>
+            <span>38 SLIDES INDEXED</span>
+          </span>
+          <span id="topbar-pct">00% READ</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </header>
+
+      <main class="study-stream">
+        <!-- ===================================================================
+             OVERVIEW: HERO MASTHEAD, OBJECTIVES & 8-PART PLAN (Slides 1–2)
+             =================================================================== -->
+        <section id="overview" class="part-block">
+          <div class="dossier-hero">
+            <div>
+              <div class="hero-kicker">
+                <span class="slide-tag">SLIDE 01/38</span>
+                <span class="slide-tag">SLIDE 02/38</span>
+                <span>ISTANBUL AYDIN UNIVERSITY · COMPUTER ENGINEERING</span>
+              </div>
+
+              <h1 class="dossier-title">Securing Cloud Resources</h1>
+
+              <p class="dossier-meta">
+                <strong>Instructor:</strong> Dr. Hazm Talab · <strong>Semester:</strong> Fall Semester<br />
+                <strong>Reading:</strong> West, J. <em>CompTIA Cloud+ Guide to Cloud Computing</em>, 2nd ed., Cengage, 2023, <span class="hl">Module 6</span>.
+              </p>
+            </div>
+
+            <div class="monolith-box">
+              <span class="monolith-label">SLIDE 02/38 // LEARNING OBJECTIVES</span>
+              <ul class="clean-list">
+                <li>Split security duties between <span class="hl">provider</span> and <span class="hl">customer</span>, and rank controls by risk (<span class="code-tok">ALE</span>);</li>
+                <li>Choose who holds the <span class="hl">encryption keys</span> and explain <span class="hl">envelope encryption</span>;</li>
+                <li>Outline an <span class="hl">incident response</span>, including when <span class="hl">legal notification</span> must be assessed.</li>
+              </ul>
+            </div>
+          </div>
+
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h2 class="plate-title">Today's Plan — 8 Core Parts</h2>
+              <span class="slide-tag">SLIDE 02/38</span>
+            </div>
+
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell"><span class="cell-mono">01 · Starting simple: what goes wrong</span></div>
+              <div class="grid-cell"><span class="cell-mono">02 · Security principles</span></div>
+              <div class="grid-cell"><span class="cell-mono">03 · Risk: deciding what is worth protecting</span></div>
+              <div class="grid-cell"><span class="cell-mono">04 · Encryption and keys</span></div>
+              <div class="grid-cell"><span class="cell-mono">05 · Protecting data, and what the law requires</span></div>
+              <div class="grid-cell"><span class="cell-mono">06 · Hardening machines &amp; the network edge</span></div>
+              <div class="grid-cell"><span class="cell-mono">07 · Detecting and responding to attacks</span></div>
+              <div class="grid-cell"><span class="cell-mono">08 · Wrap-up and assignment</span></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 1: STARTING SIMPLE — WHAT GOES WRONG (Slides 3–5)
+             =================================================================== -->
+        <section id="part-1" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 01</span>
+              <h2 class="part-title">Starting Simple: What Goes Wrong in the Cloud</h2>
+            </div>
+            <span class="part-slides">SLIDES 03/38 – 05/38</span>
+          </div>
+
+          <!-- Slide 3/38 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Where We Are &amp; Today's Core Security Question</h3>
+              <span class="slide-tag">SLIDE 03/38</span>
+            </div>
+            <ul class="clean-list">
+              <li>Workloads were migrated, placed in <span class="hl">private subnets</span>, and given <span class="hl">firewall rules</span>.</li>
+              <li>The cloud network was connected to the office by <span class="hl">VPN</span> or a <span class="hl">dedicated link</span>.</li>
+              <li>We learned how to diagnose what blocks a connection.</li>
+            </ul>
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">TODAY'S QUESTION</span>
+              Customer records, payments, and staff data now live in cloud services we do not own, with selected entry points open to the internet. <strong>How do we keep the wrong people out, and how do we know when they got in?</strong>
+            </div>
+          </article>
+
+          <!-- Slide 4/38 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Protecting a House vs. a Cloud System</h3>
+              <span class="slide-tag">SLIDE 04/38</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50%;">The House</th>
+                    <th style="width: 50%;">The Cloud System</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Locks on the doors and windows</td><td><span class="hl">Firewalls</span> and <span class="hl">private subnets</span></td></tr>
+                  <tr><td>Keys given only to the family</td><td><span class="hl">Accounts</span> and <span class="hl">permissions</span> (next topic)</td></tr>
+                  <tr><td>A safe for valuables</td><td><span class="hl">Encryption</span></td></tr>
+                  <tr><td>An alarm and a camera</td><td><span class="hl">Logs</span> and <span class="hl">alerts</span></td></tr>
+                  <tr><td>A plan: who to call if the alarm rings</td><td>An <span class="hl">incident response</span> plan</td></tr>
+                  <tr class="row-locked"><td>Insurance: pays for part of what goes wrong</td><td>Insurance and contracts: <strong>money, not responsibility</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rule-banner">
+              <span class="rule-tag">CORE PRINCIPLE</span>
+              No single lock is enough; security is several layers covering each other's gaps.
+            </div>
+          </article>
+
+          <!-- Slide 5/38 -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">What Actually Goes Wrong</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 05/38</span>
+            </div>
+            <p class="plate-copy">
+              Common cloud incidents start with the customer's <span class="hl">configuration</span>, <span class="hl">credentials</span>, or <span class="hl">unpatched software</span>:
+            </p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 44%;">Customer Mistake</th>
+                    <th>Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Storage bucket set to <span class="code-tok">public</span></td><td>Anyone who finds the address downloads the files.</td></tr>
+                  <tr><td>Database or SSH port open to <span class="code-tok">0.0.0.0/0</span></td><td>Automated scanners find it quickly and start trying.</td></tr>
+                  <tr><td><span class="hl">Access key</span> pushed to a public repository</td><td>Attacker runs resources in your account; you receive the bill.</td></tr>
+                  <tr><td>Software not updated for months</td><td>A known, published weakness is exploited.</td></tr>
+                  <tr><td>Machine/program given excessive permissions</td><td>One small hole opens everything.</td></tr>
+                  <tr><td><span class="hl">No logs</span> enabled</td><td>Detecting and investigating the attack becomes much harder.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 2: SECURITY PRINCIPLES (Slides 6–9)
+             =================================================================== -->
+        <section id="part-2" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 02</span>
+              <h2 class="part-title">Security Principles</h2>
+            </div>
+            <span class="part-slides">SLIDES 06/38 – 09/38</span>
+          </div>
+
+          <!-- Slide 6/38: CIA Triad -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">What We Protect: The CIA Triad</h3>
+              <span class="slide-tag">SLIDE 06/38</span>
+            </div>
+
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">C // READ ACCESS</div>
+                <div class="cell-title"><span class="hl">Confidentiality</span></div>
+                <p class="cell-body">Only the right people can read it. <strong>Failure:</strong> customer records downloaded by an outsider.</p>
+                <div class="cell-foot"><strong>Controls:</strong> <span class="hl">Encryption</span>, <span class="hl">access control</span></div>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">I // ACCURACY</div>
+                <div class="cell-title"><span class="hl">Integrity</span></div>
+                <p class="cell-body">Stays correct and complete: no unauthorized or undetected change, corruption, or destruction. <strong>Failure:</strong> attacker alters bank account on invoices.</p>
+                <div class="cell-foot"><strong>Controls:</strong> <span class="hl">Hashes</span>, <span class="hl">signatures</span>, <span class="hl">versioning</span></div>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">A // UPTIME</div>
+                <div class="cell-title"><span class="hl">Availability</span></div>
+                <p class="cell-body">Authorized users get timely, reliable access. <strong>Failure:</strong> registration system flooded during registration week, or locked by ransomware.</p>
+                <div class="cell-foot"><strong>Controls:</strong> <span class="hl">Redundancy</span>, <span class="hl">backups</span>, <span class="hl">DDoS protection</span></div>
+              </div>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">EXAM RULE</span>
+              For every new control, ask which letter (<span class="code-tok">C</span>, <span class="code-tok">I</span>, or <span class="code-tok">A</span>) it protects.
+            </div>
+          </article>
+
+          <!-- Slide 7/38: Shared Responsibility Matrix -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Shared Responsibility, for Security</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 07/38</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Security Of…</th>
+                    <th class="center">IaaS</th>
+                    <th class="center">PaaS</th>
+                    <th class="center">SaaS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Buildings, hardware, hypervisor</td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                  </tr>
+                  <tr>
+                    <td>Operating system and its patches</td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                  </tr>
+                  <tr>
+                    <td>Network settings and firewall rules</td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-shared">Shared</span></td>
+                    <td class="center"><span class="owner-shared">Mostly Prov.</span></td>
+                  </tr>
+                  <tr>
+                    <td>Application code</td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-provider">Provider</span></td>
+                  </tr>
+                  <tr class="row-locked">
+                    <td><strong>Your data, who can access it, your settings</strong></td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                    <td class="center"><span class="owner-you">You</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="plate-copy">
+              Illustrative division — each service documents its own. The provider secures the cloud; you secure what you put in it. The final row stays yours in every model: <span class="hl">classifying data</span>, sharing it, and <span class="hl">granting access</span>.
+            </p>
+          </article>
+
+          <!-- Slide 8/38: Defense in Depth Nested Concentric Schematic -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Defense in Depth</h3>
+              <span class="slide-tag">SLIDE 08/38</span>
+            </div>
+
+            <div class="split-7-5">
+              <!-- Strictly flat 1px nested concentric schematic -->
+              <div class="did-layer">
+                <span class="did-label">01 // Physical (Provider)</span>
+                <div class="did-layer did-layer-hull">
+                  <span class="did-label">02 // Edge: WAF, DDoS Protection</span>
+                  <div class="did-layer">
+                    <span class="did-label">03 // Network: Subnets &amp; Firewall Rules</span>
+                    <div class="did-layer did-layer-hull">
+                      <span class="did-label">04 // Machine: Hardening &amp; Patches</span>
+                      <div class="did-layer did-layer-elev">
+                        <span class="did-label">05 // Application &amp; Access Control</span>
+                        <div class="did-core">06 // DATA: ENCRYPTION</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+                <ul class="clean-list">
+                  <li>Place <strong>several layers</strong> between an attacker and the data.</li>
+                  <li>Each layer stops some attacks; when one layer fails, the next can still stop or slow the attacker.</li>
+                  <li>Layers are <strong>not fully independent</strong>: one stolen <span class="hl">admin credential</span> can open several at once.</li>
+                </ul>
+                <div class="rule-banner rule-banner-strong">
+                  <span class="rule-tag">ACROSS ALL LAYERS</span>
+                  <span class="hl">Logging</span> and <span class="hl">monitoring</span> ensure a layer failure is noticed.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 9/38 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Least Privilege, Zero Trust, and Attack Surface</h3>
+              <span class="slide-tag">SLIDE 09/38</span>
+            </div>
+
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">PRINCIPLE 01</div>
+                <div class="cell-title"><span class="hl">Least privilege</span></div>
+                <p class="cell-body">Every person, machine, and program gets only the access it needs, only for as long as it needs it.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">PRINCIPLE 02</div>
+                <div class="cell-title"><span class="hl">Zero trust</span></div>
+                <p class="cell-body">No request is trusted by location or network ownership. Checked on <strong>identity, device, and context</strong> via tokens and sessions.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">PRINCIPLE 03</div>
+                <div class="cell-title"><span class="hl">Attack surface</span></div>
+                <p class="cell-body">Everything an attacker could try: open ports, public IPs, accounts, software. Smaller means fewer openings.</p>
+              </div>
+            </div>
+
+            <div class="rule-banner">
+              <span class="rule-tag">CASTLE VS. CLOUD</span>
+              The old model was a castle (strong walls, everyone inside trusted). In the cloud there is no single wall — remote staff and cross-provider traffic require verifying trust <strong>at every door</strong>.
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 3: RISK — DECIDING WHAT IS WORTH PROTECTING (Slides 10–12)
+             =================================================================== -->
+        <section id="part-3" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 03</span>
+              <h2 class="part-title">Risk: Deciding What Is Worth Protecting</h2>
+            </div>
+            <span class="part-slides">SLIDES 10/38 – 12/38</span>
+          </div>
+
+          <!-- Slide 10/38 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Threat, Vulnerability, Risk</h3>
+              <span class="slide-tag">SLIDE 10/38</span>
+            </div>
+            <ul class="clean-list">
+              <li><span class="hl">Threat</span> — someone or something that could cause harm (criminal group, careless employee, flood).</li>
+              <li><span class="hl">Vulnerability</span> — a weakness a threat could use (missing patch, weak password, wrong rule). <em>An open port is exposure; it matters if what listens there is weak.</em></li>
+              <li><span class="hl">Risk</span> — how likely harm is, and how bad it would be.</li>
+            </ul>
+            <div class="formula-bar">risk = likelihood × impact</div>
+            <div class="rule-banner">
+              <span class="rule-tag">PRIORITIZATION</span>
+              Security costs money — prioritize controls by <strong>expected loss, legal duties, safety, and risk appetite</strong>, not only asset replacement cost.
+            </div>
+          </article>
+
+          <!-- Slide 11/38: SLE, ARO, ALE -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Putting a Number on Risk: SLE, ARO, and ALE</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 11/38</span>
+            </div>
+
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">SINGLE LOSS EXPECTANCY</div>
+                <div class="cell-title"><span class="hl">SLE</span></div>
+                <p class="cell-body">Cost of one incident (exposure factor = share of value lost).</p>
+                <div class="cell-foot"><span class="code-tok">SLE = Asset Value × EF</span></div>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">ANNUAL RATE OF OCCURRENCE</div>
+                <div class="cell-title"><span class="hl">ARO</span></div>
+                <p class="cell-body">Expected incidents per year (e.g., once in 10 years = 0.1).</p>
+                <div class="cell-foot"><span class="code-tok">1 / 10 yrs = 0.1</span></div>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">ANNUAL LOSS EXPECTANCY</div>
+                <div class="cell-title"><span class="hl">ALE</span></div>
+                <p class="cell-body">Expected monetary loss per year.</p>
+                <div class="cell-foot"><span class="code-tok">ALE = SLE × ARO</span></div>
+              </div>
+            </div>
+
+            <div class="monolith-box">
+              <span class="monolith-label">WORKED EXAMPLE // CUSTOMER DATABASE (SLIDE 11/38)</span>
+              <ul class="clean-list">
+                <li><strong>Before control:</strong> Value <span class="code-tok">$4,000,000</span> × EF <span class="code-tok">0.5</span> = <span class="hl">SLE $2,000,000</span>. ARO <span class="code-tok">0.1</span> (1 in 10 yrs) → <span class="hl">ALE $200,000/yr</span>.</li>
+                <li><strong>With control ($50,000/yr):</strong> Cuts ARO to <span class="code-tok">0.02</span> (1 in 50 yrs) → <span class="hl">ALE $40,000/yr</span>.</li>
+                <li><strong>Decision:</strong> Annual saving = <span class="code-tok">$160,000</span> ($200k − $40k) for <span class="code-tok">$50,000</span> cost → <strong>Net gain <span class="hl">$110,000/yr</span></strong> (worth it).</li>
+              </ul>
+              <p class="cell-mono" style="margin-top: 8px;">NOTE: ILLUSTRATIVE ESTIMATES; SAME LOSS EACH TIME; YEARLY COST; NO DISCOUNTING.</p>
+            </div>
+          </article>
+
+          <!-- Slide 12/38 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Four Ways to Respond to a Risk</h3>
+              <span class="slide-tag">SLIDE 12/38</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Response</th><th>Meaning</th><th>Cloud Example</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="hl">Mitigate</span></td><td>Reduce likelihood or impact</td><td>Encrypt the database; close the port.</td></tr>
+                  <tr><td><span class="hl">Transfer</span></td><td>Shift part of financial cost (with exclusions)</td><td>Cyber insurance; supplier liability contract.</td></tr>
+                  <tr><td><span class="hl">Avoid</span></td><td>Stop the risky activity</td><td>Do not store card numbers; use payment provider.</td></tr>
+                  <tr><td><span class="hl">Accept</span></td><td>Knowingly live with it and record it</td><td>Test system with no real data on baseline controls.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rule-banner">
+              <span class="rule-tag">DISTINCTION</span>
+              <strong>Accept</strong> is a recorded decision by someone with authority — never the same as ignoring a risk.
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 4: ENCRYPTION AND KEYS (Slides 13–19)
+             =================================================================== -->
+        <section id="part-4" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 04</span>
+              <h2 class="part-title">Encryption and Keys</h2>
+            </div>
+            <span class="part-slides">SLIDES 13/38 – 19/38</span>
+          </div>
+
+          <!-- Slide 13/38 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Three States of Data</h3>
+              <span class="slide-tag">SLIDE 13/38</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>State</th><th>Example</th><th>Protection</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="hl">At rest</span></td><td>Disk, database, storage bucket</td><td>Disk/DB/storage encryption (often default; verify per service).</td></tr>
+                  <tr><td><span class="hl">In transit</span></td><td>Browser↔server, server↔DB</td><td><span class="hl">TLS</span> (HTTPS), VPN tunnels.</td></tr>
+                  <tr><td><span class="hl">In use</span></td><td>In memory while processed</td><td>Hardest; <span class="hl">confidential computing</span> in hardware-protected attested enclaves.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">LIMITATION</span>
+              Encryption at rest protects against a <strong>stolen disk</strong>, NOT against someone with <strong>valid access</strong> (auto-decrypted) — authorization still decides.
+            </div>
+          </article>
+
+          <!-- Slide 14/38 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Two Kinds of Encryption, and Hashing</h3>
+              <span class="slide-tag">SLIDE 14/38</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Feature</th><th><span class="hl">Symmetric</span></th><th><span class="hl">Public-key</span> (Asymmetric)</th><th><span class="hl">Hashing</span></th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Keys</td><td>One shared secret key</td><td>Public &amp; private key pair</td><td>No key</td></tr>
+                  <tr><td>Function</td><td>Encrypts and decrypts</td><td>Encryption to key holder, key agreement, digital signatures</td><td>Fixed-size one-way fingerprint</td></tr>
+                  <tr><td>Speed</td><td>Fast</td><td>Slow</td><td>Fast</td></tr>
+                  <tr><td>Used for</td><td>Bulk data: disks, files, DBs, TLS</td><td>Key setup, certificates, signing</td><td>Detecting changes (with trusted reference)</td></tr>
+                  <tr><td>Examples</td><td class="mono"><span class="code-tok">AES</span></td><td class="mono"><span class="code-tok">RSA</span>, <span class="code-tok">ECDH</span>, <span class="code-tok">ECDSA</span></td><td class="mono"><span class="code-tok">SHA-256</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="split-2">
+              <div class="rule-banner">
+                <span class="rule-tag">PASSWORDS</span>
+                Never store passwords with a plain fast hash like <span class="code-tok">SHA-256</span> — use slow, salted <span class="hl">Argon2id</span> or <span class="hl">bcrypt</span>.
+              </div>
+              <div class="rule-banner">
+                <span class="rule-tag">TLS 1.3</span>
+                Combines key agreement authenticated by certificate signature to establish fast symmetric traffic keys.
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 15/38 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">How Strong Is “Strong”?</h3>
+              <span class="slide-tag">SLIDE 15/38</span>
+            </div>
+            <p class="plate-copy">
+              Brute-force time at <span class="code-tok">10^12 keys/sec</span> against a sound cipher with a random key (universe age ≈ <span class="code-tok">1.4 × 10^10 yrs</span>; each extra bit doubles work; RSA/ECC sized differently):
+            </p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Key Length</th><th>Possible Keys</th><th>Exhaustive Search Time</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">56-bit (old DES)</td><td class="mono">2^56 ≈ 7.2 × 10^16</td><td>~20 hours</td></tr>
+                  <tr><td class="mono">128-bit (AES-128)</td><td class="mono">2^128 ≈ 3.4 × 10^38</td><td>~1.1 × 10^19 years</td></tr>
+                  <tr><td class="mono">256-bit (AES-256)</td><td class="mono">2^256 ≈ 1.2 × 10^77</td><td>~3.7 × 10^57 years</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="monolith-box">
+              <span class="monolith-label">HOW ENCRYPTED DATA IS ACTUALLY STOLEN</span>
+              <p class="monolith-body">
+                Rarely by breaking modern ciphers — attackers <strong>steal the key</strong>, abuse valid access, or exploit implementation flaws. Protecting <strong>keys and access</strong> matters far more than AES-128 vs. AES-256.
+              </p>
+            </div>
+          </article>
+
+          <!-- Slide 16/38: TLS & Certificate Lifespan Timeline -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Encryption in Transit: TLS &amp; Certificates</h3>
+              <span class="slide-tag">SLIDE 16/38</span>
+            </div>
+            <ul class="clean-list">
+              <li>Use <span class="hl">TLS 1.2 / 1.3</span> and disable older versions (<span class="code-tok">HTTPS</span> = HTTP over TLS).</li>
+              <li>A <span class="hl">certificate</span> vouched by a trusted <span class="hl">CA</span> proves the server holds the domain's private key (says nothing about honesty).</li>
+              <li><strong>Expiration breaks all new connections at once</strong> — renewal must be automated.</li>
+            </ul>
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell">
+                <div class="cell-kicker">FROM MARCH 15, 2026</div>
+                <div class="cell-metric"><span class="hl">≤ 200 days</span></div>
+                <p class="cell-body">Public TLS max validity (April 2025 CA/B Forum agreement).</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">FROM MARCH 15, 2027</div>
+                <div class="cell-metric"><span class="hl">≤ 100 days</span></div>
+                <p class="cell-body">Intermediate reduction step.</p>
+              </div>
+              <div class="grid-cell grid-cell-signal">
+                <div class="cell-kicker">FROM MARCH 15, 2029</div>
+                <div class="cell-metric"><span class="hl">≤ 47 days</span></div>
+                <p class="cell-body">~8 renewals/year; private CAs set own rules.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 17/38: Who Holds the Keys? -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Who Holds the Keys?</h3>
+              <span class="slide-tag">SLIDE 17/38</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Option (AWS Names)</th><th>How It Works</th><th>Trade-Off</th></tr></thead>
+                <tbody>
+                  <tr><td>Provider-owned (AWS owned)</td><td>Created/used inside provider service; never seen</td><td>Zero effort; no control or key-use logs</td></tr>
+                  <tr><td>Provider-managed (AWS managed)</td><td>KMS key for one service, provider-rotated</td><td>Logged &amp; visible; cannot edit policy or disable</td></tr>
+                  <tr class="row-locked"><td><span class="hl">Customer-managed</span></td><td>KMS key you control (policy, rotation, disable, delete)</td><td>Logged; disabling blocks new decrypts (cached data keys work briefly)</td></tr>
+                  <tr><td>Dedicated <span class="hl">HSM</span> / external</td><td>Key in dedicated HSM or outside provider</td><td>Max control &amp; cost; lose key = data gone</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cell-mono">PROVIDERS: AWS KMS &amp; CloudHSM · Azure Key Vault &amp; Managed HSM · Google Cloud KMS &amp; Cloud HSM</p>
+          </article>
+
+          <!-- Slide 18/38: Envelope Encryption Theme-Adaptive SVG -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Envelope Encryption: How KMS Protects Large Data</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 18/38</span>
+            </div>
+
+            <div class="diagram-frame">
+              <div class="diagram-caption">
+                <span>SLIDE 18 SCHEMATIC // ENVELOPE ENCRYPTION</span>
+                <span>KMS KEY WRAPS DATA KEY · DATA KEY ENCRYPTS GIGABYTES</span>
+              </div>
+              <svg viewBox="0 0 780 212" class="diagram-svg" role="img" aria-label="Envelope encryption diagram: KMS key encrypts Data key which encrypts Your data; encrypted data and encrypted data key are stored together; on read KMS unwraps data key">
+                <!-- KMS Key -->
+                <rect x="8" y="14" width="210" height="84" fill="var(--void)" stroke="var(--signal)" stroke-width="1.8" />
+                <text x="113" y="42" text-anchor="middle" font-family="Syne, sans-serif" font-size="14" font-weight="700" fill="var(--ink)">KMS Key (KEK)</text>
+                <text x="113" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--signal)">NEVER LEAVES KMS</text>
+                <text x="113" y="82" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">Every call logged</text>
+
+                <!-- Arrow 1 -->
+                <line x1="218" y1="56" x2="278" y2="56" stroke="var(--ink)" stroke-width="1.6" />
+                <polygon points="278,51 288,56 278,61" fill="var(--ink)" />
+                <text x="252" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--titanium)">ENCRYPTS</text>
+
+                <!-- Data Key -->
+                <rect x="288" y="14" width="204" height="84" fill="var(--hull-elevated)" stroke="var(--titanium)" stroke-width="1.5" />
+                <text x="390" y="44" text-anchor="middle" font-family="Syne, sans-serif" font-size="14" font-weight="700" fill="var(--ink)">Data Key</text>
+                <text x="390" y="66" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--titanium)">PER OBJECT / FILE / DISK</text>
+                <text x="390" y="83" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">Plain erased after use</text>
+
+                <!-- Arrow 2 -->
+                <line x1="492" y1="56" x2="552" y2="56" stroke="var(--ink)" stroke-width="1.6" />
+                <polygon points="552,51 562,56 552,61" fill="var(--ink)" />
+                <text x="526" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--titanium)">ENCRYPTS</text>
+
+                <!-- Your Data -->
+                <rect x="562" y="14" width="210" height="84" fill="var(--void)" stroke="var(--rule-strong)" stroke-width="1.5" />
+                <text x="667" y="48" text-anchor="middle" font-family="Syne, sans-serif" font-size="14" font-weight="700" fill="var(--ink)">Your Data</text>
+                <text x="667" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">(GIGABYTES)</text>
+
+                <!-- Downward Storage Connectors -->
+                <line x1="390" y1="98" x2="390" y2="144" stroke="var(--rule-strong)" stroke-width="1.4" />
+                <line x1="667" y1="98" x2="667" y2="144" stroke="var(--rule-strong)" stroke-width="1.4" />
+
+                <!-- Stored Together Box -->
+                <rect x="288" y="144" width="484" height="54" fill="var(--void)" stroke="var(--signal)" stroke-width="1.6" />
+                <text x="530" y="167" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--signal)">STORED TOGETHER</text>
+                <text x="530" y="185" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink)">ENCRYPTED DATA  +  ENCRYPTED DATA KEY</text>
+
+                <!-- Dashed Return Arrow to KMS -->
+                <path d="M288,171 L113,171 L113,106" fill="none" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="5 3" />
+                <polygon points="108,108 113,98 118,108" fill="var(--signal)" />
+                <text x="196" y="162" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="var(--signal)">TO READ: KMS UNWRAPS DATA KEY</text>
+              </svg>
+            </div>
+
+            <ul class="clean-list">
+              <li>KMS returns a new data key twice: <strong>plain</strong> (used in memory, then erased) and <strong>encrypted</strong> (stored with the data).</li>
+              <li>On read, send only the small encrypted data key to KMS — never the gigabytes. Every KMS call is logged.</li>
+              <li>Disabling the KMS key stops new unwrapping; cached plain data keys keep working until discarded.</li>
+            </ul>
+          </article>
+
+          <!-- Slide 19/38: Secrets -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Secrets Do Not Belong in Code</h3>
+              <span class="slide-tag">SLIDE 19/38</span>
+            </div>
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">WRONG</div>
+                <ul class="clean-list">
+                  <li>In source code, Git config files, or chat messages.</li>
+                  <li>Once pushed, a secret <strong>stays in Git history</strong> even after deleting the line.</li>
+                </ul>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">RIGHT</div>
+                <ul class="clean-list">
+                  <li><strong>Best:</strong> no secret at all — use a <span class="hl">workload identity</span>.</li>
+                  <li><strong>Otherwise:</strong> store in a <span class="hl">secrets manager</span> (AWS Secrets Manager, Azure Key Vault, Google Secret Manager) fetched at runtime with auto-rotation.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">LEAKED SECRET ORDER</span>
+              <strong>1. Revoke first</strong> → 2. Check audit logs → 3. Rotate related credentials → 4. Fix root cause → 5. Clean Git history.
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 5: PROTECTING DATA & WHAT THE LAW REQUIRES (Slides 20–24)
+             =================================================================== -->
+        <section id="part-5" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 05</span>
+              <h2 class="part-title">Protecting Data, and What the Law Requires</h2>
+            </div>
+            <span class="part-slides">SLIDES 20/38 – 24/38</span>
+          </div>
+
+          <!-- Slides 20/38 & 21/38 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Data Classification</h3>
+                <span class="slide-tag">SLIDE 20/38</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Class</th><th>University Example</th><th>Protection</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="hl">Public</span></td><td>Course catalog, news</td><td>Integrity &amp; availability</td></tr>
+                    <tr><td><span class="hl">Internal</span></td><td>Meeting notes, procedures</td><td>Staff access only</td></tr>
+                    <tr><td><span class="hl">Confidential</span></td><td>Student grades, salaries</td><td>Encryption, limited access, logs</td></tr>
+                    <tr><td><span class="hl">Restricted</span></td><td>ID numbers, health records</td><td>All above + strict approval &amp; monitoring</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="cell-mono">FIRST QUESTION ANY AUDIT ASKS FOR.</p>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Using Less of the Real Data</h3>
+                <span class="slide-tag">SLIDE 21/38</span>
+              </div>
+              <ul class="clean-list">
+                <li><span class="hl">Collect less</span> — data never stored cannot leak (strongest control).</li>
+                <li><span class="hl">Masking</span> (<span class="code-tok">**** **** **** 4417</span>) — masked copies can still identify people; use <strong>synthetic</strong> or de-identified data in test.</li>
+                <li><span class="hl">Tokenization</span> — replace sensitive value with random token mapped in one protected vault; reversible tokens remain personal data.</li>
+                <li><span class="hl">DLP</span> — scans storage &amp; outbound traffic for ID/card patterns; catches some leaks, not all.</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Slide 22/38: KVKK & GDPR -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">The Law: KVKK and GDPR</h3>
+              <span class="slide-tag">SLIDE 22/38</span>
+            </div>
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">TÜRKİYE · LAW NO. 6698 (2016)</div>
+                <div class="cell-title"><span class="hl">KVKK</span></div>
+                <ul class="clean-list">
+                  <li>Applies to personal data processed in Türkiye.</li>
+                  <li>Requires technical and administrative security measures.</li>
+                  <li>Breaches reported to Board within <span class="hl">72 hours</span> of awareness (+ affected people notified).</li>
+                </ul>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">EUROPEAN UNION (2018)</div>
+                <div class="cell-title"><span class="hl">GDPR</span></div>
+                <ul class="clean-list">
+                  <li>Applies to EU establishments &amp; non-EU/Turkish firms offering goods/services to or monitoring EU residents.</li>
+                  <li>Notify authority within <span class="hl">72 hours</span> where feasible (+ high-risk to individuals).</li>
+                  <li>Fines up to <span class="code-tok">EUR 20M</span> or <span class="code-tok">4%</span> of global annual turnover.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="rule-banner">
+              <span class="rule-tag">LEGAL ENGINEERING</span>
+              An engineer who designs cloud storage is making a legal decision.
+            </div>
+          </article>
+
+          <!-- Slides 23/38 & 24/38 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Transfers Abroad &amp; Data Sovereignty</h3>
+                <span class="slide-tag">SLIDE 23/38</span>
+              </div>
+              <p class="plate-copy">
+                Storing personal data outside Türkiye (e.g., Frankfurt) is a <span class="hl">transfer abroad</span> under KVKK. Since <strong>Law No. 7499 (2024)</strong>, it requires a processing condition plus one of:
+              </p>
+              <ol class="num-list">
+                <li><span class="num-idx">01</span><span><strong>Adequacy decision</strong> for the destination country.</span></li>
+                <li><span class="num-idx">02</span><span><strong>Appropriate safeguards</strong> — usually the Board's <span class="hl">standard contract</span> notified within <span class="hl">5 business days</span> of signing.</span></li>
+                <li><span class="num-idx">03</span><span><strong>Incidental</strong> (non-repeated) cases.</span></li>
+              </ol>
+              <p class="cell-body">
+                <span class="hl">Data sovereignty</span>: backups, support access, and subcontractors can also move data — decide before migrating.
+              </p>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Certifications and Audits</h3>
+                <span class="slide-tag">SLIDE 24/38</span>
+              </div>
+              <ul class="clean-list">
+                <li><span class="hl">ISO/IEC 27001</span> — audited information security management system (ISMS).</li>
+                <li><span class="hl">SOC 2</span> — auditor report: <strong>Type I</strong> (point in time) vs. <strong>Type II</strong> (over 6–12 months).</li>
+                <li><span class="hl">PCI DSS</span> — payment card data standard validated by assessment.</li>
+              </ul>
+              <div class="rule-banner rule-banner-strong" style="margin-top: auto;">
+                <span class="rule-tag">SCOPE TRAP</span>
+                A provider's certificate covers <strong>only the provider's side</strong> of shared responsibility — your audit is still your job.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 6: HARDENING MACHINES & THE NETWORK EDGE (Slides 25–28)
+             =================================================================== -->
+        <section id="part-6" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 06</span>
+              <h2 class="part-title">Hardening Machines and the Network Edge</h2>
+            </div>
+            <span class="part-slides">SLIDES 25/38 – 28/38</span>
+          </div>
+
+          <!-- Slides 25/38 & 26/38 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Host Hardening &amp; Golden Images</h3>
+                <span class="slide-tag">SLIDE 25/38</span>
+              </div>
+              <ul class="clean-list">
+                <li>Remove unused software/services and close unused ports.</li>
+                <li>Change default passwords; disable unneeded default accounts carefully.</li>
+                <li>Enable OS firewall and local logging.</li>
+                <li>Follow published checklists such as <span class="hl">CIS Benchmarks</span>.</li>
+              </ul>
+              <div class="monolith-box" style="margin-top: auto;">
+                <span class="monolith-label"><span class="hl">GOLDEN IMAGES</span></span>
+                <p class="monolith-body">
+                  Harden once → save versioned image → rebuild, scan, and replace machines to patch. Monitor continuously for configuration/data <strong>drift</strong>.
+                </p>
+              </div>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Patching &amp; Vulnerability Scanning</h3>
+                <span class="slide-tag">SLIDE 26/38</span>
+              </div>
+              <p class="plate-copy">Published flaws get a <span class="hl">CVE</span> ID and <span class="hl">CVSS</span> (0–10) severity score scanned automatically:</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>CVSS</th><th>Severity</th><th>Typical Patch Target</th></tr></thead>
+                  <tbody>
+                    <tr class="row-locked"><td class="mono">9.0–10.0</td><td><span class="hl">Critical</span></td><td>Days (faster if internet-exposed)</td></tr>
+                    <tr><td class="mono">7.0–8.9</td><td>High</td><td>Within weeks</td></tr>
+                    <tr><td class="mono">4.0–6.9</td><td>Medium</td><td>Normal patch cycle</td></tr>
+                    <tr><td class="mono">0.1–3.9</td><td>Low</td><td>Risk-based review cycle</td></tr>
+                    <tr><td class="mono">0.0</td><td>None</td><td>—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="cell-body"><strong>CVSS ≠ business risk:</strong> a Medium on a public server can outrank a Critical on an isolated host.</p>
+            </article>
+          </div>
+
+          <!-- Slides 27/38 & 28/38 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Network Edge: WAF &amp; DDoS Protection</h3>
+                <span class="slide-tag">SLIDE 27/38</span>
+              </div>
+              <div class="hairline-grid cols-2">
+                <div class="grid-cell">
+                  <div class="cell-kicker">LAYER 7 FILTER</div>
+                  <div class="cell-title"><span class="hl">WAF</span></div>
+                  <p class="cell-body">Blocks web patterns like <span class="code-tok">SQL injection</span>; reduces risk but does not replace parameterized queries.</p>
+                </div>
+                <div class="grid-cell grid-cell-hull">
+                  <div class="cell-kicker">AVAILABILITY</div>
+                  <div class="cell-title"><span class="hl">DDoS protection</span></div>
+                  <p class="cell-body">Absorbs traffic floods; app-level floods and autoscaling costs can still hurt.</p>
+                </div>
+              </div>
+              <p class="cell-mono">AWS WAF &amp; Shield · Azure WAF &amp; DDoS · Google Cloud Armor</p>
+              <div class="rule-banner">
+                <span class="rule-tag">WAF IS SOFTWARE</span>
+                Capital One (2019) entered via a <strong>misconfigured WAF</strong> on the bank's own server.
+              </div>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Testing Your Own Security</h3>
+                <span class="slide-tag">SLIDE 28/38</span>
+              </div>
+              <div class="hairline-grid cols-3">
+                <div class="grid-cell">
+                  <div class="cell-kicker">01</div>
+                  <div class="cell-title"><span class="hl">Vuln. scan</span></div>
+                  <p class="cell-body">Automated, broad, frequent; finding ≠ exploit proof.</p>
+                </div>
+                <div class="grid-cell">
+                  <div class="cell-kicker">02</div>
+                  <div class="cell-title"><span class="hl">Penetration test</span></div>
+                  <p class="cell-body">Humans simulate attacker to test exploitability &amp; reach.</p>
+                </div>
+                <div class="grid-cell">
+                  <div class="cell-kicker">03</div>
+                  <div class="cell-title"><span class="hl">Config review</span></div>
+                  <p class="cell-body">Checks public buckets, open ports, disabled logs.</p>
+                </div>
+              </div>
+              <div class="rule-banner" style="margin-top: auto;">
+                <span class="rule-tag">TESTING POLICY</span>
+                Read provider rules first (forbids flooding shared services) and agree <strong>in writing</strong> on owned targets, scope, and limits.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 7: DETECTING AND RESPONDING TO ATTACKS (Slides 29–33)
+             =================================================================== -->
+        <section id="part-7" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 07</span>
+              <h2 class="part-title">Detecting and Responding to Attacks</h2>
+            </div>
+            <span class="part-slides">SLIDES 29/38 – 33/38</span>
+          </div>
+
+          <!-- Slides 29/38 & 30/38 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Logs: The Camera of the Cloud</h3>
+                <span class="slide-tag">SLIDE 29/38</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Log Type</th><th>Question Answered</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="hl">Audit log</span></td><td>Who changed what &amp; when? (Data reads often need extra data event logging.)</td></tr>
+                    <tr><td><span class="hl">Flow logs</span></td><td>Accepted &amp; rejected network traffic summaries.</td></tr>
+                    <tr><td>OS logs</td><td>Host logins and failures.</td></tr>
+                    <tr><td>App logs</td><td>In-app user and program actions.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="cell-body">Enable early, ship to a separate protected destination, sync clocks, set retention, and keep secrets out of logs.</p>
+              <p class="cell-mono">AWS CloudTrail · Azure Activity Log · Google Cloud Audit Logs</p>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">From Logs to Alerts &amp; SIEM</h3>
+                <span class="slide-tag">SLIDE 30/38</span>
+              </div>
+              <ul class="clean-list">
+                <li>3 a.m. login from a new country.</li>
+                <li><span class="hl">Audit logging</span> switched off.</li>
+                <li>Storage bucket made public.</li>
+                <li>Many rejected connections from one IP.</li>
+                <li>Sudden bill spike from cryptomining (billing data arrives late).</li>
+              </ul>
+              <div class="rule-banner rule-banner-strong" style="margin-top: auto;">
+                <span class="rule-tag"><span class="hl">SIEM</span></span>
+                Collects and correlates logs from everywhere (three harmless events together may reveal one attack) + cloud threat detection baselines.
+              </div>
+            </article>
+          </div>
+
+          <!-- Slide 31/38: 6-Step Incident Response -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Incident Response — 6-Step Workflow</h3>
+              <span class="slide-tag">SLIDE 31/38</span>
+            </div>
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell"><div class="cell-kicker">01</div><div class="cell-title">Prepare</div><p class="cell-body">Written plan, contacts, tools, and practice beforehand.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">02</div><div class="cell-title">Identify</div><p class="cell-body">Confirm incident and determine affected scope.</p></div>
+              <div class="grid-cell grid-cell-signal"><div class="cell-kicker">03</div><div class="cell-title"><span class="hl">Contain</span></div><p class="cell-body">Stop harm now (isolate VM, revoke key) + preserve snapshots/logs/memory without delaying containment.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">04</div><div class="cell-title">Eradicate</div><p class="cell-body">Remove malware, backdoor accounts, and open ports.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">05</div><div class="cell-title">Recover</div><p class="cell-body">Rebuild from clean image or backup; monitor closely.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">06</div><div class="cell-title">Lessons learned</div><p class="cell-body"><strong>Blameless</strong> post-mortem so people never hide future incidents.</p></div>
+            </div>
+            <div class="rule-banner">
+              <span class="rule-tag">LEGAL CLOCK</span>
+              Cloud isolates/copies machines in minutes. Breach notification deadlines start when the organization <strong>becomes aware</strong>.
+            </div>
+          </article>
+
+          <!-- Slide 32/38: Capital One 2019 -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Case Study: Capital One, 2019</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 32/38</span>
+            </div>
+
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell">
+                <div class="cell-kicker">01 // ENTRY</div>
+                <div class="cell-title">Misconfigured WAF</div>
+                <p class="cell-body">Former cloud provider employee exploited WAF on bank's server.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">02 // SSRF</div>
+                <div class="cell-title">Metadata Service</div>
+                <p class="cell-body">Tricked WAF into querying internal cloud metadata service.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">03 // ESCALATION</div>
+                <div class="cell-title">Over-Privileged Role</div>
+                <p class="cell-body">Temp creds had permission to read S3 storage buckets.</p>
+              </div>
+              <div class="grid-cell grid-cell-signal">
+                <div class="cell-kicker">04 // IMPACT</div>
+                <div class="cell-title">$80M Fine</div>
+                <p class="cell-body">~100M US + 6M Canada credit card applicants exposed.</p>
+              </div>
+            </div>
+
+            <div class="rule-banner">
+              <strong>Review Q&amp;A:</strong>
+              <strong>Principles failed:</strong> <span class="hl">Least privilege</span> &amp; <span class="hl">configuration review</span>.
+              <strong>Customer duties:</strong> WAF config, IAM role scope, customer data protection.
+              <strong>Key controls:</strong> Least-privilege WAF role, metadata protection (IMDSv2), config reviews, unusual bucket-read alerts.
+            </div>
+          </article>
+
+          <!-- Slide 33/38: Worked Exercise (5 Scenarios) -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Worked Exercise: Principle/Control &amp; First Action</h3>
+              <span class="slide-tag">SLIDE 33/38</span>
+            </div>
+            <ol class="num-list">
+              <li><span class="num-idx">01</span><span><strong>Access key pushed to public repo:</strong> <span class="hl">Secrets</span> — revoke key first, then inspect audit log for its use.</span></li>
+              <li><span class="num-idx">02</span><span><strong>Audit logging turned off at 02:14:</strong> <span class="hl">Detection</span> — treat as incident (who, from where, what else changed).</span></li>
+              <li><span class="num-idx">03</span><span><strong>Test DB holds full real customer data:</strong> <span class="hl">Data minimization</span> — replace with synthetic/de-identified data, delete copy.</span></li>
+              <li><span class="num-idx">04</span><span><strong>Critical CVE on public web servers:</strong> <span class="hl">Patching by risk</span> — patch exposed machines first within days; apply vendor mitigation / WAF rule meantime.</span></li>
+              <li><span class="num-idx">05</span><span><strong>Turkish customer data stored outside Türkiye:</strong> <span class="hl">KVKK transfer</span> — map all data flows (storage, backups, support), establish legal basis (e.g., standard contract notified within 5 business days), involve legal office.</span></li>
+            </ol>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 8: WRAP-UP, MASTER GLOSSARY, SUMMARY & TASKS (Slides 34–38)
+             =================================================================== -->
+        <section id="part-8" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 08</span>
+              <h2 class="part-title">Wrap-Up, Master Glossary, Summary &amp; Assignment</h2>
+            </div>
+            <span class="part-slides">SLIDES 34/38 – 38/38</span>
+          </div>
+
+          <!-- Slides 34/38 & 35/38: 23-Term Master Glossary -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Words from the Security Topic (23-Term Revision Glossary)</h3>
+              <div class="tag-group">
+                <span class="slide-tag">SLIDE 34/38</span>
+                <span class="slide-tag">SLIDE 35/38</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th style="width: 34%;">Term</th><th>One-Line Meaning</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="hl">CIA triad</span></td><td>Confidentiality, integrity, availability.</td></tr>
+                  <tr><td><span class="hl">Defense in depth</span></td><td>Several layers of protection, so one failure is not the end.</td></tr>
+                  <tr><td><span class="hl">Least privilege</span></td><td>Only the access needed, only for as long as needed.</td></tr>
+                  <tr><td><span class="hl">Zero trust</span></td><td>No request trusted because of where it comes from.</td></tr>
+                  <tr><td><span class="hl">Threat / vulnerability / risk</span></td><td>What could harm / a weakness / likelihood and impact combined.</td></tr>
+                  <tr><td><span class="hl">SLE / ARO / ALE</span></td><td>Cost of one incident / incidents per year / expected loss per year.</td></tr>
+                  <tr><td><span class="hl">Mitigate / transfer / avoid / accept</span></td><td>The four responses to a risk.</td></tr>
+                  <tr><td><span class="hl">At rest / in transit / in use</span></td><td>Stored / moving / being processed.</td></tr>
+                  <tr><td><span class="hl">Symmetric / public-key / hash</span></td><td>One shared key / key pair for agreement, signatures, encryption / one-way fingerprint.</td></tr>
+                  <tr><td><span class="hl">Password hashing</span></td><td>Slow, salted hashing (<span class="code-tok">Argon2id</span>, <span class="code-tok">bcrypt</span>); never plain fast hash.</td></tr>
+                  <tr><td><span class="hl">TLS / certificate</span></td><td>Encryption in transit / binds domain to key (public certs from Mar 15, 2026 ≤ 200 days).</td></tr>
+                  <tr><td><span class="hl">KMS / HSM</span></td><td>Service holding &amp; using keys / dedicated key hardware.</td></tr>
+                  <tr><td><span class="hl">Envelope encryption</span></td><td>Data key encrypts data; KMS key encrypts data key.</td></tr>
+                  <tr><td><span class="hl">Secrets manager</span></td><td>Stores passwords and keys outside code.</td></tr>
+                  <tr><td><span class="hl">Data classification</span></td><td>Labels data by harm of disclosure, change, or loss.</td></tr>
+                  <tr><td><span class="hl">Masking / tokenization</span></td><td>Hide part of value / replace with token kept in protected vault.</td></tr>
+                  <tr><td><span class="hl">KVKK / GDPR</span></td><td>Turkish / EU personal data protection law.</td></tr>
+                  <tr><td><span class="hl">Transfer abroad</span></td><td>Personal data stored/sent outside country; requires legal basis.</td></tr>
+                  <tr><td><span class="hl">Hardening / CIS Benchmarks</span></td><td>Removing unneeded surface / published security checklists.</td></tr>
+                  <tr><td><span class="hl">CVE / CVSS</span></td><td>ID of published weakness / severity score 0–10.</td></tr>
+                  <tr><td><span class="hl">WAF / DDoS</span></td><td>Layer 7 web attack filter / traffic flood against availability.</td></tr>
+                  <tr><td><span class="hl">Audit log / SIEM</span></td><td>Who changed what / correlates logs into alerts.</td></tr>
+                  <tr><td><span class="hl">Incident response</span></td><td>Prepare, identify, contain, eradicate, recover, learn.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Slide 36/38: 8-Point Summary -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">8-Point Lecture Summary</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 36/38</span>
+            </div>
+            <ol class="num-list">
+              <li><span class="num-idx">01</span><span>Common cloud incidents start with customer <span class="hl">configuration</span>, <span class="hl">credentials</span>, or <span class="hl">unpatched software</span>.</span></li>
+              <li><span class="num-idx">02</span><span>Provider secures the cloud; you secure <strong>data, access, and settings</strong> in every model.</span></li>
+              <li><span class="num-idx">03</span><span>Use layers, least privilege, and a small attack surface; trust no request by location.</span></li>
+              <li><span class="num-idx">04</span><span>Spend on security by risk (<span class="code-tok">ALE = SLE × ARO</span>), within legal requirements.</span></li>
+              <li><span class="num-idx">05</span><span>Encrypt at rest and in transit; attackers go around encryption via <strong>keys and access</strong>.</span></li>
+              <li><span class="num-idx">06</span><span>Keep secrets out of code; automate certificate renewal.</span></li>
+              <li><span class="num-idx">07</span><span>Region is a legal choice; assess breach notification immediately (<span class="hl">72-hour</span> deadlines).</span></li>
+              <li><span class="num-idx">08</span><span>Harden, patch, log, alert, and prepare an incident response plan before you need it.</span></li>
+            </ol>
+          </article>
+
+          <!-- Slides 37/38 & 38/38 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">What to Do Next (4 Paper Tasks)</h3>
+                <span class="slide-tag">SLIDE 37/38</span>
+              </div>
+              <p class="plate-copy"><strong>Reading:</strong> Module 6 in full + self-checks. Preview Module 7, <em>Identity and Access Management</em>.</p>
+              <ol class="num-list">
+                <li><span class="num-idx">T1</span><span>Classify the shop's data into Public, Internal, Confidential, and Restricted with one example each.</span></li>
+                <li><span class="num-idx">T2</span><span>For the customer DB: specify at-rest &amp; in-transit encryption, key holder, and ransomware restore plan.</span></li>
+                <li><span class="num-idx">T3</span><span>Choose a region and list the legal questions raised (KVKK transfer rules, backups, support access).</span></li>
+                <li><span class="num-idx">T4</span><span>Compute ALE before/after one control: <span class="code-tok">$1,000,000 × 0.4 = $400,000 SLE</span>; <span class="code-tok">$400,000 × 0.2 =</span> <span class="hl">$80,000/yr</span> initial ALE — compare ALE reduction vs. control cost.</span></li>
+              </ol>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">References &amp; Study Legend</h3>
+                <span class="slide-tag">SLIDE 38/38</span>
+              </div>
+              <ul class="clean-list" style="font-size: 0.78rem;">
+                <li>West, J. (2023). <em>CompTIA Cloud+ Guide to Cloud Computing</em>, 2nd ed. Cengage, Module 6.</li>
+                <li>Law No. 6698 (KVKK), Art. 9 as amended by Law No. 7499 (2024); Art. 12; Board Decision 2019/10.</li>
+                <li>Regulation (EU) 2016/679 (GDPR), Arts. 3, 32–34, and Chapter V.</li>
+                <li>CA/Browser Forum (2025). Ballot SC-081v3 (TLS validity reduction schedule).</li>
+                <li>Rescorla, E. (2018). <em>TLS Protocol Version 1.3</em>. RFC 8446.</li>
+                <li>AWS KMS Developer Guide: “AWS KMS concepts”.</li>
+                <li>NIST (2025). <em>Incident Response Recommendations</em>. SP 800-61 Rev. 3.</li>
+                <li>OCC (2020). Consent order &amp; civil money penalty, Capital One, N.A.</li>
+                <li>Center for Internet Security. <em>CIS Benchmarks</em>.</li>
+                <li>CompTIA. <em>Cloud+ (CV0-004) Exam Objectives</em>.</li>
+              </ul>
+              <div class="rule-banner" style="margin-top: auto;">
+                <span class="rule-tag">HIGHLIGHT SYSTEM</span>
+                Core exam keywords are marked in borderless yellow (<span class="hl">Exam Keyword</span>). Toggle ON/OFF in the left menu or press <strong>[H]</strong>; switch Night/Day with <strong>[T]</strong>.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Colophon Footer -->
+        <footer class="page-colophon">
+          <span>SEN421 · CLOUD ARCHITECTURE &amp; SERVICES · MODULE 06 (SLIDES 01–38)</span>
+          <div class="colophon-links">
+            <a href="5.html">← M5</a>
+            <a href="../index.html">SEN421 PORTAL</a>
+            <a href="7.html">M7 →</a>
+            <a href="https://imd64.github.io/">NEXUS HUB ↗</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const root = document.documentElement;
+      const body = document.body;
+
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeState = document.getElementById("theme-state");
+      const hlToggle = document.getElementById("hl-toggle");
+      const hlState = document.getElementById("hl-state");
+      const railToggle = document.getElementById("rail-toggle");
+      const railCloseMobile = document.getElementById("rail-close-mobile");
+      const railBackdrop = document.getElementById("rail-backdrop");
+      const progressBar = document.getElementById("progress-bar");
+      const topbarPct = document.getElementById("topbar-pct");
+      const railProgress = document.getElementById("rail-progress");
+
+      const tabOutline = document.getElementById("tab-btn-outline");
+      const tabModules = document.getElementById("tab-btn-modules");
+      const panelOutline = document.getElementById("panel-outline");
+      const panelModules = document.getElementById("panel-modules");
+
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const sections = tocLinks
+        .map((link) => document.getElementById(link.dataset.section))
+        .filter(Boolean);
+
+      /* 1. Theme Persistence (nexus-theme) */
+      function getInitialTheme() {
+        try {
+          const saved = localStorage.getItem("nexus-theme");
+          if (saved === "light" || saved === "dark") return saved;
+        } catch (_) {}
+        return "dark";
+      }
+
+      function applyTheme(theme, persist) {
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          if (themeState) themeState.textContent = "DAY";
+        } else {
+          root.removeAttribute("data-theme");
+          if (themeState) themeState.textContent = "NIGHT";
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("nexus-theme", theme);
+          } catch (_) {}
+        }
+      }
+
+      function toggleTheme() {
+        const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+        applyTheme(current === "dark" ? "light" : "dark", true);
+      }
+
+      applyTheme(getInitialTheme(), false);
+      themeToggle?.addEventListener("click", toggleTheme);
+
+      /* 2. Yellow Keyword Highlight Toggle (nexus-highlights) */
+      function applyHighlights(enabled, persist) {
+        root.classList.toggle("hl-off", !enabled);
+        if (hlToggle) hlToggle.setAttribute("aria-pressed", String(enabled));
+        if (hlState) hlState.textContent = enabled ? "ON" : "OFF";
+        if (persist) {
+          try {
+            localStorage.setItem("nexus-highlights", enabled ? "on" : "off");
+          } catch (_) {}
+        }
+      }
+
+      const savedHL = (() => {
+        try {
+          return localStorage.getItem("nexus-highlights");
+        } catch (_) {
+          return null;
+        }
+      })();
+      applyHighlights(savedHL !== "off", false);
+
+      function toggleHighlights() {
+        applyHighlights(root.classList.contains("hl-off"), true);
+      }
+
+      hlToggle?.addEventListener("click", toggleHighlights);
+
+      /* 3. Cross-Tab Real-Time Sync */
+      window.addEventListener("storage", (event) => {
+        if (event.key === "nexus-theme") {
+          applyTheme(event.newValue === "light" ? "light" : "dark", false);
+        } else if (event.key === "nexus-highlights") {
+          applyHighlights(event.newValue !== "off", false);
+        }
+      });
+
+      /* 4. Rail Tabs */
+      function switchTab(which) {
+        const showOutline = which === "outline";
+        tabOutline?.classList.toggle("is-active", showOutline);
+        tabModules?.classList.toggle("is-active", !showOutline);
+        tabOutline?.setAttribute("aria-selected", String(showOutline));
+        tabModules?.setAttribute("aria-selected", String(!showOutline));
+        panelOutline?.classList.toggle("is-hidden", !showOutline);
+        panelModules?.classList.toggle("is-hidden", showOutline);
+      }
+
+      tabOutline?.addEventListener("click", () => switchTab("outline"));
+      tabModules?.addEventListener("click", () => switchTab("modules"));
+
+      /* 5. Left Instrument Rail Collapse (Desktop) & Drawer (Mobile) */
+      function isMobileViewport() {
+        return window.innerWidth <= 1080;
+      }
+
+      function closeMobileRail() {
+        body.classList.remove("rail-open-mobile");
+        railToggle?.setAttribute("aria-expanded", "false");
+      }
+
+      try {
+        if (!isMobileViewport() && localStorage.getItem("nexus-rail-collapsed") === "true") {
+          body.classList.add("rail-collapsed");
+          railToggle?.setAttribute("aria-expanded", "false");
+        }
+      } catch (_) {}
+
+      function toggleRail() {
+        if (isMobileViewport()) {
+          const opening = !body.classList.contains("rail-open-mobile");
+          body.classList.toggle("rail-open-mobile", opening);
+          railToggle?.setAttribute("aria-expanded", String(opening));
+        } else {
+          const collapsing = !body.classList.contains("rail-collapsed");
+          body.classList.toggle("rail-collapsed", collapsing);
+          railToggle?.setAttribute("aria-expanded", String(!collapsing));
+          try {
+            localStorage.setItem("nexus-rail-collapsed", String(collapsing));
+          } catch (_) {}
+        }
+      }
+
+      railToggle?.addEventListener("click", toggleRail);
+      railCloseMobile?.addEventListener("click", closeMobileRail);
+      railBackdrop?.addEventListener("click", closeMobileRail);
+
+      tocLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (isMobileViewport()) closeMobileRail();
+        });
+      });
+
+      /* 6. Keyboard Shortcuts */
+      document.addEventListener("keydown", (event) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if (
+          (event.ctrlKey && event.key.toLowerCase() === "b") ||
+          (!event.ctrlKey && !event.metaKey && !event.altKey && event.key === "[")
+        ) {
+          event.preventDefault();
+          toggleRail();
+          return;
+        }
+
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+        const key = event.key.toLowerCase();
+        if (key === "t") {
+          event.preventDefault();
+          toggleTheme();
+        } else if (key === "h") {
+          event.preventDefault();
+          toggleHighlights();
+        } else if (key === "escape" && body.classList.contains("rail-open-mobile")) {
+          closeMobileRail();
+        }
+      });
+
+      /* 7. Scroll Progress & ScrollSpy */
+      function updateScrollTelemetry() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+        const pctStr = String(pct).padStart(2, "0") + "%";
+
+        if (progressBar) progressBar.style.width = pct + "%";
+        if (topbarPct) topbarPct.textContent = pctStr + " READ";
+        if (railProgress) railProgress.textContent = pctStr;
+
+        let activeId = sections[0]?.id || "";
+        const offset = 140;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= offset) {
+            activeId = sec.id;
+          }
+        }
+        tocLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.dataset.section === activeId);
+        });
+      }
+
+      window.addEventListener("scroll", updateScrollTelemetry, { passive: true });
+      window.addEventListener("resize", updateScrollTelemetry, { passive: true });
+      updateScrollTelemetry();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SEN421 Cloud Architecture and Services — Master Study Portal. Istanbul Aydın University (IAU), Department of Computer Engineering. Taught by Dr. Hazm Talab. CompTIA Cloud+ (CV0-004) &amp; NIST SP 800-145." />
+  <title>SEN421 · Master Study Portal — Cloud Architecture &amp; Services | NEXUS</title>
+
+  <!-- Distinctive Editorial & Technical Typefaces: Syne, IBM Plex Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Crisp Inline SVG Crosshair Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2307080A'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23ECE9E2' stroke-width='1.5'/><line x1='16' y1='2' x2='16' y2='30' stroke='%23646B78' stroke-width='1'/><line x1='2' y1='16' x2='30' y2='16' stroke='%23646B78' stroke-width='1'/><rect x='13.5' y='13.5' width='5' height='5' fill='%23FF4D00'/></svg>" />
+
+  <!-- Instant Anti-FOUC Theme & Highlight Hydration -->
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("nexus-theme") || localStorage.getItem("ca_theme");
+        if (theme === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+        var hl = localStorage.getItem("nexus-highlights") || localStorage.getItem("ca_highlights");
+        if (hl === "off") {
+          document.documentElement.classList.add("hl-off");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       NEXUS ORBITAL FLIGHT-MANUAL SYSTEM — SEN421 MASTER STUDY PORTAL
+       Zero gradients · Zero glassmorphism · Zero drop shadows · Strict 0px radii
+       ========================================================================== */
+
+    :root {
+      /* Orbital Night Deck (Default) */
+      --void: #07080a;
+      --hull: #0f1115;
+      --hull-elevated: #15181f;
+      --ink: #ece9e2;
+      --ink-secondary: #9aa0ac;
+      --ink-dim: #646b78;
+      --rule: #232730;
+      --rule-strong: #3d4454;
+
+      /* Aerospace Signal & Crimson Final-Exam Accents */
+      --signal: #ff4d00;
+      --on-signal: #07080a;
+      --titanium: #c8bfa8;
+      --crimson: #e11d48;
+      --crimson-surface: #1a0b10;
+      --on-crimson: #ffffff;
+
+      /* Single Borderless Yellow Keyword Highlighter */
+      --hl-bg: rgba(250, 204, 21, 0.22);
+      --hl-ink: #fef08a;
+
+      /* Typography — Strictly Syne, IBM Plex Sans, IBM Plex Mono */
+      --font-display: "Syne", "Arial Black", sans-serif;
+      --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+      --rail-width: 288px;
+      --topbar-height: 54px;
+      --ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      /* Lunar Daylight Flight Manual */
+      --void: #eae6dc;
+      --hull: #e1ddd2;
+      --hull-elevated: #d6d1c4;
+      --ink: #111317;
+      --ink-secondary: #414650;
+      --ink-dim: #6b707a;
+      --rule: #c2bcb1;
+      --rule-strong: #111317;
+
+      --signal: #d43800;
+      --on-signal: #faf8f2;
+      --titanium: #6e6146;
+      --crimson: #be123c;
+      --crimson-surface: #f2e2e4;
+      --on-crimson: #ffffff;
+
+      --hl-bg: #fde047;
+      --hl-ink: #111317;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--void);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--void);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    ::selection {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: -2px;
+    }
+
+    /* ==========================================================================
+       SINGLE BORDERLESS YELLOW KEYWORD HIGHLIGHTER (.hl)
+       ========================================================================== */
+    .hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      padding: 0.04em 0.28em;
+      margin: 0 0.02em;
+      border: none;
+      border-bottom: none;
+      border-radius: 0;
+      font-weight: 600;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    html.hl-off .hl {
+      background-color: transparent !important;
+      color: inherit !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-bottom: none !important;
+      font-weight: inherit !important;
+    }
+
+    .code-tok {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      padding: 0.04em 0.34em;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       APP SHELL: LEFT INSTRUMENT RAIL + MAIN STUDY STREAM
+       ========================================================================== */
+    .app-layout {
+      display: grid;
+      grid-template-columns: var(--rail-width) minmax(0, 1fr);
+      min-height: 100vh;
+      transition: grid-template-columns 0.2s var(--ease-mech);
+    }
+
+    body.rail-collapsed .app-layout {
+      grid-template-columns: 0px minmax(0, 1fr);
+    }
+
+    .left-rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background-color: var(--hull);
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 90;
+      transition: transform 0.2s var(--ease-mech), opacity 0.15s ease;
+    }
+
+    body.rail-collapsed .left-rail {
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+      border-right: none;
+    }
+
+    .rail-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: var(--topbar-height);
+      flex-shrink: 0;
+    }
+
+    .hub-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+    }
+
+    .hub-back:hover {
+      color: var(--signal);
+    }
+
+    .rail-close-mobile {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    /* Course Dossier Block */
+    .rail-course {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      border-left: 3px solid var(--signal);
+      flex-shrink: 0;
+    }
+
+    .rail-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .rail-code {
+      color: var(--signal);
+      font-weight: 600;
+    }
+
+    .rail-week {
+      color: var(--titanium);
+    }
+
+    .rail-course-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .rail-course-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-dim);
+      margin-top: 6px;
+      letter-spacing: 0.07em;
+    }
+
+    /* Pinned Crimson Final Exam Shortcut */
+    .rail-final-wrap {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--crimson-surface);
+      flex-shrink: 0;
+    }
+
+    .rail-final-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+      border: 1px solid var(--crimson);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .rail-final-link:hover {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--void);
+    }
+
+    .rail-final-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .rail-final-tag {
+      padding: 1px 5px;
+      background-color: var(--void);
+      color: var(--ink);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* Instrument Controls inside Left Menu */
+    .rail-controls {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .rail-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .control-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.07em;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .control-btn:hover {
+      border-color: var(--ink);
+      background-color: var(--hull-elevated);
+    }
+
+    .control-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .keycap {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--rule-strong);
+      font-size: 0.63rem;
+      color: var(--titanium);
+      flex-shrink: 0;
+    }
+
+    .state-pill {
+      padding: 2px 6px;
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-secondary);
+    }
+
+    .control-btn[aria-pressed="true"] .state-pill-hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      border-color: transparent;
+    }
+
+    /* Rail Switcher Tabs (OUTLINE / MODULES (9)) */
+    .rail-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      flex-shrink: 0;
+    }
+
+    .rail-tab-btn {
+      padding: 10px 8px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      color: var(--ink-dim);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .rail-tab-btn:first-child {
+      border-right: 1px solid var(--rule);
+    }
+
+    .rail-tab-btn:hover {
+      color: var(--ink);
+      background-color: var(--hull);
+    }
+
+    .rail-tab-btn.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--signal);
+      background-color: var(--hull);
+    }
+
+    .rail-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rail-panel.is-hidden {
+      display: none;
+    }
+
+    /* Outline Nav */
+    .rail-nav {
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rail-nav .rail-section-label {
+      padding: 0 6px 6px;
+    }
+
+    .toc-link {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+      padding: 7px 8px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.78rem;
+      line-height: 1.28;
+      border-left: 2px solid transparent;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .toc-link:hover {
+      background-color: var(--void);
+      color: var(--ink);
+    }
+
+    .toc-link.is-active {
+      background-color: var(--void);
+      color: var(--ink);
+      border-left-color: var(--signal);
+      font-weight: 600;
+    }
+
+    .toc-slide {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc-link.is-active .toc-slide {
+      color: var(--signal);
+    }
+
+    /* Modules Directory List */
+    .mod-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mod-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 10px;
+      background-color: var(--void);
+      border: 1px solid var(--rule);
+      text-decoration: none;
+      color: var(--ink-secondary);
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .mod-link:hover {
+      border-color: var(--rule-strong);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-current {
+      border-color: var(--signal);
+      border-left: 3px solid var(--signal);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-crimson {
+      border-color: var(--crimson);
+      background-color: var(--crimson-surface);
+    }
+
+    .mod-link.is-crimson:hover {
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+    }
+
+    .mod-link.is-crimson:hover .mod-name,
+    .mod-link.is-crimson:hover .mod-badge,
+    .mod-link.is-crimson:hover .mod-slides {
+      color: var(--on-crimson);
+    }
+
+    .mod-link-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+    }
+
+    .mod-badge {
+      color: var(--titanium);
+      font-weight: 600;
+    }
+
+    .mod-link.is-current .mod-badge {
+      color: var(--signal);
+    }
+
+    .mod-link.is-crimson .mod-badge {
+      color: var(--crimson);
+    }
+
+    .mod-slides {
+      color: var(--ink-dim);
+    }
+
+    .mod-name {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    /* Fast Portal Telemetry Box */
+    .rail-cheat {
+      margin-top: auto;
+      padding: 14px 18px;
+      border-top: 1px solid var(--rule);
+      background-color: var(--void);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cheat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cheat-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cheat-key {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--titanium);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .rail-footer {
+      padding: 11px 18px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.07em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       TOP STICKY TELEMETRY BAR
+       ========================================================================== */
+    .main-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      height: var(--topbar-height);
+      background-color: var(--void);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 clamp(16px, 3vw, 40px);
+    }
+
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      pointer-events: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--signal);
+      transition: width 0.08s linear;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .rail-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 10px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rail-toggle-btn:hover {
+      background-color: var(--ink);
+      color: var(--void);
+      border-color: var(--ink);
+    }
+
+    .breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb strong {
+      color: var(--signal);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-secondary);
+    }
+
+    .status-square {
+      width: 6px;
+      height: 6px;
+      background-color: var(--signal);
+      display: inline-block;
+    }
+
+    .rail-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(7, 8, 10, 0.76);
+      z-index: 85;
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT STREAM & ARCHITECTURAL PRIMITIVES
+       ========================================================================== */
+    .study-stream {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 48px) clamp(16px, 3.5vw, 44px) 96px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(48px, 5.5vw, 72px);
+    }
+
+    .portal-section {
+      scroll-margin-top: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding-top: 10px;
+      padding-bottom: 14px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .section-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       1. EDITORIAL MASTHEAD & CAPABILITIES LEDGER (#portal-overview)
+       ========================================================================== */
+    .masthead {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(24px, 3.5vw, 40px) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.95fr);
+      gap: 32px;
+      align-items: end;
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      color: var(--titanium);
+      margin-bottom: 16px;
+    }
+
+    .tag-solid {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      background-color: var(--ink);
+      color: var(--void);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+    }
+
+    .tag-signal {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .tag-crimson {
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+    }
+
+    .tag-outline {
+      padding: 2px 7px;
+      border: 1px solid var(--rule-strong);
+      color: var(--titanium);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+    }
+
+    .display-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4.8vw, 3.85rem);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .masthead-meta {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+      max-width: 64ch;
+    }
+
+    .masthead-meta strong {
+      color: var(--ink);
+    }
+
+    /* Chamfered Telemetry Ledger */
+    .telemetry-monolith {
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      padding: 20px 22px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .monolith-head {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      color: var(--signal);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .ledger-dl {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ledger-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .ledger-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .ledger-row dt {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+    }
+
+    .ledger-row dd {
+      font-family: var(--font-mono);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hairline Grid System */
+    .hairline-grid {
+      display: grid;
+      gap: 1px;
+      background-color: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+    .cap-cell {
+      background-color: var(--void);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cap-num {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--signal);
+      letter-spacing: 0.1em;
+    }
+
+    .cap-title {
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cap-desc {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       2. COMMAND GATEWAYS (#portal-featured)
+       ========================================================================== */
+    .gateway-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .gateway-plate {
+      position: relative;
+      border: 1px solid var(--rule-strong);
+      border-top: 3px solid var(--titanium);
+      background-color: var(--hull);
+      padding: clamp(22px, 3vw, 32px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px 32px;
+      align-items: center;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .gateway-crimson {
+      border-color: var(--crimson);
+      border-top: 3px solid var(--crimson);
+      background-color: var(--crimson-surface);
+    }
+
+    .gateway-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .gateway-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .gateway-copy {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      max-width: 72ch;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .qlink {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 4px 8px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-secondary);
+      text-decoration: none;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .qlink:hover {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .gateway-crimson .qlink {
+      border-color: var(--crimson);
+      color: var(--ink);
+    }
+
+    .gateway-crimson .qlink:hover {
+      background-color: var(--crimson);
+      border-color: var(--crimson);
+      color: var(--on-crimson);
+    }
+
+    .gateway-cta-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 20px;
+      background-color: var(--ink);
+      color: var(--void);
+      border: 1px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .cta-btn:hover {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .cta-btn-crimson {
+      background-color: var(--crimson);
+      border-color: var(--crimson);
+      color: var(--on-crimson);
+    }
+
+    .cta-btn-crimson:hover {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--void);
+    }
+
+    .cta-sub {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       3. ASYMMETRIC 12-COLUMN COURSE MODULES DIRECTORY (#portal-modules)
+       ========================================================================== */
+    .band-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .band-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .band-tag {
+      padding: 3px 9px;
+      background-color: var(--hull-elevated);
+      border: 1px solid var(--rule-strong);
+      color: var(--titanium);
+      font-weight: 600;
+    }
+
+    .band-tag-crimson {
+      background-color: var(--crimson);
+      border-color: var(--crimson);
+      color: var(--on-crimson);
+    }
+
+    .module-matrix {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1px;
+      background-color: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .mod-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      padding: clamp(20px, 2.5vw, 28px);
+      background-color: var(--void);
+      color: inherit;
+      text-decoration: none;
+      transition: background-color 0.16s ease;
+    }
+
+    /* 2px top signal rail expanding left-to-right (Zero floaty card lift) */
+    .mod-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--signal);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.22s var(--ease-mech);
+    }
+
+    .mod-card-post::before {
+      background-color: var(--crimson);
+    }
+
+    .mod-card:hover,
+    .mod-card:focus-visible {
+      background-color: var(--hull);
+    }
+
+    .mod-card:hover::before,
+    .mod-card:focus-visible::before {
+      transform: scaleX(1);
+    }
+
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-12 { grid-column: span 12; }
+
+    /* Horizontal 3-column flight strip for M10 */
+    .mod-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 3.6fr) minmax(0, 5.4fr) minmax(200px, 3fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .mod-strip-mid {
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      padding: 0 24px;
+    }
+
+    .mod-strip-end {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+    }
+
+    .mod-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.09em;
+    }
+
+    .mod-code {
+      padding: 3px 8px;
+      border: 1px solid var(--rule-strong);
+      color: var(--titanium);
+      font-weight: 600;
+      transition: border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .mod-card:hover .mod-code,
+    .mod-card:focus-visible .mod-code {
+      border-color: var(--signal);
+      color: var(--signal);
+    }
+
+    .mod-card-post:hover .mod-code,
+    .mod-card-post:focus-visible .mod-code {
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    .mod-slide-count {
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mod-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.22rem, 1.9vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-top: 10px;
+    }
+
+    .mod-desc {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+      margin-top: 8px;
+    }
+
+    .mod-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    .mod-bullets li {
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.46;
+    }
+
+    .mod-bullets li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--signal);
+      font-family: var(--font-mono);
+    }
+
+    .mod-card-post .mod-bullets li::before {
+      color: var(--crimson);
+    }
+
+    .mod-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .mod-chapter {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.06em;
+    }
+
+    .mod-launch {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border: 1px solid var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: var(--ink);
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .mod-card:hover .mod-launch,
+    .mod-card:focus-visible .mod-launch {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .mod-card-post:hover .mod-launch,
+    .mod-card-post:focus-visible .mod-launch {
+      background-color: var(--crimson);
+      border-color: var(--crimson);
+      color: var(--on-crimson);
+    }
+
+    /* ==========================================================================
+       4. HIGH-YIELD EXAM CHEAT SHEET (#portal-cheatsheet)
+       ========================================================================== */
+    .plate-box {
+      border: 1px solid var(--rule);
+      background-color: var(--void);
+      padding: clamp(18px, 2.6vw, 26px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .plate-title {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .plate-copy {
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .plate-copy strong {
+      color: var(--ink);
+    }
+
+    .formula-bar {
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      padding: 12px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      overflow-x: auto;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule-strong);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.82rem;
+    }
+
+    .data-table thead {
+      background-color: var(--hull);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .data-table th {
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--titanium);
+    }
+
+    .data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-secondary);
+      vertical-align: top;
+      line-height: 1.48;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover {
+      background-color: var(--hull);
+    }
+
+    .data-table td:first-child,
+    .data-table td strong {
+      color: var(--ink);
+    }
+
+    .data-table .mono {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-stateful {
+      display: inline-block;
+      padding: 2px 7px;
+      background-color: var(--ink);
+      color: var(--void);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .badge-stateless {
+      display: inline-block;
+      padding: 2px 7px;
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .offset-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 6px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      padding-top: 6px;
+    }
+
+    .offset-list strong {
+      color: var(--signal);
+    }
+
+    .rule-note {
+      padding: 12px 15px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--signal);
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+      line-height: 1.54;
+    }
+
+    .rule-note strong {
+      color: var(--ink);
+    }
+
+    .r-cell {
+      background-color: var(--void);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .r-cell-tip {
+      background-color: var(--hull-elevated);
+      justify-content: center;
+      border-top: 2px solid var(--signal);
+    }
+
+    .r-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--signal);
+      letter-spacing: 0.09em;
+    }
+
+    .r-sub {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .r-desc {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      line-height: 1.48;
+    }
+
+    /* ==========================================================================
+       5. PLATFORM CONTROLS & DEPLOYMENT (#portal-guide)
+       ========================================================================== */
+    .guide-cell {
+      background-color: var(--void);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .shortcut-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+    }
+
+    .shortcut-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 1.45;
+    }
+
+    .kbd-inline {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--hull);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .deploy-cmd {
+      margin-top: auto;
+      padding: 10px 12px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--titanium);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       6. COLOPHON FOOTER
+       ========================================================================== */
+    .page-colophon {
+      margin-top: 8px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule-strong);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.07em;
+      color: var(--ink-dim);
+      line-height: 1.6;
+    }
+
+    .colophon-btn {
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--rule-strong);
+      padding: 7px 14px;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .colophon-btn:hover {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .app-layout,
+      body.rail-collapsed .app-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .left-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(304px, 88vw);
+        transform: translateX(-100%);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      body.rail-open-mobile .left-rail {
+        transform: translateX(0);
+      }
+
+      body.rail-open-mobile .rail-backdrop {
+        display: block;
+      }
+
+      .rail-close-mobile {
+        display: inline-block;
+      }
+
+      .masthead,
+      .gateway-plate {
+        grid-template-columns: 1fr;
+      }
+
+      .gateway-cta-col {
+        align-items: flex-start;
+      }
+
+      .cols-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .span-5,
+      .span-6,
+      .span-7 {
+        grid-column: span 6;
+      }
+
+      .mod-strip {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .mod-strip-mid {
+        border-left: none;
+        border-right: none;
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        padding: 14px 0;
+      }
+
+      .mod-strip-end {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .cols-2,
+      .cols-3,
+      .cols-4,
+      .cols-5 {
+        grid-template-columns: 1fr;
+      }
+
+      .span-5,
+      .span-6,
+      .span-7,
+      .span-12 {
+        grid-column: span 12;
+      }
+
+      .topbar-right .hide-sm {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="rail-backdrop" id="rail-backdrop" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <!-- =====================================================================
+         LEFT INSTRUMENT RAIL (Collapsible Desktop + Mobile Drawer)
+         ===================================================================== -->
+    <aside class="left-rail" id="left-rail" aria-label="Course navigation and study controls">
+      <div class="rail-header">
+        <a href="https://imd64.github.io/" class="hub-back" title="Return to NEXUS Hub">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <line x1="0" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <rect x="9.5" y="9.5" width="5" height="5" fill="var(--signal)" />
+          </svg>
+          <span>NEXUS HUB</span>
+        </a>
+        <button type="button" class="rail-close-mobile" id="rail-close-mobile" aria-label="Close navigation menu">CLOSE</button>
+      </div>
+
+      <!-- Course Dossier Block -->
+      <div class="rail-course">
+        <div class="rail-code-row">
+          <span class="rail-code">SEN421</span>
+          <span class="rail-week">MASTER PORTAL</span>
+        </div>
+        <div class="rail-course-title">Cloud Architecture &amp; Services</div>
+        <div class="rail-course-sub">380 SLIDES · 9 MODULES · CV0-004</div>
+      </div>
+
+      <!-- Pinned Crimson Final Exam Shortcut -->
+      <div class="rail-final-wrap">
+        <a href="Exam/final.html" class="rail-final-link">
+          <span class="rail-final-left">
+            <span class="rail-final-tag">FINAL</span>
+            <span>Final Exam Roadmap</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Instrument Controls Inside Left Menu -->
+      <div class="rail-controls">
+        <div class="rail-section-label">INSTRUMENT CONTROLS</div>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="hl-toggle"
+          aria-pressed="true"
+          title="Toggle yellow keyword highlights (Shortcut: H)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">H</span>
+            <span>HIGHLIGHTS</span>
+          </span>
+          <span class="state-pill state-pill-hl" id="hl-state">ON</span>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="theme-toggle"
+          title="Toggle Night Deck / Day Manual theme (Shortcut: T)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">T</span>
+            <span>THEME</span>
+          </span>
+          <span class="state-pill" id="theme-state">NIGHT</span>
+        </button>
+      </div>
+
+      <!-- Switchable Rail Tabs -->
+      <div class="rail-tabs" role="tablist" aria-label="Sidebar views">
+        <button type="button" class="rail-tab-btn is-active" id="tab-btn-outline" role="tab" aria-selected="true" aria-controls="panel-outline">OUTLINE</button>
+        <button type="button" class="rail-tab-btn" id="tab-btn-modules" role="tab" aria-selected="false" aria-controls="panel-modules">MODULES (9)</button>
+      </div>
+
+      <!-- TAB 1: IN-PAGE OUTLINE + FAST PORTAL TELEMETRY -->
+      <div class="rail-panel" id="panel-outline" role="tabpanel" aria-labelledby="tab-btn-outline">
+        <nav class="rail-nav" aria-label="Portal section outline">
+          <div class="rail-section-label">PORTAL OUTLINE</div>
+          <a href="#portal-overview" class="toc-link is-active" data-section="portal-overview">
+            <span class="toc-slide">01</span>
+            <span>Overview &amp; Capabilities</span>
+          </a>
+          <a href="#portal-featured" class="toc-link" data-section="portal-featured">
+            <span class="toc-slide">02</span>
+            <span>Command Gateways</span>
+          </a>
+          <a href="#portal-modules" class="toc-link" data-section="portal-modules">
+            <span class="toc-slide">03</span>
+            <span>Modules Directory (9)</span>
+          </a>
+          <a href="#portal-cheatsheet" class="toc-link" data-section="portal-cheatsheet">
+            <span class="toc-slide">04</span>
+            <span>Fast-Lookup Cheat Sheet</span>
+          </a>
+          <a href="#portal-guide" class="toc-link" data-section="portal-guide">
+            <span class="toc-slide">05</span>
+            <span>Controls &amp; Deployment</span>
+          </a>
+        </nav>
+
+        <div class="rail-cheat">
+          <div class="rail-section-label">FAST PORTAL TELEMETRY</div>
+          <div class="cheat-row">
+            <span class="cheat-key">Scope</span>
+            <span><span class="hl">380 Slides</span> · 9 Study Guides</span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">Subnet Reserved</span>
+            <span>AWS/Azure <span class="code-tok">5</span> · GCP <span class="code-tok">4</span></span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">Perimeter Boundary</span>
+            <span><span class="hl">SG Stateful</span> vs <span class="hl">NACL Stateless</span></span>
+          </div>
+          <div class="cheat-row">
+            <span class="cheat-key">Migration Taxonomy</span>
+            <span><span class="hl">7 R's</span> (Rehost → Retire)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: COMPLETE COURSE DIRECTORY (9 MODULES + EXAM HUBS) -->
+      <div class="rail-panel is-hidden" id="panel-modules" role="tabpanel" aria-labelledby="tab-btn-modules">
+        <div class="mod-list">
+          <div class="rail-section-label">SEN421 COURSE DIRECTORY</div>
+          <a href="index.html" class="mod-link is-current" aria-current="page">
+            <div class="mod-link-top"><span class="mod-badge">PORTAL</span><span class="mod-slides">ACTIVE</span></div>
+            <div class="mod-name">Master Study Portal</div>
+          </a>
+          <a href="Exam/final.html" class="mod-link is-crimson">
+            <div class="mod-link-top"><span class="mod-badge">FINAL EXAM</span><span class="mod-slides">380 SLIDES</span></div>
+            <div class="mod-name">Final Exam Roadmap &amp; Vault</div>
+          </a>
+          <a href="Exam/midterm.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">MIDTERM</span><span class="mod-slides">42 Qs</span></div>
+            <div class="mod-name">Master Midterm Revision</div>
+          </a>
+          <a href="Module/1_2.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M1 &amp; 2</span><span class="mod-slides">53 Slides</span></div>
+            <div class="mod-name">Cloud Computing &amp; Virtual Hardware</div>
+          </a>
+          <a href="Module/3.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M3</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Migration to the Cloud</div>
+          </a>
+          <a href="Module/4.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M4</span><span class="mod-slides">34 Slides</span></div>
+            <div class="mod-name">Cloud Networking</div>
+          </a>
+          <a href="Module/5.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M5</span><span class="mod-slides">42 Slides</span></div>
+            <div class="mod-name">Cloud Connectivity &amp; Troubleshooting</div>
+          </a>
+          <a href="Module/6.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M6</span><span class="mod-slides">38 Slides</span></div>
+            <div class="mod-name">Securing Cloud Resources</div>
+          </a>
+          <a href="Module/7.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M7</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Identity and Access Management</div>
+          </a>
+          <a href="Module/8.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M8</span><span class="mod-slides">43 Slides</span></div>
+            <div class="mod-name">Cloud Storage</div>
+          </a>
+          <a href="Module/9.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M9</span><span class="mod-slides">49 Slides</span></div>
+            <div class="mod-name">Managing Cloud Performance</div>
+          </a>
+          <a href="Module/10.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M10</span><span class="mod-slides">47 Slides</span></div>
+            <div class="mod-name">Cloud Automation</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        <span>[T] THEME · [H] HL</span>
+        <span id="rail-progress">00%</span>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         MAIN PORTAL COLUMN
+         ===================================================================== -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="rail-toggle-btn" id="rail-toggle" aria-expanded="true" aria-controls="left-rail">
+            <span aria-hidden="true">☰</span>
+            <span>MENU</span>
+          </button>
+          <div class="breadcrumb">
+            SEN421 <strong>//</strong> MASTER STUDY PORTAL
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="status-indicator hide-sm">
+            <span class="status-square" aria-hidden="true"></span>
+            <span>380 SLIDES · 09 MODULES</span>
+          </span>
+          <span id="topbar-pct">00% READ</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </header>
+
+      <main class="study-stream">
+        <!-- ===================================================================
+             1. EDITORIAL MASTHEAD & CAPABILITIES LEDGER (#portal-overview)
+             =================================================================== -->
+        <section id="portal-overview" class="portal-section">
+          <div class="masthead">
+            <div>
+              <div class="kicker-row">
+                <span class="tag-solid">MASTER PORTAL</span>
+                <span class="tag-solid tag-signal">380 SLIDES COVERED</span>
+                <span>ISTANBUL AYDIN UNIVERSITY · COMPUTER ENGINEERING</span>
+              </div>
+
+              <h1 class="display-title">Cloud Architecture &amp; Services</h1>
+
+              <p class="masthead-meta">
+                <strong>Instructor:</strong> Dr. Hazm Talab · <strong>Textbook:</strong> West, J. (2024) <em>CompTIA Cloud+ Guide to Cloud Computing</em>, 2nd ed., Cengage · <strong>Standard:</strong> CompTIA <span class="hl">CV0-004</span> &amp; <span class="hl">NIST SP 800-145</span>.
+              </p>
+            </div>
+
+            <aside class="telemetry-monolith" aria-label="Course portal telemetry">
+              <span class="monolith-head">SEN421 // PORTAL TELEMETRY</span>
+              <dl class="ledger-dl">
+                <div class="ledger-row">
+                  <dt>MODULES</dt>
+                  <dd>09</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt>TOTAL SLIDES</dt>
+                  <dd>380</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt>FINAL WEIGHT</dt>
+                  <dd>40%</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt>SCENARIO BANK</dt>
+                  <dd>42 Qs</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+
+          <!-- 5-Column Exposed-Hairline Capabilities Strip -->
+          <div class="hairline-grid cols-5">
+            <div class="cap-cell">
+              <span class="cap-num">01</span>
+              <div class="cap-title">100% Linear Stream</div>
+              <p class="cap-desc">Zero hidden accordions or tabs</p>
+            </div>
+            <div class="cap-cell">
+              <span class="cap-num">02</span>
+              <div class="cap-title">Slide Badging</div>
+              <p class="cap-desc">Every slide tracked (<span class="code-tok">Slide XX/YY</span>)</p>
+            </div>
+            <div class="cap-cell">
+              <span class="cap-num">03</span>
+              <div class="cap-title">Far-Left Nav</div>
+              <p class="cap-desc">Collapsible outline &amp; ScrollSpy</p>
+            </div>
+            <div class="cap-cell">
+              <span class="cap-num">04</span>
+              <div class="cap-title">Keyword Marker</div>
+              <p class="cap-desc">Borderless yellow highlights (toggleable ON/OFF)</p>
+            </div>
+            <div class="cap-cell">
+              <span class="cap-num">05</span>
+              <div class="cap-title">State Persistence</div>
+              <p class="cap-desc">Night/Day mode &amp; highlights synced across pages</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             2. COMMAND GATEWAYS (#portal-featured)
+             =================================================================== -->
+        <section id="portal-featured" class="portal-section">
+          <div class="section-bar">
+            <div class="section-bar-left">
+              <span class="section-num">01</span>
+              <h2 class="section-title">Command Gateways</h2>
+            </div>
+            <span class="section-meta">Exam Command Hubs · Cumulative &amp; Midterm</span>
+          </div>
+
+          <div class="gateway-stack">
+            <!-- Featured Gateway 01: Crimson Final Exam Edition -->
+            <article class="gateway-plate gateway-crimson">
+              <div class="gateway-body">
+                <div class="kicker-row" style="margin-bottom: 0;">
+                  <span class="tag-solid tag-crimson">FINAL EXAM ROADMAP</span>
+                  <span class="tag-outline">40% FINAL WEIGHT</span>
+                  <span>CUMULATIVE MODULES 1–10 · 380 SLIDES</span>
+                </div>
+                <h3 class="gateway-title">SEN421 Final Exam Roadmap &amp; Command Vault (Modules 1–10)</h3>
+                <p class="gateway-copy">
+                  Complete cumulative battle plan linking all 380 slides across Modules 1–10: official assessment blueprint, 4-phase topic roadmap (prioritizing post-midterm <span class="hl">Modules 8–10</span>), filterable 28-cue exercise &amp; trap vault, 12 verified paper formulas, all 6 real-world outages (2017–2025), and a saved 16-point readiness checklist—each with clickable reference pointers straight to the source module section.
+                </p>
+                <div class="quick-links">
+                  <a href="Exam/final.html#blueprint" class="qlink">1. Blueprint</a>
+                  <a href="Exam/final.html#roadmap" class="qlink">2. M1–M10 Roadmap</a>
+                  <a href="Exam/final.html#vault" class="qlink">3. 28-Cue Vault</a>
+                  <a href="Exam/final.html#formulas" class="qlink">4. 12 Formulas</a>
+                  <a href="Exam/final.html#cases" class="qlink">5. Cases &amp; CLI</a>
+                  <a href="Exam/final.html#checklist" class="qlink">6. 16-Check Readiness</a>
+                </div>
+              </div>
+              <div class="gateway-cta-col">
+                <a href="Exam/final.html" class="cta-btn cta-btn-crimson">
+                  <span>OPEN FINAL EXAM ROADMAP</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <span class="cta-sub">CRIMSON COMMAND EDITION</span>
+              </div>
+            </article>
+
+            <!-- Featured Gateway 02: Midterm Scenario Bank -->
+            <article class="gateway-plate">
+              <div class="gateway-body">
+                <div class="kicker-row" style="margin-bottom: 0;">
+                  <span class="tag-solid tag-signal">42 SCENARIO QUESTIONS</span>
+                  <span class="tag-outline">7 QUESTIONS PER MODULE</span>
+                  <span>MODULES 1 THROUGH 7</span>
+                </div>
+                <h3 class="gateway-title">SEN421 Midterm Exam: 42 Master Scenario Questions &amp; 1–3 Word Answer Key</h3>
+                <p class="gateway-copy">
+                  Dedicated exam scenario bank featuring all 42 in-class scenario questions, architectural cases, and troubleshooting exercises from Dr. Hazm Talab's slides across Modules 1 through 7. Emphasizes concise <span class="hl">1 to 3 word answer keys</span>, single-sentence rationales, zero-click linear layout, and the 42-Answer Rapid-Recall Master Table.
+                </p>
+                <div class="quick-links">
+                  <a href="Exam/midterm.html#part-1" class="qlink">Part 1: M1 &amp; 2 (Q1–7)</a>
+                  <a href="Exam/midterm.html#part-2" class="qlink">Part 2: M3 (Q8–14)</a>
+                  <a href="Exam/midterm.html#part-3" class="qlink">Part 3: M4 (Q15–21)</a>
+                  <a href="Exam/midterm.html#part-4" class="qlink">Part 4: M5 (Q22–28)</a>
+                  <a href="Exam/midterm.html#part-5" class="qlink">Part 5: M6 (Q29–35)</a>
+                  <a href="Exam/midterm.html#part-6" class="qlink">Part 6: M7 (Q36–42)</a>
+                  <a href="Exam/midterm.html#cheat-sheet" class="qlink">Rapid-Recall (42 Qs)</a>
+                </div>
+              </div>
+              <div class="gateway-cta-col">
+                <a href="Exam/midterm.html" class="cta-btn">
+                  <span>OPEN 42 EXAM SCENARIOS</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <span class="cta-sub">PRE-MIDTERM RAPID DRILL</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             3. ASYMMETRIC 12-COLUMN COURSE MODULES DIRECTORY (#portal-modules)
+             =================================================================== -->
+        <section id="portal-modules" class="portal-section">
+          <div class="section-bar">
+            <div class="section-bar-left">
+              <span class="section-num">02</span>
+              <h2 class="section-title">Course Modules Directory</h2>
+            </div>
+            <span class="section-meta">9 Study Guides · Direct Links</span>
+          </div>
+
+          <!-- BAND A: Core Foundation & Security (Modules 1–7 · 241 Slides) -->
+          <div class="band-block">
+            <div class="band-header">
+              <span class="band-tag">BAND A // CORE FOUNDATION &amp; SECURITY · MODULES 1–7</span>
+              <span class="section-meta">241 SLIDES · PRE-MIDTERM BASELINE</span>
+            </div>
+
+            <div class="module-matrix">
+              <!-- Row 1: M1 & 2 (span 7) + M3 (span 5) -->
+              <a href="Module/1_2.html" class="mod-card span-7">
+                <div>
+                  <div class="mod-top">
+                    <span class="mod-code">M1 &amp; 2</span>
+                    <span class="mod-slide-count">53 SLIDES</span>
+                  </div>
+                  <h3 class="mod-title">Cloud Computing &amp; Virtual Hardware</h3>
+                  <p class="mod-desc">
+                    Textbook Modules 1 &amp; 2. Fundamentals of cloud elasticity, hypervisor architectures, compute &amp; storage virtualization.
+                  </p>
+                  <ul class="mod-bullets">
+                    <li><span class="hl">NIST 5-4-3 Model</span> (5 traits, 4 models, 3 services)</li>
+                    <li><span class="hl">Type 1 Bare-Metal</span> vs <span class="hl">Type 2 Hosted</span> hypervisors</li>
+                    <li>Shared Responsibility Matrix (IaaS vs PaaS vs SaaS)</li>
+                    <li>SAN, NAS, Object, Block &amp; File storage mechanics</li>
+                  </ul>
+                </div>
+                <div class="mod-foot">
+                  <span class="mod-chapter">WEST 2ND ED. CH 1–2</span>
+                  <span class="mod-launch">OPEN GUIDE ↗</span>
+                </div>
+              </a>
+
+              <a href="Module/3.html" class="mod-card span-5">
+                <div>
+                  <div class="mod-top">
+                    <span class="mod-code">M3</span>
+                    <span class="mod-slide-count">37 SLIDES</span>
+                  </div>
+                  <h3 class="mod-title">Migration to the Cloud</h3>
+                  <p class="mod-desc">
+                    Textbook Module 3. Enterprise readiness assessment, discovery tools, migration wave planning, cutover and rollback controls.
+                  </p>
+                  <ul class="mod-bullets">
+                    <li>The <span class="hl">7 R's Migration Strategies</span> (Rehost, Refactor…)</li>
+                    <li>Cloud Readiness: Business, Technical &amp; Financial</li>
+                    <li>Phased wave execution &amp; dependency mapping</li>
+                    <li><span class="hl">Cutover windows</span> &amp; <span class="hl">rollback criteria</span></li>
+                  </ul>
+                </div>
+                <div class="mod-foot">
+                  <span class="mod-chapter">WEST 2ND ED. CH 3</span>
+                  <span class="mod-launch">OPEN GUIDE ↗</span>
+                </div>
+              </a>
+
+              <!-- Row 2: M4 (span 5) + M5 (span 7) -->
+              <a href="Module/4.html" class="mod-card span-5">
+                <div>
+                  <div class="mod-top">
+                    <span class="mod-code">M4</span>
+                    <span class="mod-slide-count">34 SLIDES</span>
+                  </div>
+                  <h3 class="mod-title">Cloud Networking &amp; Subnets</h3>
+                  <p class="mod-desc">
+                    Textbook Module 4. Virtual Private Cloud (VPC), subnet sizing, CIDR calculations, routing tables, gateways, and SDN overlays.
+                  </p>
+                  <ul class="mod-bullets">
+                    <li><span class="hl">The 4 Network Jobs</span> (Addressing, Delivery, Route, Filter)</li>
+                    <li><span class="hl">5 Reserved Cloud IPs</span> per subnet formula</li>
+                    <li>CIDR prefix calculation (<span class="code-tok">/24</span>, <span class="code-tok">/28</span>, <span class="code-tok">/16</span> host math)</li>
+                    <li>NAT Gateway vs Internet Gateway vs VPC Peering</li>
+                  </ul>
+                </div>
+                <div class="mod-foot">
+                  <span class="mod-chapter">WEST 2ND ED. CH 4</span>
+                  <span class="mod-launch">OPEN GUIDE ↗</span>
+                </div>
+              </a>
+
+              <a href="Module/5.html" class="mod-card span-7">
+                <div>
+                  <div class="mod-top">
+                    <span class="mod-code">M5</span>
+                    <span class="mod-slide-count">42 SLIDES</span>
+                  </div>
+                  <h3 class="mod-title">Connectivity &amp; Troubleshooting</h3>
+                  <p class="mod-desc">
+                    Textbook Module 5. Site-to-Site VPN, dedicated private links (Direct Connect, ExpressRoute), BGP routing, and CLI toolbelt diagnostics.
+                  </p>
+                  <ul class="mod-bullets">
+                    <li><span class="hl">IPsec VPN</span> vs <span class="hl">Dedicated Interconnects</span></li>
+                    <li>BGP Dynamic Routing &amp; Autonomous System Numbers (ASN)</li>
+                    <li>CLI Diagnostic Toolbelt (<span class="code-tok">ping</span>, <span class="code-tok">traceroute</span>, <span class="code-tok">tcpdump</span>)</li>
+                    <li>MTU sizing, Jumbo Frames, packet fragmentation &amp; latency</li>
+                  </ul>
+                </div>
+                <div class="mod-foot">
+                  <span class="mod-chapter">WEST 2ND ED. CH 5</span>
+                  <span class="mod-launch">OPEN GUIDE ↗</span>
+                </div>
+              </a>
+
+              <!-- Row 3: M6 (span 6) + M7 (span 6) -->
+              <a href="Module/6.html" class="mod-card span-6">
+                <div>
+                  <div class="mod-top">
+                    <span class="mod-code">M6</span>
+                    <span class="mod-slide-count">38 SLIDES</span>
+                  </div>
+                  <h3 class="mod-title">Securing Cloud Resources</h3>
+                  <p class="mod-desc">
+                    Textbook Module 6. Defense-in-depth, stateful Security Groups vs stateless NACLs, KMS encryption, WAF, DDoS mitigation, and compliance.
+                  </p>
+                  <ul class="mod-bullets">
+                    <li><span class="hl">CIA Triad</span> &amp; <span class="hl">Defense-in-Depth</span> layers</li>
+                    <li><span class="hl">Security Groups (Stateful)</span> vs <span class="hl">NACLs (Stateless)</span></li>
+                    <li>Encryption at Rest (AES-256 / KMS) &amp; In Transit (TLS 1.3)</li>
+                    <li>ISO 27001, SOC 2, HIPAA, GDPR &amp; PCI-DSS standards</li>
+                  </ul>
+                </div>
+                <div class="mod-foot">
+                  <span class="mod-chapter">WEST 2ND ED. CH 6</span>
+                  <span class="mod-launch">OPEN GUIDE ↗</span>
+                </div>
+              </a>
+
+              <a href="Module/7.html" class="mod-card span-6">
+                <div>
+                  <div class="mod-top">
+                    <span class="mod-code">M7</span>
+                    <span class="mod-slide-count">37 SLIDES</span>
+                  </div>
+                  <h3 class="mod-title">Identity &amp; Access Management (IAM)</h3>
+                  <p class="mod-desc">
+                    Textbook Module 7. Authentication vs authorization, MFA &amp; FIDO2 tokens, RBAC vs ABAC, IAM roles, federation (SAML/OIDC), and least privilege.
+                  </p>
+                  <ul class="mod-bullets">
+                    <li><span class="hl">Authentication (Who)</span> vs <span class="hl">Authorization (What)</span></li>
+                    <li><span class="hl">RBAC</span> (Roles) vs <span class="hl">ABAC</span> (Attributes/Tags)</li>
+                    <li>IAM Roles &amp; Temporary STS Credentials</li>
+                    <li>Federation protocols: SAML 2.0, OAuth 2.0 &amp; OpenID Connect</li>
+                  </ul>
+                </div>
+                <div class="mod-foot">
+                  <span class="mod-chapter">WEST 2ND ED. CH 7</span>
+                  <span class="mod-launch">OPEN GUIDE ↗</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- BAND B: Post-Midterm Untested Core (Modules 8–10 · 139 Slides · Highest Final Weight) -->
+          <div class="band-block">
+            <div class="band-header">
+              <span class="band-tag band-tag-crimson">BAND B // POST-MIDTERM UNTESTED CORE · MODULES 8–10</span>
+              <span class="section-meta" style="color: var(--crimson); font-weight: 600;">139 SLIDES · HIGHEST FINAL WEIGHT</span>
+            </div>
+
+            <div class="module-matrix">
+              <!-- Row 1: M8 (span 6) + M9 (span 6) -->
+              <a href="Module/8.html" class="mod-card mod-card-post span-6">
+                <div>
+                  <div class="mod-top">
+                    <span class="mod-code">M8</span>
+                    <span class="mod-slide-count">43 SLIDES</span>
+                  </div>
+                  <h3 class="mod-title">Cloud Storage</h3>
+                  <p class="mod-desc">
+                    Textbook Module 8. Block, file, and object storage, IOPS/throughput/latency limits, RAID &amp; cloud redundancy, tiers, 3-2-1 backups, and Object Lock defense.
+                  </p>
+                  <ul class="mod-bullets">
+                    <li><span class="hl">Block</span> vs <span class="hl">File (NFS/SMB)</span> vs <span class="hl">Object (HTTPS)</span></li>
+                    <li><span class="hl">IOPS vs Throughput</span> (gp3 ≈ 42.7 KiB limit)</li>
+                    <li>RAID 0/1/5/6/10 &amp; LRS/ZRS/GRS redundancy</li>
+                    <li>Tiers, lifecycle rules, <span class="hl">3-2-1-1-0</span> &amp; <span class="hl">SSE-C ransomware</span></li>
+                  </ul>
+                </div>
+                <div class="mod-foot">
+                  <span class="mod-chapter">WEST 2ND ED. CH 8</span>
+                  <span class="mod-launch">OPEN GUIDE ↗</span>
+                </div>
+              </a>
+
+              <a href="Module/9.html" class="mod-card mod-card-post span-6">
+                <div>
+                  <div class="mod-top">
+                    <span class="mod-code">M9</span>
+                    <span class="mod-slide-count">49 SLIDES</span>
+                  </div>
+                  <h3 class="mod-title">Managing Cloud Performance</h3>
+                  <p class="mod-desc">
+                    Textbook Module 9. Golden signals, p50/p95/p99 percentiles &amp; SLO error budgets, USE diagnostics, M/M/1 queueing, Little's &amp; Amdahl's laws, cron scaling, caching, and k6 testing.
+                  </p>
+                  <ul class="mod-bullets">
+                    <li><span class="hl">4 Golden Signals</span> &amp; <span class="hl">p95/p99 + Burn Rate</span></li>
+                    <li><span class="hl">USE Method</span>, <span class="code-tok">vmstat</span> steal time &amp; <span class="code-tok">curl</span></li>
+                    <li>Little's Law, Amdahl's Law &amp; zone-loss sizing</li>
+                    <li><span class="hl">Scheduled cron</span>, Redis/CDN caching &amp; k6 tests</li>
+                  </ul>
+                </div>
+                <div class="mod-foot">
+                  <span class="mod-chapter">WEST 2ND ED. CH 9</span>
+                  <span class="mod-launch">OPEN GUIDE ↗</span>
+                </div>
+              </a>
+
+              <!-- Row 2: M10 (span 12 horizontal 3-column flight strip) -->
+              <a href="Module/10.html" class="mod-card mod-card-post span-12">
+                <div class="mod-strip">
+                  <div>
+                    <div class="mod-top">
+                      <span class="mod-code">M10</span>
+                      <span class="mod-slide-count">47 SLIDES</span>
+                    </div>
+                    <h3 class="mod-title">Cloud Automation</h3>
+                    <p class="mod-desc">
+                      Textbook Module 10. APIs, idempotent scripts, declarative OpenTofu IaC, Packer/cloud-init/Ansible, GitHub OIDC pipelines, auto-remediation, and blast-radius guardrails.
+                    </p>
+                  </div>
+
+                  <div class="mod-strip-mid">
+                    <ul class="mod-bullets" style="margin-top: 0; padding-top: 0; border-top: none;">
+                      <li><span class="hl">Idempotent</span> (<span class="hl">0.99<sup>n</sup></span>) &amp; <span class="hl">Declarative IaC</span></li>
+                      <li><span class="code-tok">plan</span>/<span class="code-tok">apply</span>, <span class="hl">-/+ replace</span> &amp; drift (<span class="code-tok">exit 2</span>)</li>
+                      <li>Packer images, <span class="code-tok">cloud-init</span> &amp; Ansible</li>
+                      <li><span class="hl">OIDC + Checkov</span>, S3 2017 &amp; AI guardrails</li>
+                    </ul>
+                  </div>
+
+                  <div class="mod-strip-end">
+                    <span class="mod-chapter">WEST 2ND ED. CH 10</span>
+                    <span class="mod-launch">OPEN GUIDE ↗</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             4. HIGH-YIELD EXAM FAST-LOOKUP CHEAT SHEET (#portal-cheatsheet)
+             =================================================================== -->
+        <section id="portal-cheatsheet" class="portal-section">
+          <div class="section-bar">
+            <div class="section-bar-left">
+              <span class="section-num">03</span>
+              <h2 class="section-title">High-Yield Exam Fast-Lookup Cheat Sheet</h2>
+            </div>
+            <span class="section-meta">CV0-004 Core Formulas &amp; Trade-Offs</span>
+          </div>
+
+          <div class="hairline-grid cols-2">
+            <!-- Module 1: Cloud Subnet Formula & 5 Reserved IPs -->
+            <article class="plate-box" style="border: none;">
+              <h3 class="plate-title">Cloud Subnet Formula &amp; 5 Reserved IPs</h3>
+              <p class="plate-copy">
+                In standard IPv4 subnets, <strong>2</strong> addresses are subtracted (Network + Broadcast). In major clouds (AWS/Azure), <span class="hl">5 addresses</span> are always reserved:
+              </p>
+              <div class="formula-bar">
+                Total Usable Hosts = 2<sup>32 − Prefix</sup> − 5
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>CIDR Prefix</th>
+                      <th>Total IPs</th>
+                      <th>Traditional (-2)</th>
+                      <th>Cloud Usable (-5)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono"><strong>/28</strong></td>
+                      <td class="mono">16</td>
+                      <td class="mono">14</td>
+                      <td class="mono"><strong>11 Hosts</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="mono"><strong>/24</strong></td>
+                      <td class="mono">256</td>
+                      <td class="mono">254</td>
+                      <td class="mono"><strong>251 Hosts</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="mono"><strong>/16</strong></td>
+                      <td class="mono">65,536</td>
+                      <td class="mono">65,534</td>
+                      <td class="mono"><strong>65,531 Hosts</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul class="offset-list">
+                <li><strong>.0</strong> Network address</li>
+                <li><strong>.1</strong> VPC router / gateway</li>
+                <li><strong>.2</strong> Cloud DNS resolver</li>
+                <li><strong>.3</strong> Future reservation</li>
+                <li><strong>.255</strong> Broadcast address</li>
+              </ul>
+            </article>
+
+            <!-- Module 2: Security Groups vs Network ACLs (NACLs) -->
+            <article class="plate-box" style="border: none;">
+              <h3 class="plate-title">Security Groups vs. Network ACLs (NACLs)</h3>
+              <p class="plate-copy">
+                Exam favorite: the <span class="hl">stateful</span> vs. <span class="hl">stateless</span> boundary in cloud network security.
+              </p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Dimension</th>
+                      <th>Security Group (SG)</th>
+                      <th>Network ACL (NACL)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Attachment Level</td>
+                      <td class="mono">Instance / ENI</td>
+                      <td class="mono">Subnet Boundary</td>
+                    </tr>
+                    <tr>
+                      <td>State Awareness</td>
+                      <td><span class="badge-stateful">STATEFUL</span> Auto-allows return</td>
+                      <td><span class="badge-stateless">STATELESS</span> Explicit return req.</td>
+                    </tr>
+                    <tr>
+                      <td>Rule Actions</td>
+                      <td>ALLOW rules only</td>
+                      <td>ALLOW and DENY rules</td>
+                    </tr>
+                    <tr>
+                      <td>Evaluation</td>
+                      <td>All rules evaluated together</td>
+                      <td class="mono">Numbered order (lowest first)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="rule-note" style="margin-top: auto;">
+                <strong>Rule of Thumb:</strong> Use Security Groups for fine-grained application tier isolation; use NACLs as a coarse subnet perimeter filter (e.g., blocking known malicious IP blocks with explicit <span class="code-tok">DENY</span>).
+              </div>
+            </article>
+          </div>
+
+          <!-- Module 3: The 7 R's Cloud Migration Taxonomy -->
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="band-header">
+              <span class="band-tag">THE 7 R'S CLOUD MIGRATION TAXONOMY (AWS / GARTNER FRAMEWORK)</span>
+              <span class="section-meta">MODULE 3 CORE MATRIX</span>
+            </div>
+            <div class="hairline-grid cols-4">
+              <div class="r-cell">
+                <span class="r-kicker">1. REHOST</span>
+                <div class="r-sub">“Lift and Shift”</div>
+                <p class="r-desc">Move VMs as-is with no architecture changes. Lowest risk, fastest velocity.</p>
+              </div>
+              <div class="r-cell">
+                <span class="r-kicker">2. REPLATFORM</span>
+                <div class="r-sub">“Lift, Tinker and Shift”</div>
+                <p class="r-desc">Minor optimizations (e.g., self-hosted MySQL to AWS RDS / Azure SQL) without code rewrites.</p>
+              </div>
+              <div class="r-cell">
+                <span class="r-kicker">3. REFACTOR</span>
+                <div class="r-sub">“Cloud Native Redesign”</div>
+                <p class="r-desc">Full rewrite to microservices, containers (K8s), or serverless functions. Maximum agility &amp; scale.</p>
+              </div>
+              <div class="r-cell">
+                <span class="r-kicker">4. REPURCHASE</span>
+                <div class="r-sub">“Drop and Shop (SaaS)”</div>
+                <p class="r-desc">Decommission in-house tool and purchase SaaS (e.g., on-prem Exchange to Microsoft 365).</p>
+              </div>
+              <div class="r-cell">
+                <span class="r-kicker">5. RELOCATE</span>
+                <div class="r-sub">“Hypervisor Shift”</div>
+                <p class="r-desc">Move running VMware instances directly to VMware Cloud on AWS with zero guest changes.</p>
+              </div>
+              <div class="r-cell">
+                <span class="r-kicker">6. RETAIN</span>
+                <div class="r-sub">“Keep On-Premises”</div>
+                <p class="r-desc">Leave in existing environment due to strict data sovereignty, low latency, or legacy constraints.</p>
+              </div>
+              <div class="r-cell">
+                <span class="r-kicker">7. RETIRE</span>
+                <div class="r-sub">“Decommission”</div>
+                <p class="r-desc">Turn off redundant, dead, or unused legacy workloads identified during discovery.</p>
+              </div>
+              <div class="r-cell r-cell-tip">
+                <span class="r-kicker">EXAM TIP</span>
+                <p class="r-desc" style="color: var(--ink);">
+                  Discovery Phase typically uncovers <span class="hl">10–20% of servers</span> that can be immediately <strong>Retired</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             5. PLATFORM CONTROLS, HIGHLIGHT SYSTEM & DEPLOYMENT (#portal-guide)
+             =================================================================== -->
+        <section id="portal-guide" class="portal-section">
+          <div class="section-bar">
+            <div class="section-bar-left">
+              <span class="section-num">04</span>
+              <h2 class="section-title">Platform Controls, Highlight System &amp; Deployment</h2>
+            </div>
+            <span class="section-meta">Rapid Revision &amp; Offline Study</span>
+          </div>
+
+          <div class="hairline-grid cols-3">
+            <article class="guide-cell">
+              <span class="r-kicker">01 // KEYBOARD SHORTCUTS</span>
+              <ul class="shortcut-list">
+                <li><span class="kbd-inline">Ctrl+B</span> / <span class="kbd-inline">[</span> <span>Toggle Left Instrument Rail</span></li>
+                <li><span class="kbd-inline">Esc</span> <span>Close mobile drawer</span></li>
+                <li><span class="kbd-inline">T</span> <span>Toggle Night Deck / Day Manual</span></li>
+                <li><span class="kbd-inline">H</span> <span>Toggle Yellow Keyword Highlights</span></li>
+                <li><span class="kbd-inline">Ctrl+F</span> <span>Instant in-page textbook search</span></li>
+              </ul>
+            </article>
+
+            <article class="guide-cell">
+              <span class="r-kicker">02 // YELLOW KEYWORD HIGHLIGHTING</span>
+              <p class="plate-copy">
+                Only essential exam keywords and core definitions are marked with borderless <span class="hl">Exam Keyword</span> highlights—never full sentences or multi-color clutter.
+              </p>
+              <p class="plate-copy">
+                Use the <strong>[H] HIGHLIGHTS</strong> switch inside the left rail (or press <span class="kbd-inline">H</span>) to hide or restore all highlights across every open tab simultaneously.
+              </p>
+            </article>
+
+            <article class="guide-cell">
+              <span class="r-kicker">03 // GITHUB PAGES DEPLOYMENT</span>
+              <p class="plate-copy">
+                100% static standalone architecture with zero build steps, relative linking, instant anti-FOUC persistence, and <span class="code-tok">.nojekyll</span> compatibility.
+              </p>
+              <div class="deploy-cmd">
+                Settings → Pages → Deploy from branch (main / root)
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             6. COLOPHON FOOTER
+             =================================================================== -->
+        <footer class="page-colophon">
+          <div>
+            SEN421 CLOUD ARCHITECTURE &amp; SERVICES · ISTANBUL AYDIN UNIVERSITY · DEPT. OF COMPUTER ENGINEERING<br />
+            DR. HAZM TALAB · WEST, J. (2024) <em>COMPTIA CLOUD+ GUIDE TO CLOUD COMPUTING</em>, 2ND ED.
+          </div>
+          <a href="https://imd64.github.io/" class="colophon-btn">RETURN TO NEXUS HUB ↗</a>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const root = document.documentElement;
+      const body = document.body;
+
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeState = document.getElementById("theme-state");
+      const hlToggle = document.getElementById("hl-toggle");
+      const hlState = document.getElementById("hl-state");
+      const railToggle = document.getElementById("rail-toggle");
+      const railCloseMobile = document.getElementById("rail-close-mobile");
+      const railBackdrop = document.getElementById("rail-backdrop");
+      const progressBar = document.getElementById("progress-bar");
+      const topbarPct = document.getElementById("topbar-pct");
+      const railProgress = document.getElementById("rail-progress");
+
+      const tabOutline = document.getElementById("tab-btn-outline");
+      const tabModules = document.getElementById("tab-btn-modules");
+      const panelOutline = document.getElementById("panel-outline");
+      const panelModules = document.getElementById("panel-modules");
+
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const sections = tocLinks
+        .map((link) => document.getElementById(link.dataset.section))
+        .filter(Boolean);
+
+      /* --------------------------------------------------------------------
+         1. Theme Persistence (Synced with nexus-theme, fallback to ca_theme)
+         -------------------------------------------------------------------- */
+      function getInitialTheme() {
+        try {
+          const saved = localStorage.getItem("nexus-theme") || localStorage.getItem("ca_theme");
+          if (saved === "light" || saved === "dark") return saved;
+        } catch (_) {}
+        return "dark";
+      }
+
+      function applyTheme(theme, persist) {
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          if (themeState) themeState.textContent = "DAY";
+        } else {
+          root.removeAttribute("data-theme");
+          if (themeState) themeState.textContent = "NIGHT";
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("nexus-theme", theme);
+          } catch (_) {}
+        }
+      }
+
+      function toggleTheme() {
+        const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+        applyTheme(current === "dark" ? "light" : "dark", true);
+      }
+
+      applyTheme(getInitialTheme(), false);
+      themeToggle?.addEventListener("click", toggleTheme);
+
+      /* --------------------------------------------------------------------
+         2. Yellow Keyword Highlight Toggle (Synced with nexus-highlights)
+         -------------------------------------------------------------------- */
+      function applyHighlights(enabled, persist) {
+        root.classList.toggle("hl-off", !enabled);
+        if (hlToggle) hlToggle.setAttribute("aria-pressed", String(enabled));
+        if (hlState) hlState.textContent = enabled ? "ON" : "OFF";
+        if (persist) {
+          try {
+            localStorage.setItem("nexus-highlights", enabled ? "on" : "off");
+          } catch (_) {}
+        }
+      }
+
+      const savedHL = (() => {
+        try {
+          return localStorage.getItem("nexus-highlights") || localStorage.getItem("ca_highlights");
+        } catch (_) {
+          return null;
+        }
+      })();
+      applyHighlights(savedHL !== "off", false);
+
+      function toggleHighlights() {
+        applyHighlights(root.classList.contains("hl-off"), true);
+      }
+
+      hlToggle?.addEventListener("click", toggleHighlights);
+
+      /* --------------------------------------------------------------------
+         3. Cross-Tab Real-Time Sync (storage event)
+         -------------------------------------------------------------------- */
+      window.addEventListener("storage", (event) => {
+        if (event.key === "nexus-theme" || event.key === "ca_theme") {
+          applyTheme(event.newValue === "light" ? "light" : "dark", false);
+        } else if (event.key === "nexus-highlights" || event.key === "ca_highlights") {
+          applyHighlights(event.newValue !== "off", false);
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         4. Rail Tabs (OUTLINE / MODULES (9))
+         -------------------------------------------------------------------- */
+      function switchTab(which) {
+        const showOutline = which === "outline";
+        tabOutline?.classList.toggle("is-active", showOutline);
+        tabModules?.classList.toggle("is-active", !showOutline);
+        tabOutline?.setAttribute("aria-selected", String(showOutline));
+        tabModules?.setAttribute("aria-selected", String(!showOutline));
+        panelOutline?.classList.toggle("is-hidden", !showOutline);
+        panelModules?.classList.toggle("is-hidden", showOutline);
+      }
+
+      tabOutline?.addEventListener("click", () => switchTab("outline"));
+      tabModules?.addEventListener("click", () => switchTab("modules"));
+
+      /* --------------------------------------------------------------------
+         5. Left Instrument Rail Collapse (Desktop) & Drawer (Mobile)
+         -------------------------------------------------------------------- */
+      function isMobileViewport() {
+        return window.innerWidth <= 1080;
+      }
+
+      function closeMobileRail() {
+        body.classList.remove("rail-open-mobile");
+        railToggle?.setAttribute("aria-expanded", "false");
+      }
+
+      // Restore desktop rail collapsed state
+      try {
+        if (!isMobileViewport() && localStorage.getItem("nexus-rail-collapsed") === "true") {
+          body.classList.add("rail-collapsed");
+          railToggle?.setAttribute("aria-expanded", "false");
+        }
+      } catch (_) {}
+
+      function toggleRail() {
+        if (isMobileViewport()) {
+          const opening = !body.classList.contains("rail-open-mobile");
+          body.classList.toggle("rail-open-mobile", opening);
+          railToggle?.setAttribute("aria-expanded", String(opening));
+        } else {
+          const collapsing = !body.classList.contains("rail-collapsed");
+          body.classList.toggle("rail-collapsed", collapsing);
+          railToggle?.setAttribute("aria-expanded", String(!collapsing));
+          try {
+            localStorage.setItem("nexus-rail-collapsed", String(collapsing));
+          } catch (_) {}
+        }
+      }
+
+      railToggle?.addEventListener("click", toggleRail);
+      railCloseMobile?.addEventListener("click", closeMobileRail);
+      railBackdrop?.addEventListener("click", closeMobileRail);
+
+      tocLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (isMobileViewport()) closeMobileRail();
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         6. Keyboard Shortcuts: [T] Theme, [H] Highlights, [Ctrl+B / [] Rail, [Esc]
+         -------------------------------------------------------------------- */
+      document.addEventListener("keydown", (event) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if (
+          (event.ctrlKey && event.key.toLowerCase() === "b") ||
+          (!event.ctrlKey && !event.metaKey && !event.altKey && event.key === "[")
+        ) {
+          event.preventDefault();
+          toggleRail();
+          return;
+        }
+
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+        const key = event.key.toLowerCase();
+        if (key === "t") {
+          event.preventDefault();
+          toggleTheme();
+        } else if (key === "h") {
+          event.preventDefault();
+          toggleHighlights();
+        } else if (key === "escape" && body.classList.contains("rail-open-mobile")) {
+          closeMobileRail();
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         7. Scroll Progress & Real-Time Section ScrollSpy
+         -------------------------------------------------------------------- */
+      function updateScrollTelemetry() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+        const pctStr = String(pct).padStart(2, "0") + "%";
+
+        if (progressBar) progressBar.style.width = pct + "%";
+        if (topbarPct) topbarPct.textContent = pctStr + " READ";
+        if (railProgress) railProgress.textContent = pctStr;
+
+        let activeId = sections[0]?.id || "";
+        const offset = 140;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= offset) {
+            activeId = sec.id;
+          }
+        }
+        tocLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.dataset.section === activeId);
+        });
+      }
+
+      window.addEventListener("scroll", updateScrollTelemetry, { passive: true });
+      window.addEventListener("resize", updateScrollTelemetry, { passive: true });
+      updateScrollTelemetry();
+    })();
+  </script>
+</body>
+</html>

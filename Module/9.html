@@ -1,0 +1,3004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEN421 · M09 — Managing Cloud Performance | NEXUS Study Core</title>
+  <meta name="description" content="Complete exam study notes for SEN421 Cloud Architecture and Services Module 9: Managing Cloud Performance (Slides 01/49–49/49). Istanbul Aydın University, Dept. of Computer Engineering." />
+
+  <!-- Distinctive Editorial & Technical Typefaces: Syne, IBM Plex Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Inline SVG Orbital Crosshair Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2307080A'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23ECE9E2' stroke-width='1.5'/><line x1='16' y1='2' x2='16' y2='30' stroke='%23646B78' stroke-width='1'/><line x1='2' y1='16' x2='30' y2='16' stroke='%23646B78' stroke-width='1'/><rect x='13.5' y='13.5' width='5' height='5' fill='%23FF4D00'/></svg>" />
+
+  <!-- Instant Anti-FOUC Theme & Highlight Hydration -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("nexus-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+        if (localStorage.getItem("nexus-highlights") === "off") {
+          document.documentElement.classList.add("hl-off");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       NEXUS STUDY CORE — SEN421 // MODULE 09: MANAGING CLOUD PERFORMANCE
+       Art Direction: Orbital Flight-Manual Brutalism
+       Zero gradients · Zero glassmorphism · Zero drop shadows · Strict 0px radii
+       ========================================================================== */
+
+    :root {
+      /* Orbital Night Deck (Default) */
+      --void: #07080a;
+      --hull: #0f1115;
+      --hull-elevated: #15181f;
+      --ink: #ece9e2;
+      --ink-secondary: #9aa0ac;
+      --ink-dim: #646b78;
+      --rule: #232730;
+      --rule-strong: #3d4454;
+
+      /* Aerospace Signal & Crimson Accents */
+      --signal: #ff4d00;
+      --on-signal: #07080a;
+      --titanium: #c8bfa8;
+      --crimson: #e11d48;
+      --crimson-hover: #be123c;
+      --on-crimson: #ffffff;
+
+      /* Single Borderless Yellow Keyword Highlight */
+      --hl-bg: rgba(250, 204, 21, 0.22);
+      --hl-ink: #fef08a;
+
+      /* Typography — Strictly Syne, IBM Plex Sans, IBM Plex Mono */
+      --font-display: "Syne", sans-serif;
+      --font-body: "IBM Plex Sans", sans-serif;
+      --font-mono: "IBM Plex Mono", monospace;
+
+      --rail-width: 288px;
+      --topbar-height: 54px;
+      --ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      /* Lunar Daylight Manual */
+      --void: #eae6dc;
+      --hull: #e1ddd2;
+      --hull-elevated: #d6d1c4;
+      --ink: #111317;
+      --ink-secondary: #414650;
+      --ink-dim: #6b707a;
+      --rule: #c2bcb1;
+      --rule-strong: #111317;
+
+      --signal: #d43800;
+      --on-signal: #faf8f2;
+      --titanium: #6e6146;
+      --crimson: #be123c;
+      --crimson-hover: #9f1239;
+      --on-crimson: #ffffff;
+
+      --hl-bg: #fde047;
+      --hl-ink: #111317;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--void);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--void);
+      color: var(--ink);
+      line-height: 1.62;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    ::selection {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: -2px;
+    }
+
+    /* ==========================================================================
+       SINGLE BORDERLESS YELLOW KEYWORD HIGHLIGHTER (.hl)
+       ========================================================================== */
+    .hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      padding: 0.04em 0.28em;
+      margin: 0 0.02em;
+      border: none;
+      border-bottom: none;
+      border-radius: 0;
+      font-weight: 600;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    html.hl-off .hl {
+      background-color: transparent !important;
+      color: inherit !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-bottom: none !important;
+      font-weight: inherit !important;
+    }
+
+    /* Inline Technical Code Token */
+    .code-tok {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      padding: 0.08em 0.36em;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       APP SHELL: LEFT INSTRUMENT RAIL + MAIN STUDY STREAM
+       ========================================================================== */
+    .app-layout {
+      display: grid;
+      grid-template-columns: var(--rail-width) minmax(0, 1fr);
+      min-height: 100vh;
+      transition: grid-template-columns 0.2s var(--ease-mech);
+    }
+
+    body.rail-collapsed .app-layout {
+      grid-template-columns: 0px minmax(0, 1fr);
+    }
+
+    .left-rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background-color: var(--hull);
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 90;
+      transition: transform 0.2s var(--ease-mech), opacity 0.15s ease;
+    }
+
+    body.rail-collapsed .left-rail {
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+      border-right: none;
+    }
+
+    .rail-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: var(--topbar-height);
+      flex-shrink: 0;
+    }
+
+    .hub-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+    }
+
+    .hub-back:hover {
+      color: var(--signal);
+    }
+
+    .rail-close-mobile {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    /* Course Dossier Block */
+    .rail-course {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      border-left: 3px solid var(--signal);
+      flex-shrink: 0;
+    }
+
+    .rail-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .rail-code {
+      color: var(--signal);
+      font-weight: 600;
+    }
+
+    .rail-week {
+      color: var(--titanium);
+    }
+
+    .rail-course-title {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .rail-course-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-dim);
+      margin-top: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Pinned Crimson Final Exam Shortcut */
+    .rail-final-wrap {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--hull-elevated);
+      flex-shrink: 0;
+    }
+
+    .rail-final-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+      border: 1px solid var(--crimson);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .rail-final-link:hover {
+      background-color: var(--crimson-hover);
+      border-color: var(--crimson-hover);
+    }
+
+    .rail-final-badge {
+      padding: 1px 5px;
+      background-color: var(--void);
+      color: var(--ink);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      margin-right: 6px;
+    }
+
+    /* Controls Cluster inside Left Menu */
+    .rail-controls {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .rail-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .control-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.07em;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .control-btn:hover {
+      border-color: var(--ink);
+      background-color: var(--hull-elevated);
+    }
+
+    .control-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .keycap {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--rule-strong);
+      font-size: 0.63rem;
+      color: var(--titanium);
+      flex-shrink: 0;
+    }
+
+    .state-pill {
+      padding: 2px 6px;
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-secondary);
+    }
+
+    .control-btn[aria-pressed="true"] .state-pill-hl {
+      background-color: var(--hl-bg);
+      color: var(--hl-ink);
+      border-color: transparent;
+    }
+
+    /* Rail Switcher Tabs (OUTLINE / MODULES (9)) */
+    .rail-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--void);
+      flex-shrink: 0;
+    }
+
+    .rail-tab-btn {
+      padding: 10px 8px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      color: var(--ink-dim);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .rail-tab-btn:first-child {
+      border-right: 1px solid var(--rule);
+    }
+
+    .rail-tab-btn:hover {
+      color: var(--ink);
+      background-color: var(--hull);
+    }
+
+    .rail-tab-btn.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--signal);
+      background-color: var(--hull);
+    }
+
+    .rail-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rail-panel.is-hidden {
+      display: none;
+    }
+
+    /* TOC Index in Left Rail */
+    .rail-nav {
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rail-nav .rail-section-label {
+      padding: 0 6px 6px;
+    }
+
+    .toc-link {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+      padding: 6px 8px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.77rem;
+      line-height: 1.28;
+      border-left: 2px solid transparent;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .toc-link:hover {
+      background-color: var(--void);
+      color: var(--ink);
+    }
+
+    .toc-link.is-active {
+      background-color: var(--void);
+      color: var(--ink);
+      border-left-color: var(--signal);
+      font-weight: 600;
+    }
+
+    .toc-slide {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc-link.is-active .toc-slide {
+      color: var(--signal);
+    }
+
+    /* Modules Directory List */
+    .mod-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mod-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 10px;
+      background-color: var(--void);
+      border: 1px solid var(--rule);
+      text-decoration: none;
+      color: var(--ink-secondary);
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .mod-link:hover {
+      border-color: var(--rule-strong);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-current {
+      border-color: var(--signal);
+      border-left: 3px solid var(--signal);
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    .mod-link.is-crimson {
+      border-color: var(--crimson);
+      border-left: 3px solid var(--crimson);
+    }
+
+    .mod-link.is-crimson:hover {
+      background-color: var(--crimson);
+      color: var(--on-crimson);
+    }
+
+    .mod-link.is-crimson:hover .mod-name,
+    .mod-link.is-crimson:hover .mod-badge,
+    .mod-link.is-crimson:hover .mod-slides {
+      color: var(--on-crimson);
+    }
+
+    .mod-link-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+    }
+
+    .mod-badge {
+      color: var(--titanium);
+      font-weight: 600;
+    }
+
+    .mod-link.is-current .mod-badge {
+      color: var(--signal);
+    }
+
+    .mod-link.is-crimson .mod-badge {
+      color: var(--crimson);
+    }
+
+    .mod-slides {
+      color: var(--ink-dim);
+    }
+
+    .mod-name {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    /* Fast Exam Cheat Ledger in Left Rail */
+    .rail-cheat {
+      margin-top: auto;
+      padding: 14px 18px;
+      border-top: 1px solid var(--rule);
+      background-color: var(--void);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cheat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+    }
+
+    .cheat-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cheat-key {
+      color: var(--titanium);
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 0.61rem;
+      letter-spacing: 0.08em;
+    }
+
+    .cheat-val {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rail-footer {
+      padding: 11px 18px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.07em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       TOP STICKY TELEMETRY BAR
+       ========================================================================== */
+    .main-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      height: var(--topbar-height);
+      background-color: var(--void);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 clamp(16px, 3vw, 40px);
+    }
+
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      pointer-events: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--signal);
+      transition: width 0.08s linear;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .rail-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 10px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rail-toggle-btn:hover {
+      background-color: var(--ink);
+      color: var(--void);
+      border-color: var(--ink);
+    }
+
+    .breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb strong {
+      color: var(--signal);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-secondary);
+    }
+
+    .status-square {
+      width: 6px;
+      height: 6px;
+      background-color: var(--signal);
+      display: inline-block;
+    }
+
+    .rail-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(7, 8, 10, 0.74);
+      z-index: 85;
+    }
+
+    /* ==========================================================================
+       CONTENT STREAM & STRUCTURAL PRIMITIVES
+       ========================================================================== */
+    .study-stream {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 48px) clamp(16px, 3.5vw, 44px) 96px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(44px, 5.5vw, 68px);
+    }
+
+    .part-block {
+      scroll-margin-top: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding-top: 10px;
+      padding-bottom: 14px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .part-header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .part-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+    }
+
+    .part-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .part-slides {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial Masthead Hero */
+    .dossier-hero {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(24px, 3.5vw, 38px) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1.1fr);
+      gap: 28px;
+      align-items: end;
+    }
+
+    .hero-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--titanium);
+      margin-bottom: 14px;
+    }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      background-color: var(--ink);
+      color: var(--void);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      white-space: nowrap;
+    }
+
+    .slide-tag-signal {
+      background-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    .dossier-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .dossier-meta {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .dossier-meta strong {
+      color: var(--ink);
+    }
+
+    /* Machined 12px 45-degree Chamfered Monolith Box */
+    .monolith-box {
+      background-color: var(--hull);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      padding: 18px 20px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .monolith-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.13em;
+      color: var(--signal);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .monolith-body {
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .monolith-body strong {
+      color: var(--ink);
+    }
+
+    /* Slide Plate Card (Flat Matte, Sharp Hairlines) */
+    .slide-plate {
+      border: 1px solid var(--rule);
+      background-color: var(--void);
+      padding: clamp(20px, 2.8vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .slide-plate-accent {
+      border-top: 2px solid var(--signal);
+    }
+
+    .plate-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .plate-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 1.9vw, 1.38rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .tag-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .plate-copy {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .plate-copy strong {
+      color: var(--ink);
+    }
+
+    /* Hairline Grids (1px structural grid, zero rounded cards) */
+    .hairline-grid {
+      display: grid;
+      gap: 1px;
+      background-color: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+    .grid-cell {
+      background-color: var(--void);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .grid-cell-hull {
+      background-color: var(--hull);
+    }
+
+    .grid-cell-signal {
+      background-color: var(--hull-elevated);
+      border-top: 2px solid var(--signal);
+    }
+
+    .cell-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--signal);
+      text-transform: uppercase;
+    }
+
+    .cell-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .cell-big {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .cell-body {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .cell-body strong {
+      color: var(--ink);
+    }
+
+    .cell-mono {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--titanium);
+      line-height: 1.5;
+    }
+
+    /* Rule Banners */
+    .rule-banner {
+      padding: 14px 18px;
+      background-color: var(--hull);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--signal);
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .rule-banner strong {
+      color: var(--ink);
+    }
+
+    .rule-banner-strong {
+      background-color: var(--hull-elevated);
+      border-color: var(--rule-strong);
+      border-left: 3px solid var(--signal);
+      color: var(--ink);
+    }
+
+    .rule-tag {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--signal);
+      text-transform: uppercase;
+      margin-right: 8px;
+    }
+
+    /* Clean Bullet & Numbered Lists */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .clean-list li {
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.56;
+    }
+
+    .clean-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--signal);
+      font-family: var(--font-mono);
+    }
+
+    .clean-list strong {
+      color: var(--ink);
+    }
+
+    .num-list {
+      list-style: none;
+      border: 1px solid var(--rule);
+      background-color: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .num-list li {
+      background-color: var(--void);
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+    }
+
+    .num-list strong {
+      color: var(--ink);
+    }
+
+    .num-idx {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--signal);
+    }
+
+    /* Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule-strong);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.84rem;
+    }
+
+    .data-table thead {
+      background-color: var(--hull);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .data-table th {
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--titanium);
+    }
+
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-secondary);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover {
+      background-color: var(--hull);
+    }
+
+    .data-table td strong,
+    .data-table td:first-child {
+      color: var(--ink);
+    }
+
+    .data-table .mono {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-highlight td {
+      background-color: var(--hull-elevated);
+      color: var(--ink);
+    }
+
+    /* Dark Terminal / Code / Formula Plate */
+    .terminal-plate {
+      border: 1px solid var(--rule-strong);
+      background-color: #07080a;
+      color: #ece9e2;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    .terminal-head {
+      padding: 7px 14px;
+      background-color: #15181f;
+      border-bottom: 1px solid #232730;
+      font-size: 0.67rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #c8bfa8;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .terminal-body {
+      padding: 14px 16px;
+    }
+
+    .t-acc { color: #ff4d00; font-weight: 600; }
+    .t-hl { color: #fef08a; font-weight: 600; }
+    .t-dim { color: #9aa0ac; }
+
+    /* Architectural Diagram Plates */
+    .diagram-frame {
+      background-color: var(--hull);
+      border: 1px solid var(--rule);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .diagram-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Trace Waterfall & Stacked Bars */
+    .wf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .wf-track {
+      height: 14px;
+      background-color: var(--void);
+      border: 1px solid var(--rule-strong);
+      position: relative;
+    }
+
+    .wf-bar {
+      height: 100%;
+      background-color: var(--titanium);
+    }
+
+    .wf-bar-signal {
+      background-color: var(--signal);
+    }
+
+    .stacked-bar {
+      display: flex;
+      height: 26px;
+      border: 1px solid var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 24px;
+    }
+
+    .sb-seg {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    /* Splits */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .split-7-5 {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Colophon Footer */
+    .page-colophon {
+      margin-top: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-strong);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+    }
+
+    .colophon-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .colophon-links a {
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--rule-strong);
+      padding: 6px 12px;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .colophon-links a:hover {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .app-layout,
+      body.rail-collapsed .app-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .left-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(304px, 88vw);
+        transform: translateX(-100%);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      body.rail-open-mobile .left-rail {
+        transform: translateX(0);
+      }
+
+      body.rail-open-mobile .rail-backdrop {
+        display: block;
+      }
+
+      .rail-close-mobile {
+        display: inline-block;
+      }
+
+      .dossier-hero,
+      .split-7-5 {
+        grid-template-columns: 1fr;
+      }
+
+      .cols-5,
+      .cols-6 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .split-2,
+      .cols-2,
+      .cols-3,
+      .cols-4,
+      .cols-5,
+      .cols-6 {
+        grid-template-columns: 1fr;
+      }
+
+      .code-tok {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .topbar-right .hide-sm {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="rail-backdrop" id="rail-backdrop" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <!-- =====================================================================
+         LEFT INSTRUMENT RAIL (Navigation + Controls + 2-Tab Switcher)
+         ===================================================================== -->
+    <aside class="left-rail" id="left-rail" aria-label="Course navigation and study controls">
+      <div class="rail-header">
+        <a href="https://imd64.github.io/" class="hub-back" title="Return to NEXUS Hub">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <line x1="0" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.45" />
+            <rect x="9.5" y="9.5" width="5" height="5" fill="var(--signal)" />
+          </svg>
+          <span>NEXUS HUB</span>
+        </a>
+        <button type="button" class="rail-close-mobile" id="rail-close-mobile" aria-label="Close navigation menu">CLOSE</button>
+      </div>
+
+      <!-- Course Dossier Block -->
+      <div class="rail-course">
+        <div class="rail-code-row">
+          <span class="rail-code">SEN421</span>
+          <span class="rail-week">MODULE 09 · 49 SLIDES</span>
+        </div>
+        <div class="rail-course-title">Managing Cloud Performance</div>
+        <div class="rail-course-sub">SLIDES 01–49 · EXAM NOTES</div>
+      </div>
+
+      <!-- Pinned Crimson Final Exam Shortcut -->
+      <div class="rail-final-wrap">
+        <a href="../Exam/final.html" class="rail-final-link">
+          <span><span class="rail-final-badge">FINAL</span>Final Exam Roadmap</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- Instrument Controls -->
+      <div class="rail-controls">
+        <div class="rail-section-label">INSTRUMENT CONTROLS</div>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="hl-toggle"
+          aria-pressed="true"
+          title="Toggle yellow keyword highlights (Shortcut: H)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">H</span>
+            <span>HIGHLIGHTS</span>
+          </span>
+          <span class="state-pill state-pill-hl" id="hl-state">ON</span>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="theme-toggle"
+          title="Toggle Night Deck / Day Manual theme (Shortcut: T)"
+        >
+          <span class="control-left">
+            <span class="keycap" aria-hidden="true">T</span>
+            <span>THEME</span>
+          </span>
+          <span class="state-pill" id="theme-state">NIGHT</span>
+        </button>
+      </div>
+
+      <!-- Two-Tab Switcher: OUTLINE / MODULES (9) -->
+      <div class="rail-tabs" role="tablist" aria-label="Sidebar views">
+        <button type="button" class="rail-tab-btn is-active" id="tab-btn-outline" role="tab" aria-selected="true" aria-controls="panel-outline">OUTLINE</button>
+        <button type="button" class="rail-tab-btn" id="tab-btn-modules" role="tab" aria-selected="false" aria-controls="panel-modules">MODULES (9)</button>
+      </div>
+
+      <!-- TAB 1: OUTLINE + FAST EXAM CHEAT LEDGER -->
+      <div class="rail-panel" id="panel-outline" role="tabpanel" aria-labelledby="tab-btn-outline">
+        <nav class="rail-nav" aria-label="Module 9 outline">
+          <div class="rail-section-label">MODULE 09 INDEX (49 SLIDES)</div>
+          <a href="#overview" class="toc-link is-active" data-section="overview">
+            <span class="toc-slide">01–02</span>
+            <span>0. Title &amp; Objectives</span>
+          </a>
+          <a href="#part-1" class="toc-link" data-section="part-1">
+            <span class="toc-slide">03–07</span>
+            <span>1. What Performance Means</span>
+          </a>
+          <a href="#part-2" class="toc-link" data-section="part-2">
+            <span class="toc-slide">08–19</span>
+            <span>2. Metrics, Percentiles &amp; SLOs</span>
+          </a>
+          <a href="#part-3" class="toc-link" data-section="part-3">
+            <span class="toc-slide">20–25</span>
+            <span>3. Finding the Bottleneck</span>
+          </a>
+          <a href="#part-4" class="toc-link" data-section="part-4">
+            <span class="toc-slide">26–35</span>
+            <span>4. Scaling &amp; Cron Jobs</span>
+          </a>
+          <a href="#part-5" class="toc-link" data-section="part-5">
+            <span class="toc-slide">36–38</span>
+            <span>5. Caching &amp; DB Relief</span>
+          </a>
+          <a href="#part-6" class="toc-link" data-section="part-6">
+            <span class="toc-slide">39–44</span>
+            <span>6. Testing &amp; Capacity Plan</span>
+          </a>
+          <a href="#part-7" class="toc-link" data-section="part-7">
+            <span class="toc-slide">45–49</span>
+            <span>7. Wrap-Up &amp; Glossary</span>
+          </a>
+        </nav>
+
+        <div class="rail-cheat">
+          <div class="rail-section-label">FAST EXAM CHEAT LEDGER</div>
+          <div class="cheat-row"><span class="cheat-key">4 Golden Signals</span><span class="cheat-val"><span class="hl">Latency, Traffic, Errors, Saturation</span></span></div>
+          <div class="cheat-row"><span class="cheat-key">Percentiles</span><span class="cheat-val">p95 = ⌈0.95n⌉ (never average!)</span></div>
+          <div class="cheat-row"><span class="cheat-key">30d Budgets</span><span class="cheat-val"><span class="hl">99.9% = 43.2m</span> | <span class="hl">99.99% = 4.3m</span></span></div>
+          <div class="cheat-row"><span class="cheat-key">M/M/1 Queue</span><span class="cheat-val">R = S/(1−u) (target 50–70%)</span></div>
+          <div class="cheat-row"><span class="cheat-key">Little / Amdahl</span><span class="cheat-val">L = λ×W | 1/((1−p)+p/n)</span></div>
+          <div class="cheat-row"><span class="cheat-key">Cron (5 fields)</span><span class="cheat-val">min hr dom mon dow (Sun=0; UTC!)</span></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: COMPLETE COURSE DIRECTORY (9 MODULES + EXAM HUBS) -->
+      <div class="rail-panel is-hidden" id="panel-modules" role="tabpanel" aria-labelledby="tab-btn-modules">
+        <div class="mod-list">
+          <div class="rail-section-label">SEN421 COURSE DIRECTORY</div>
+          <a href="../index.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">PORTAL</span><span class="mod-slides">HUB</span></div>
+            <div class="mod-name">Master Study Portal</div>
+          </a>
+          <a href="../Exam/final.html" class="mod-link is-crimson">
+            <div class="mod-link-top"><span class="mod-badge">FINAL</span><span class="mod-slides">380 SLIDES</span></div>
+            <div class="mod-name">Final Exam Roadmap</div>
+          </a>
+          <a href="../Exam/midterm.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">MIDTERM</span><span class="mod-slides">42 Qs</span></div>
+            <div class="mod-name">Midterm Revision</div>
+          </a>
+          <a href="1_2.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M1 &amp; 2</span><span class="mod-slides">53 Slides</span></div>
+            <div class="mod-name">Cloud Computing &amp; Virtual Hardware</div>
+          </a>
+          <a href="3.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M3</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Migration to the Cloud</div>
+          </a>
+          <a href="4.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M4</span><span class="mod-slides">34 Slides</span></div>
+            <div class="mod-name">Cloud Networking</div>
+          </a>
+          <a href="5.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M5</span><span class="mod-slides">42 Slides</span></div>
+            <div class="mod-name">Cloud Connectivity &amp; Troubleshooting</div>
+          </a>
+          <a href="6.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M6</span><span class="mod-slides">38 Slides</span></div>
+            <div class="mod-name">Securing Cloud Resources</div>
+          </a>
+          <a href="7.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M7</span><span class="mod-slides">37 Slides</span></div>
+            <div class="mod-name">Identity &amp; Access Management</div>
+          </a>
+          <a href="8.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M8</span><span class="mod-slides">43 Slides</span></div>
+            <div class="mod-name">Cloud Storage</div>
+          </a>
+          <a href="9.html" class="mod-link is-current" aria-current="page">
+            <div class="mod-link-top"><span class="mod-badge">M9</span><span class="mod-slides">ACTIVE · 49</span></div>
+            <div class="mod-name">Managing Cloud Performance</div>
+          </a>
+          <a href="10.html" class="mod-link">
+            <div class="mod-link-top"><span class="mod-badge">M10</span><span class="mod-slides">47 Slides</span></div>
+            <div class="mod-name">Cloud Automation</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        <span>[T] THEME · [H] HL</span>
+        <span id="rail-progress">00%</span>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         MAIN STUDY STREAM
+         ===================================================================== -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="rail-toggle-btn" id="rail-toggle" aria-expanded="true" aria-controls="left-rail">
+            <span aria-hidden="true">☰</span>
+            <span>MENU</span>
+          </button>
+          <div class="breadcrumb">
+            SEN421 <strong>//</strong> MODULE 09: MANAGING CLOUD PERFORMANCE
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="status-indicator hide-sm">
+            <span class="status-square" aria-hidden="true"></span>
+            <span>49 SLIDES INDEXED</span>
+          </span>
+          <span id="topbar-pct">00% READ</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </header>
+
+      <main class="study-stream">
+        <!-- ===================================================================
+             OVERVIEW: HERO MASTHEAD, OBJECTIVES & 7-PART PLAN (Slides 1–2)
+             =================================================================== -->
+        <section id="overview" class="part-block">
+          <div class="dossier-hero">
+            <div>
+              <div class="hero-kicker">
+                <span class="slide-tag">SLIDE 01/49</span>
+                <span class="slide-tag">SLIDE 02/49</span>
+                <span>ISTANBUL AYDIN UNIVERSITY · DEPT. OF COMPUTER ENGINEERING</span>
+              </div>
+
+              <h1 class="dossier-title">Managing Cloud Performance</h1>
+
+              <p class="dossier-meta">
+                <strong>Instructor:</strong> Dr. Hazm Talab · <strong>Semester:</strong> Fall Semester<br />
+                <strong>Reading:</strong> West, J. <em>CompTIA Cloud+ Guide to Cloud Computing</em>, 2nd ed., Cengage, 2023, <span class="hl">Module 9</span>.
+              </p>
+            </div>
+
+            <div class="monolith-box">
+              <span class="monolith-label">BY THE END OF TODAY YOU CAN (SLIDE 02/49)</span>
+              <ul class="clean-list">
+                <li>Compute <span class="hl">percentiles</span> and an <span class="hl">error budget</span>, and tell an <span class="hl">SLI</span> from an <span class="hl">SLO</span>;</li>
+                <li>Measure a <span class="hl">request</span> and a <span class="hl">machine</span> yourself, and find the <span class="hl">bottleneck</span>;</li>
+                <li>Size a service that survives a <span class="hl">zone loss</span>, and schedule capacity and jobs with <span class="hl">cron</span>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h2 class="plate-title">Today's Plan — 7 Core Parts</h2>
+              <span class="slide-tag">SLIDE 02/49</span>
+            </div>
+
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell"><span class="cell-mono">01 · Starting simple: what "performance" means</span></div>
+              <div class="grid-cell"><span class="cell-mono">02 · Measuring: metrics, percentiles, objectives</span></div>
+              <div class="grid-cell"><span class="cell-mono">03 · Finding the bottleneck</span></div>
+              <div class="grid-cell"><span class="cell-mono">04 · Scaling: bigger, more, automatic, scheduled</span></div>
+              <div class="grid-cell"><span class="cell-mono">05 · Caching: not doing the same work twice</span></div>
+              <div class="grid-cell"><span class="cell-mono">06 · Testing and planning for load</span></div>
+              <div class="grid-cell grid-cell-hull" style="grid-column: span 2;"><span class="cell-mono">07 · Wrap-up and assignment</span></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 1: STARTING SIMPLE — WHAT "PERFORMANCE" MEANS (Slides 3–7)
+             =================================================================== -->
+        <section id="part-1" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 01</span>
+              <h2 class="part-title">Starting Simple: What "Performance" Means</h2>
+            </div>
+            <span class="part-slides">SLIDES 03/49 – 07/49</span>
+          </div>
+
+          <!-- Slide 3/49 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Where We Are &amp; Today's Core Performance Question</h3>
+              <span class="slide-tag">SLIDE 03/49</span>
+            </div>
+            <ul class="clean-list">
+              <li><span class="hl">Autoscaling</span> adds and removes identical machines behind a load balancer as demand changes.</li>
+              <li>A <span class="hl">baseline</span> records normal performance today for comparison later.</li>
+              <li>Distance sets a floor on latency; disks cap IOPS and throughput — none of these alone is "performance".</li>
+            </ul>
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">TODAY'S QUESTION</span>
+              Registration week — thousands of students open the course system at 09:00. <strong>How do we know whether it is fast enough, find what slows it down, and cope without paying for idle machines all year?</strong>
+            </div>
+          </article>
+
+          <!-- Slide 4/49 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Restaurant Kitchen Analogy</h3>
+              <span class="slide-tag">SLIDE 04/49</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>In the Kitchen</th><th>In the System</th><th>Measured As</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>How long a customer waits for the meal</td><td><span class="hl">Latency</span></td><td class="mono">Milliseconds per request</td></tr>
+                  <tr><td>How many meals come out per hour</td><td><span class="hl">Throughput (traffic)</span></td><td class="mono">Requests per second</td></tr>
+                  <tr><td>How busy the cooks are</td><td><span class="hl">Utilization</span></td><td class="mono">% CPU, memory, disk</td></tr>
+                  <tr><td>Orders piling up on the counter</td><td><span class="hl">Saturation</span></td><td class="mono">Queue length</td></tr>
+                  <tr><td>Wrong or burnt meals</td><td><span class="hl">Errors</span></td><td class="mono">Failed requests per second</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="plate-copy"><strong>Bottleneck insight:</strong> the slowest station sets the pace — one slow grill slows every table.</p>
+          </article>
+
+          <!-- Slide 5/49: Four Golden Signals -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">The Four Golden Signals (Google SRE)</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 05/49</span>
+            </div>
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell">
+                <div class="cell-kicker">01 // QUEUE</div>
+                <div class="cell-title"><span class="hl">Saturation</span></div>
+                <p class="cell-body">Waiting requests piling up in queue.</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">02 // VOLUME</div>
+                <div class="cell-title"><span class="hl">Traffic</span></div>
+                <p class="cell-body">Demand arriving (<span class="code-tok">req/s</span>).</p>
+              </div>
+              <div class="grid-cell grid-cell-signal">
+                <div class="cell-kicker">03 // SPEED</div>
+                <div class="cell-title"><span class="hl">Latency</span></div>
+                <p class="cell-body">Request-to-answer time (includes queue wait).</p>
+              </div>
+              <div class="grid-cell">
+                <div class="cell-kicker">04 // RELIABILITY</div>
+                <div class="cell-title"><span class="hl">Errors</span></div>
+                <p class="cell-body">Rate of failed requests.</p>
+              </div>
+            </div>
+            <div class="rule-banner">
+              <span class="rule-tag">UTILIZATION</span>
+              Watch these four signals first; <strong>utilization</strong> explains <em>why</em> they change.
+            </div>
+          </article>
+
+          <!-- Slides 6/49 & 7/49 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Performance Is About Users, Not Servers</h3>
+              <span class="slide-tag">SLIDE 06/49</span>
+            </div>
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell grid-cell-signal">
+                <div class="cell-kicker">IDLE SERVER · SLOW USERS</div>
+                <p class="cell-mono">Web CPU 30% → waits on → Slow DB</p>
+                <p class="cell-body"><strong>Users wait 4s:</strong> web server looks idle only because it is <span class="hl">blocked waiting</span> on the database.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">BUSY SERVER · FAST USERS</div>
+                <p class="cell-mono">Web CPU 85% → healthy → Fast DB</p>
+                <p class="cell-body"><strong>Users answered in 100 ms:</strong> high CPU doing real work cleanly on time.</p>
+              </div>
+            </div>
+            <p class="plate-copy">
+              Start from user experience (<span class="hl">latency &amp; errors</span>), define requests/users/window/success, and remember user latency includes network paths missed by internal metrics. Never buy bigger web servers without measuring where time goes.
+            </p>
+          </article>
+
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">The 6-Step Performance Cycle</h3>
+              <span class="slide-tag">SLIDE 07/49</span>
+            </div>
+            <div class="hairline-grid cols-6">
+              <div class="grid-cell grid-cell-signal"><div class="cell-kicker">01</div><div class="cell-title">Define</div><p class="cell-body">SLI &amp; SLO targets.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">02</div><div class="cell-title">Measure</div><p class="cell-body">Metrics, logs, traces, user side.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">03</div><div class="cell-title">Compare</div><p class="cell-body">Baseline, SLO, alerts.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">04</div><div class="cell-title">Bottleneck</div><p class="cell-body">Find limiting resource.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">05</div><div class="cell-title">Change One</div><p class="cell-body">Scale, cache, or fix query.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">06</div><div class="cell-title">Verify</div><p class="cell-body">Measure again &amp; load test.</p></div>
+            </div>
+            <p class="cell-mono">SKIPPING STEP 1 IS THE #1 MISTAKE: WITHOUT A TARGET, NO MEASUREMENT IS GOOD OR BAD.</p>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 2: MEASURING — METRICS, PERCENTILES, OBJECTIVES (Slides 8–19)
+             =================================================================== -->
+        <section id="part-2" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 02</span>
+              <h2 class="part-title">Measuring: Metrics, Percentiles, and Objectives</h2>
+            </div>
+            <span class="part-slides">SLIDES 08/49 – 19/49</span>
+          </div>
+
+          <!-- Slide 8/49 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Three Pillars of <span class="hl">Observability</span></h3>
+              <span class="slide-tag">SLIDE 08/49</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Pillar</th><th>What It Is</th><th>Question Answered</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="hl">Metrics</span></td><td>Numbers over time (<span class="code-tok">CPU 62%</span>, <span class="code-tok">340 req/s</span>, <span class="code-tok">p95 180 ms</span>)</td><td>Is something wrong, and since when?</td></tr>
+                  <tr><td><span class="hl">Logs</span></td><td>Discrete event records with full details</td><td>What exactly happened to this request?</td></tr>
+                  <tr><td><span class="hl">Traces</span></td><td>One request followed across every service with per-step timing</td><td>Where did the time go?</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="plate-copy">
+              A shared <strong>request ID</strong> (<span class="code-tok">7f3a</span>) links metric spike → trace → log line. Tools: <span class="hl">Amazon CloudWatch</span>, <span class="hl">Azure Monitor</span>, <span class="hl">Google Cloud Monitoring</span>, and vendor-neutral <span class="hl">OpenTelemetry</span>.
+            </p>
+          </article>
+
+          <!-- Slides 9/49 & 10/49 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Where the Numbers Come From (Host vs. Guest &amp; Sampling Intervals)</h3>
+              <span class="slide-tag">SLIDE 09/49</span>
+            </div>
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell"><div class="cell-kicker">EXTERNAL</div><div class="cell-title">Users &amp; Probes</div><p class="cell-body">Browser timings + scheduled synthetic checks.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">EDGE</div><div class="cell-title">Load Balancer</div><p class="cell-body">Requests, latency, HTTP errors.</p></div>
+              <div class="grid-cell grid-cell-hull"><div class="cell-kicker">HYPERVISOR (NO AGENT)</div><div class="cell-title"><span class="hl">Host Metrics</span></div><p class="cell-body">CPU, network, disk I/O.</p></div>
+              <div class="grid-cell grid-cell-signal"><div class="cell-kicker">VM AGENT REQUIRED</div><div class="cell-title"><span class="hl">Guest Metrics</span></div><p class="cell-body"><strong>Memory &amp; free disk space</strong> (CloudWatch / Azure Monitor / GCP Ops Agent).</p></div>
+            </div>
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">SAMPLING INTERVAL TRAP</span>
+              AWS basic EC2 metrics arrive every <strong>5 minutes</strong> (1-min detailed costs extra) — a <strong>30-second spike disappears</strong> inside a 5-minute average.
+            </div>
+          </article>
+
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title"><span class="hl">Synthetic Monitoring</span> vs. <span class="hl">Real-User Monitoring (RUM)</span></h3>
+              <span class="slide-tag">SLIDE 10/49</span>
+            </div>
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">PROBES / CANARIES</div>
+                <div class="cell-title">Synthetic Monitoring</div>
+                <p class="cell-body">Scripted requests on a schedule from multiple locations; works at 03:00 with zero users; tests only scripted paths. (CloudWatch Synthetics, Azure availability tests, GCP uptime checks.)</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">BROWSER JS</div>
+                <div class="cell-title">Real-User Monitoring (RUM)</div>
+                <p class="cell-body">Reports real client devices, ISPs, and locations; needs live traffic; collects user data → <span class="hl">KVKK</span> privacy applies.</p>
+              </div>
+            </div>
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell"><span class="cell-mono"><strong>Synthetic:</strong> "Is it up right now?"</span></div>
+              <div class="grid-cell"><span class="cell-mono"><strong>RUM:</strong> "Who is slow, and how slow?"</span></div>
+              <div class="grid-cell"><span class="cell-mono"><strong>Server:</strong> "Which internal part?"</span></div>
+            </div>
+          </article>
+
+          <!-- Slide 11/49: Trace Waterfall -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">A Trace Shows Where the Time Goes (<span class="hl">Spans</span>)</h3>
+              <span class="slide-tag">SLIDE 11/49</span>
+            </div>
+            <div class="diagram-frame">
+              <div class="diagram-caption"><span>REQUEST 7F3A: REGISTRATION PAGE</span><span>TOTAL: 4,020 ms</span></div>
+              <div class="wf-list">
+                <div><div>web server: check session — 50 ms</div><div class="wf-track"><div class="wf-bar" style="width: 2%;"></div></div></div>
+                <div><div>course list (from cache) — 30 ms</div><div class="wf-track"><div class="wf-bar" style="margin-left: 1.5%; width: 1.5%;"></div></div></div>
+                <div><div style="color: var(--signal); font-weight: 600;">database: free seats query — 3,900 ms (97% OF LATENCY!)</div><div class="wf-track"><div class="wf-bar wf-bar-signal" style="margin-left: 2%; width: 96%;"></div></div></div>
+                <div><div>render page — 40 ms</div><div class="wf-track"><div class="wf-bar" style="margin-left: 98%; width: 2%;"></div></div></div>
+              </div>
+            </div>
+            <p class="plate-copy">Each bar is a timed <span class="hl">span</span>. Because 97% of latency is inside one DB query, adding web servers changes nothing — inspect the query and its log for lock waits.</p>
+          </article>
+
+          <!-- Slides 12/49 & 13/49: Percentiles -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Averages Hide Suffering</h3>
+                <span class="slide-tag">SLIDE 12/49</span>
+              </div>
+              <p class="cell-mono">10 times (ms): 12, 15, 11, 13, 14, 12, 16, 13, 12, <strong>480</strong></p>
+              <div class="hairline-grid cols-3">
+                <div class="grid-cell"><div class="cell-kicker">MEDIAN (p50)</div><div class="cell-big">13 ms</div></div>
+                <div class="grid-cell"><div class="cell-kicker">AVERAGE</div><div class="cell-big">59.8 ms</div></div>
+                <div class="grid-cell grid-cell-signal"><div class="cell-kicker">OUTLIER</div><div class="cell-big">480 ms</div></div>
+              </div>
+              <p class="cell-body">Average (59.8 ms) describes nobody. Watch <span class="hl">p50</span> for typical and <span class="hl">p95 / p99</span> for tail users (at 1M req/day, slowest 1% = <strong>10,000 unhappy requests</strong>).</p>
+            </article>
+
+            <article class="slide-plate slide-plate-accent">
+              <div class="plate-head">
+                <h3 class="plate-title">Never Average Percentiles</h3>
+                <span class="slide-tag slide-tag-signal">SLIDE 13/49</span>
+              </div>
+              <p class="cell-body">Formula: <span class="code-tok">p95 = position ⌈0.95 × n⌉</span> (190th of 200).</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Window</th><th>Reqs</th><th>Each</th><th>p99</th></tr></thead>
+                  <tbody>
+                    <tr><td>Min 1</td><td class="mono">1,000</td><td class="mono">50 ms</td><td class="mono">50 ms</td></tr>
+                    <tr><td>Min 2</td><td class="mono">10</td><td class="mono">2,000 ms</td><td class="mono">2,000 ms</td></tr>
+                    <tr><td colspan="3"><strong>Naive avg of p99s (WRONG!)</strong></td><td class="mono">1,025 ms</td></tr>
+                    <tr class="row-highlight"><td colspan="3"><strong>True combined p99 (1,010 req)</strong></td><td class="mono"><span class="hl">50 ms</span> (p99.9=2s)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="cell-body">Tools store <span class="hl">histograms</span> (bucket counts add linearly); good SLIs use share ratios.</p>
+            </article>
+          </div>
+
+          <!-- Slides 14/49 & 15/49: SLI/SLO/SLA & Error Budgets -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title"><span class="hl">SLI</span>, <span class="hl">SLO</span>, <span class="hl">SLA</span> &amp; <span class="hl">Error Budgets</span></h3>
+              <div class="tag-group">
+                <span class="slide-tag">SLIDE 14/49</span>
+                <span class="slide-tag">SLIDE 15/49</span>
+              </div>
+            </div>
+            <div class="hairline-grid cols-3">
+              <div class="grid-cell"><div class="cell-kicker">INDICATOR (MEASURED)</div><div class="cell-title">SLI</div><p class="cell-body">Share of requests answered correctly &lt; 300 ms.</p></div>
+              <div class="grid-cell grid-cell-signal"><div class="cell-kicker">OBJECTIVE (INTERNAL)</div><div class="cell-title">SLO</div><p class="cell-body">Tighter target: 99.9% over 30 days.</p></div>
+              <div class="grid-cell grid-cell-hull"><div class="cell-kicker">AGREEMENT (CONTRACT)</div><div class="cell-title">SLA</div><p class="cell-body">Looser: 99.5% with small service credits (not lost revenue).</p></div>
+            </div>
+            <div class="split-2">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Target</th><th>30-Day Budget</th><th>Annual Budget</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono">99%</td><td class="mono">432 min (7.2 h)</td><td class="mono">87.6 h</td></tr>
+                    <tr class="row-highlight"><td class="mono"><strong>99.9%</strong></td><td class="mono"><span class="hl">43.2 min</span></td><td class="mono">8.8 h</td></tr>
+                    <tr><td class="mono">99.95%</td><td class="mono">21.6 min</td><td class="mono">4.4 h</td></tr>
+                    <tr class="row-highlight"><td class="mono"><strong>99.99%</strong></td><td class="mono"><span class="hl">4.3 min</span></td><td class="mono">53 min</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="monolith-box" style="display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+                <div>
+                  <span class="monolith-label">BUDGET FORMULA &amp; GOVERNANCE</span>
+                  <p class="cell-mono">Budget = (1 − target) × minutes in period</p>
+                </div>
+                <div class="stacked-bar">
+                  <div class="sb-seg" style="width: 60%; background: var(--signal); color: var(--on-signal);">600 USED</div>
+                  <div class="sb-seg" style="width: 40%; background: var(--hull-elevated); color: var(--ink);">400 LEFT</div>
+                </div>
+                <p class="monolith-body">Budget left → ship features. Budget spent → <strong>freeze risky releases</strong> &amp; fix reliability.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slides 16/49 & 17/49: Burn Rate SVG & Circadian Baseline SVG -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Alerting on <span class="hl">Burn Rate</span></h3>
+                <span class="slide-tag">SLIDE 16/49</span>
+              </div>
+              <div class="diagram-frame">
+                <div class="diagram-caption"><span>99.9% SLO / 30 DAYS</span><span>RATE 1 · 6 · 14.4</span></div>
+                <svg viewBox="0 0 380 206" class="diagram-svg" role="img" aria-label="Burn rate chart showing rate 1 lasts 30 days, rate 6 lasts 5 days, and rate 14.4 exhausts budget in 50 hours">
+                  <line x1="42" y1="165" x2="360" y2="165" stroke="var(--ink)" stroke-width="1.5" />
+                  <line x1="42" y1="22" x2="42" y2="165" stroke="var(--ink)" stroke-width="1.5" />
+                  <text x="36" y="169" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-secondary)">0</text>
+                  <text x="36" y="30" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-secondary)">100%</text>
+                  <text x="42" y="182" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-secondary)">0d</text>
+                  <text x="196" y="182" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-secondary)">15d</text>
+                  <text x="350" y="182" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-secondary)">30d</text>
+
+                  <line x1="42" y1="26" x2="350" y2="165" stroke="var(--titanium)" stroke-width="2.2" />
+                  <text x="200" y="88" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--titanium)">rate 1: 30d</text>
+
+                  <line x1="42" y1="26" x2="93" y2="165" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="4 2" />
+                  <text x="102" y="136" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink)">rate 6: 5d</text>
+
+                  <line x1="42" y1="26" x2="64" y2="165" stroke="var(--signal)" stroke-width="2.8" />
+                  <text x="72" y="54" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--signal)">rate 14.4: 50h</text>
+                </svg>
+              </div>
+              <p class="cell-body">
+                <span class="code-tok">burn rate = bad now ÷ bad allowed</span>. Example: <span class="code-tok">1.44% ÷ 0.1% = 14.4</span> (2% budget/hr → page!). Pair with a 5-min short window so alerts clear fast.
+              </p>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Baselines, Thresholds &amp; Alert Fatigue</h3>
+                <span class="slide-tag">SLIDE 17/49</span>
+              </div>
+              <div class="diagram-frame">
+                <div class="diagram-caption"><span>CIRCADIAN BASELINE</span><span>FIXED 300ms THRESHOLD</span></div>
+                <svg viewBox="0 0 380 206" class="diagram-svg" role="img" aria-label="24-hour circadian latency baseline band with 300ms threshold and alert spike">
+                  <line x1="36" y1="165" x2="365" y2="165" stroke="var(--ink)" stroke-width="1.5" />
+                  <line x1="36" y1="22" x2="36" y2="165" stroke="var(--ink)" stroke-width="1.5" />
+                  <path d="M 36 142 Q 100 142 148 112 T 260 108 T 360 136 L 360 152 Q 280 126 210 126 T 90 154 L 36 154 Z" fill="var(--rule-strong)" opacity="0.55" />
+                  <line x1="36" y1="64" x2="360" y2="64" stroke="var(--titanium)" stroke-width="1.6" stroke-dasharray="5 3" />
+                  <text x="44" y="56" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--titanium)">THRESHOLD: 300 ms</text>
+                  <polyline points="36,148 92,146 140,122 156,34 174,118 236,114 300,126 360,144" fill="none" stroke="var(--ink)" stroke-width="2" />
+                  <circle cx="156" cy="34" r="4.5" fill="var(--signal)" />
+                  <text x="166" y="38" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--signal)">ALERT!</text>
+                  <text x="36" y="182" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">0h</text>
+                  <text x="198" y="182" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">12h</text>
+                  <text x="360" y="182" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">24h</text>
+                </svg>
+              </div>
+              <p class="cell-body">
+                Every alert must require a <strong>human action</strong>. 200 alerts/day causes <span class="hl">alert fatigue</span> — page on user pain (SLO burn), send info to dashboards.
+              </p>
+            </article>
+          </div>
+
+          <!-- Slide 18/49: curl Breakdown -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Measuring One Request Yourself (<span class="code-tok">curl</span> Breakdown)</h3>
+              <span class="slide-tag">SLIDE 18/49</span>
+            </div>
+            <div class="terminal-plate">
+              <div class="terminal-head"><span>CUMULATIVE TIMINGS (SUBTRACT PREVIOUS)</span><span>WINDOWS: curl.exe</span></div>
+              <div class="terminal-body">
+<pre>$ curl -o /dev/null -s -w "dns %{time_namelookup} connect %{time_connect} \
+  tls %{time_appconnect} first-byte %{time_starttransfer} total %{time_total}\n" \
+  https://obs.example.edu/courses
+
+dns        0.012
+connect    0.040   <span class="t-dim">→ TCP = 28 ms (~1 RTT)</span>
+tls        0.071   <span class="t-dim">→ TLS = 31 ms</span>
+<span class="t-acc">first-byte 0.412   → Wait = 341 ms (1 RTT + ~313 ms SERVER PROCESSING!)</span>
+total      0.430   <span class="t-dim">→ Data transfer = 18 ms</span></pre>
+              </div>
+            </div>
+            <div class="stacked-bar">
+              <div class="sb-seg" style="width: 3%; background: var(--rule-strong); color: var(--ink);">DNS</div>
+              <div class="sb-seg" style="width: 7%; background: var(--hull-elevated); color: var(--ink);">TCP</div>
+              <div class="sb-seg" style="width: 7%; background: var(--titanium); color: var(--void);">TLS</div>
+              <div class="sb-seg" style="width: 79%; background: var(--signal); color: var(--on-signal);">FIRST-BYTE WAIT: 341 ms (~313 ms SERVER)</div>
+              <div class="sb-seg" style="width: 4%; background: var(--ink); color: var(--void);">DATA</div>
+            </div>
+            <p class="cell-body">Network is fine (28 ms RTT); server processing is slow (313 ms). Repeat 50× from real user regions.</p>
+          </article>
+
+          <!-- Slide 19/49: Registration Day Diagnostic Exercise -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Worked Exercise: Read the Numbers (Registration Day 09:00–09:15)</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 19/49</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Metric (1-min avg)</th><th>Normal</th><th>Now</th></tr></thead>
+                <tbody>
+                  <tr><td>Requests / second</td><td class="mono">40</td><td class="mono"><strong>900</strong></td></tr>
+                  <tr><td>p50 latency</td><td class="mono">80 ms</td><td class="mono">95 ms</td></tr>
+                  <tr class="row-highlight"><td>p99 latency</td><td class="mono">250 ms</td><td class="mono"><strong>4,200 ms</strong></td></tr>
+                  <tr><td>Error rate</td><td class="mono">0.1%</td><td class="mono"><strong>0.3% (3×)</strong></td></tr>
+                  <tr><td>Web servers' CPU</td><td class="mono">20%</td><td class="mono">55%</td></tr>
+                  <tr class="row-highlight"><td>Database CPU</td><td class="mono">25%</td><td class="mono"><strong>97%</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">OFFICIAL ANSWER</span>
+              Typical user is fine (p50 95 ms), but p99 &gt; 4s and errors tripled. <span class="hl">Database (97% CPU)</span> is the bottleneck — <strong>adding web servers makes it worse</strong>. Check slow-query stats, lock waits, and connection counts first.
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 3: FINDING THE BOTTLENECK (Slides 20–25)
+             =================================================================== -->
+        <section id="part-3" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 03</span>
+              <h2 class="part-title">Finding the Bottleneck</h2>
+            </div>
+            <span class="part-slides">SLIDES 20/49 – 25/49</span>
+          </div>
+
+          <!-- Slides 20/49 & 21/49 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Four Resources &amp; The <span class="hl">USE Method</span> (Brendan Gregg)</h3>
+              <span class="slide-tag">SLIDE 20/49</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Resource</th><th>Signs It Is the Limit</th><th>Cloud-Specific Cause</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="hl">CPU</span></td><td>High util; run queue &gt; vCPU count</td><td><span class="hl">Steal time</span>; burstable VMs out of CPU credits</td></tr>
+                  <tr><td><span class="hl">Memory</span></td><td>Swapping; OOM killer</td><td>VM too small; multi-day memory leaks</td></tr>
+                  <tr><td><span class="hl">Disk</span></td><td>Long queue; high latency/op</td><td>Volume IOPS / throughput ceiling (M8)</td></tr>
+                  <tr><td><span class="hl">Network</span></td><td>Dropped packets; saturated NIC</td><td>Instance bandwidth cap; RTT distance</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="plate-copy">Check <strong>U</strong>tilization, <strong>S</strong>aturation, and <strong>E</strong>rrors for every resource — a 70% busy resource can already have a waiting queue.</p>
+          </article>
+
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">60-Second Linux Performance Checklist (Gregg / Netflix 2015)</h3>
+              <span class="slide-tag">SLIDE 21/49</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Command</th><th>What to Look At</th><th>USE</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">uptime</td><td>1, 5, 15 min load averages (rising or falling?)</td><td class="mono">S</td></tr>
+                  <tr><td class="mono">dmesg | tail</td><td>Kernel errors: OOM killer, disk errors</td><td class="mono">E</td></tr>
+                  <tr><td class="mono">vmstat 1</td><td>Runnable (<span class="code-tok">r</span>), swap (<span class="code-tok">si/so</span>), disk wait (<span class="code-tok">wa</span>), steal (<span class="code-tok">st</span>)</td><td class="mono">U+S</td></tr>
+                  <tr><td class="mono">mpstat -P ALL 1</td><td>1 vCPU at 100% while others idle = single-threaded bottleneck</td><td class="mono">U</td></tr>
+                  <tr><td class="mono">pidstat 1</td><td>Which process consumes CPU</td><td class="mono">U</td></tr>
+                  <tr><td class="mono">iostat -xz 1</td><td>Per-disk latency (<span class="code-tok">await</span>), queue size, <span class="code-tok">%util</span></td><td class="mono">U+S</td></tr>
+                  <tr><td class="mono">free -m</td><td>Available memory (low → swapping soon)</td><td class="mono">U</td></tr>
+                  <tr><td class="mono">sar -n DEV 1</td><td>NIC traffic vs instance bandwidth cap</td><td class="mono">U</td></tr>
+                  <tr><td class="mono">sar -n TCP,ETCP 1</td><td>TCP retransmissions (loss / overload)</td><td class="mono">E</td></tr>
+                  <tr><td class="mono">top</td><td>System overview confirming findings</td><td class="mono">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cell-mono">SYSSTAT TOOLS · WINDOWS: PERFORMANCE MONITOR &amp; RESOURCE MONITOR · ALSO CHECK MISSING DB INDEXES.</p>
+          </article>
+
+          <!-- Slide 22/49: vmstat -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">Reading <span class="code-tok">vmstat 1 3</span> on a 4-vCPU Cloud VM</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 22/49</span>
+            </div>
+            <div class="terminal-plate">
+              <div class="terminal-head"><span>4-vCPU CLOUD VM</span><span>IGNORE LINE 1 (BOOT AVG)</span></div>
+              <div class="terminal-body">
+<pre>$ vmstat 1 3
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa <span class="t-acc">st</span>
+ 3  0      0 815020  60104 2210300   0    0     5    48  410  690 14  3 82  1  0  <span class="t-dim">← boot avg</span>
+ <span class="t-hl">9</span>  0      0 812344  60120 2210440   0    0     2    40 3120 5410 62 12  6  2 <span class="t-acc">18</span>
+ <span class="t-hl">8</span>  0      0 812100  60120 2210460   0    0     0    36 3089 5377 60 13  7  1 <span class="t-acc">19</span></pre>
+              </div>
+            </div>
+            <div class="hairline-grid cols-4">
+              <div class="grid-cell"><div class="cell-kicker">r = 8–9 (&gt; 4 vCPU)</div><p class="cell-body">CPU saturated; work queuing.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">si, so = 0</div><p class="cell-body">No swapping; RAM is fine.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">wa = 1–2%</div><p class="cell-body">No disk wait; storage is fine.</p></div>
+              <div class="grid-cell grid-cell-signal"><div class="cell-kicker">st = 18–19%</div><p class="cell-body"><span class="hl">Steal time</span> / burstable credits exhausted!</p></div>
+            </div>
+          </article>
+
+          <!-- Slide 23/49: M/M/1 Queueing Curve SVG -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Why 90% Busy Is Much Slower Than 50% (M/M/1 Queueing Curve)</h3>
+              <span class="slide-tag">SLIDE 23/49</span>
+            </div>
+            <div class="split-7-5">
+              <div class="diagram-frame">
+                <div class="diagram-caption"><span>R = S ÷ (1 − u), S = 10 ms</span><span>TARGET BAND: 50–70%</span></div>
+                <svg viewBox="0 0 400 220" class="diagram-svg" role="img" aria-label="M/M/1 response time hockey-stick curve exploding above 80 percent utilization">
+                  <rect x="190" y="26" width="56" height="154" fill="var(--rule-strong)" opacity="0.45" />
+                  <text x="218" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="var(--titanium)">50–70%</text>
+                  <line x1="50" y1="180" x2="355" y2="180" stroke="var(--ink)" stroke-width="1.5" />
+                  <line x1="50" y1="22" x2="50" y2="180" stroke="var(--ink)" stroke-width="1.5" />
+                  <line x1="330" y1="26" x2="330" y2="180" stroke="var(--signal)" stroke-width="1.2" stroke-dasharray="4 3" />
+
+                  <text x="44" y="184" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-secondary)">0</text>
+                  <text x="44" y="106" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-secondary)">100</text>
+                  <text x="44" y="32" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-secondary)">200ms</text>
+                  <text x="190" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-secondary)">50%</text>
+                  <text x="274" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-secondary)">80%</text>
+                  <text x="330" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--signal)">100%</text>
+
+                  <path d="M 50 172 Q 160 168 190 165 Q 246 156 274 142 Q 294 126 302 104 L 316 28" fill="none" stroke="var(--signal)" stroke-width="3" />
+                  <circle cx="190" cy="165" r="3.5" fill="var(--ink)" />
+                  <circle cx="274" cy="142" r="3.5" fill="var(--titanium)" />
+                  <circle cx="316" cy="28" r="4" fill="var(--signal)" />
+                  <text x="322" y="34" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="var(--signal)">95%: 200ms</text>
+                </svg>
+              </div>
+              <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                <div class="hairline-grid cols-2">
+                  <div class="grid-cell"><span class="cell-mono">50% → <strong>20 ms</strong></span></div>
+                  <div class="grid-cell"><span class="cell-mono">80% → <strong>50 ms</strong></span></div>
+                  <div class="grid-cell"><span class="cell-mono">90% → <strong>100 ms (5×)</strong></span></div>
+                  <div class="grid-cell grid-cell-signal"><span class="cell-mono">95% → <strong>200 ms (10×)</strong></span></div>
+                </div>
+                <p class="cell-body">That is why <span class="hl">autoscaling targets 50–70%</span>, never 95%.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slides 24/49 & 25/49: Little's Law & Cascading Failure -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title"><span class="hl">Little's Law</span> (<span class="code-tok">L = λ × W</span>)</h3>
+                <span class="slide-tag">SLIDE 24/49</span>
+              </div>
+              <ul class="clean-list">
+                <li><strong>Baseline:</strong> 200 req/s × 0.25 s = <span class="hl">50 in progress</span>.</li>
+                <li><strong>DB slows to 2 s:</strong> 200 × 2 = <span class="hl">400 in progress</span> (reserves 400 threads + DB connections).</li>
+                <li><strong>Pool sizing:</strong> 200 × 0.05 s = 10 avg → pool of ~20 for bursts.</li>
+              </ul>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Cascading Failure</h3>
+                <span class="slide-tag">SLIDE 25/49</span>
+              </div>
+              <p class="cell-mono">Users (200/s) → Web Servers (threads/conns full!) → Slow DB → Timeouts</p>
+              <p class="cell-body">By Little's law, one slow DB exhausts upstream threads &amp; RAM, crashing healthy web servers. <strong>Defenses:</strong> <span class="hl">timeouts</span>, <span class="hl">bounded pools</span>, <span class="hl">load shedding</span>.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 4: SCALING — BIGGER, MORE, AUTOMATIC, SCHEDULED (Slides 26–35)
+             =================================================================== -->
+        <section id="part-4" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 04</span>
+              <h2 class="part-title">Scaling: Bigger, More, Automatic, and Scheduled</h2>
+            </div>
+            <span class="part-slides">SLIDES 26/49 – 35/49</span>
+          </div>
+
+          <!-- Slide 26/49 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title"><span class="hl">Scale Up</span> (Vertical) vs. <span class="hl">Scale Out</span> (Horizontal)</h3>
+              <span class="slide-tag">SLIDE 26/49</span>
+            </div>
+            <div class="hairline-grid cols-2">
+              <div class="grid-cell">
+                <div class="cell-kicker">VERTICAL (BIGGER VM)</div>
+                <p class="cell-body">No code change, but requires restart, hits hardware ceiling, remains SPOF.</p>
+              </div>
+              <div class="grid-cell grid-cell-hull">
+                <div class="cell-kicker">HORIZONTAL (MORE VMs + LB)</div>
+                <p class="cell-body">No restart, survives VM/zone loss with spare capacity; requires <span class="hl">stateless</span> tier (sessions/carts in Redis/DB).</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 27/49: Amdahl's Law SVG -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title"><span class="hl">Amdahl's Law</span></h3>
+              <span class="slide-tag">SLIDE 27/49</span>
+            </div>
+            <div class="split-7-5">
+              <div class="diagram-frame">
+                <div class="diagram-caption"><span>p = 90% PARALLEL</span><span>CEILING: 10× SPEED-UP</span></div>
+                <svg viewBox="0 0 400 206" class="diagram-svg" role="img" aria-label="Amdahl's Law curve for p=90 percent plateauing below 10x limit">
+                  <line x1="42" y1="168" x2="365" y2="168" stroke="var(--ink)" stroke-width="1.5" />
+                  <line x1="42" y1="22" x2="42" y2="168" stroke="var(--ink)" stroke-width="1.5" />
+                  <line x1="42" y1="34" x2="360" y2="34" stroke="var(--signal)" stroke-width="1.6" stroke-dasharray="5 3" />
+                  <text x="358" y="27" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--signal)">LIMIT 10× (p = 90%)</text>
+                  <path d="M 48 155 Q 74 118 82 104 Q 106 84 122 82 Q 168 68 202 64 Q 278 54 358 50" fill="none" stroke="var(--ink)" stroke-width="2.8" />
+                  <circle cx="82" cy="104" r="4" fill="var(--signal)" />
+                  <text x="90" y="108" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink)">8: 4.7×</text>
+                  <circle cx="358" cy="50" r="4" fill="var(--titanium)" />
+                  <text x="354" y="68" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--titanium)">64: 8.8×</text>
+                </svg>
+              </div>
+              <div class="monolith-box" style="display: flex; flex-direction: column; justify-content: center; gap: 8px;">
+                <span class="monolith-label">AMDAHL FORMULA</span>
+                <p class="cell-mono" style="color: var(--ink); font-size: 0.9rem;">speed-up = 1 ÷ ((1 − p) + p/n)</p>
+                <p class="monolith-body">The serial part (shared DB or lock) caps total speed-up regardless of how many VMs you add.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slides 28/49 & 29/49: Autoscaling Loop & Policies -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Autoscaling Loop &amp; Policies</h3>
+              <div class="tag-group">
+                <span class="slide-tag">SLIDE 28/49</span>
+                <span class="slide-tag">SLIDE 29/49</span>
+              </div>
+            </div>
+            <div class="hairline-grid cols-6">
+              <div class="grid-cell"><div class="cell-kicker">01</div><p class="cell-body">Report (1–5m)</p></div>
+              <div class="grid-cell"><div class="cell-kicker">02</div><p class="cell-body">Compare</p></div>
+              <div class="grid-cell"><div class="cell-kicker">03</div><p class="cell-body">Decide</p></div>
+              <div class="grid-cell"><div class="cell-kicker">04</div><p class="cell-body">Launch VM</p></div>
+              <div class="grid-cell"><div class="cell-kicker">05</div><p class="cell-body">Warm-up</p></div>
+              <div class="grid-cell grid-cell-signal"><div class="cell-kicker">06</div><p class="cell-body">Healthy → LB</p></div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Policy</th><th>How It Works</th><th>Best For</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="hl">Target tracking</span></td><td>Keep metric near target (e.g., 60% CPU)</td><td>Default choice</td></tr>
+                  <tr><td>Step</td><td>Add 2 &gt; 70%, add 5 &gt; 85%</td><td>Large jumps</td></tr>
+                  <tr class="row-highlight"><td><span class="hl">Scheduled</span></td><td>Add machines at fixed clock time</td><td>Known peaks (registration, 09:00)</td></tr>
+                  <tr><td>Predictive</td><td>ML forecasts cyclic patterns ahead of time</td><td>Regular cycles + slow boot</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cell-body">Set <strong>min</strong> (availability), <strong>max</strong> (caps this group, not whole bill), and <span class="hl">cooldown</span> (prevents flapping).</p>
+          </article>
+
+          <!-- Slide 30/49: Reactive vs Scheduled SVG -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Plan Ahead of the Peak: Scheduled vs. Reactive Scaling</h3>
+              <span class="slide-tag">SLIDE 30/49</span>
+            </div>
+            <div class="diagram-frame">
+              <div class="diagram-caption"><span>08:30 SCHEDULED VS. 09:00 DEMAND SPIKE</span><span>REACTIVE ARRIVES LATE</span></div>
+              <svg viewBox="0 0 760 176" class="diagram-svg" role="img" aria-label="Scheduled scaling at 08:30 handles 09:00 demand spike cleanly while reactive scaling arrives late leaving a users wait gap">
+                <line x1="46" y1="142" x2="730" y2="142" stroke="var(--ink)" stroke-width="1.5" />
+                <line x1="46" y1="18" x2="46" y2="142" stroke="var(--ink)" stroke-width="1.5" />
+                <!-- Users wait gap -->
+                <rect x="345" y="42" width="120" height="62" fill="var(--signal)" opacity="0.22" />
+                <text x="405" y="78" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--signal)">USERS WAIT!</text>
+                <!-- Scheduled -->
+                <polyline points="46,104 165,104 180,32 720,32" fill="none" stroke="var(--ink)" stroke-width="2.6" />
+                <text x="190" y="25" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--ink)">SCHEDULED AT 08:30</text>
+                <!-- Demand -->
+                <polyline points="46,118 335,118 350,42 720,42" fill="none" stroke="var(--titanium)" stroke-width="2.4" />
+                <text x="716" y="56" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--titanium)">DEMAND SPIKE (09:00)</text>
+                <!-- Reactive -->
+                <polyline points="46,104 455,104 470,37 720,37" fill="none" stroke="var(--signal)" stroke-width="2.4" stroke-dasharray="5 3" />
+                <text x="716" y="98" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--signal)">REACTIVE (ARRIVES LATE)</text>
+
+                <text x="172" y="160" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">08:30</text>
+                <text x="345" y="160" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">09:00</text>
+                <text x="520" y="160" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">09:30</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Slides 31/49, 32/49 & 33/49: Cron, CLI, Jitter -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title"><span class="hl">Cron</span>: Five Fields, Scheduled Scaling CLI &amp; <span class="hl">Jitter</span></h3>
+              <div class="tag-group">
+                <span class="slide-tag">SLIDE 31/49</span>
+                <span class="slide-tag">SLIDE 32/49</span>
+                <span class="slide-tag">SLIDE 33/49</span>
+              </div>
+            </div>
+            <div class="hairline-grid cols-5">
+              <div class="grid-cell grid-cell-signal"><div class="cell-big">30</div><div class="cell-kicker">MINUTE (0–59)</div></div>
+              <div class="grid-cell grid-cell-signal"><div class="cell-big">8</div><div class="cell-kicker">HOUR (0–23)</div></div>
+              <div class="grid-cell"><div class="cell-big">*</div><div class="cell-kicker">DOM (1–31)</div></div>
+              <div class="grid-cell"><div class="cell-big">*</div><div class="cell-kicker">MONTH (1–12)</div></div>
+              <div class="grid-cell grid-cell-hull"><div class="cell-big">1-5</div><div class="cell-kicker">DOW (0–6, Sun=0)</div></div>
+            </div>
+            <div class="terminal-plate">
+              <div class="terminal-head"><span>AWS SCHEDULED SCALING (EUROPE/ISTANBUL)</span><span>08:30 ISTANBUL = 05:30 UTC</span></div>
+              <div class="terminal-body">
+<pre>aws autoscaling put-scheduled-update-group-action --auto-scaling-group-name obs-web \
+  --scheduled-action-name morning-up --recurrence <span class="t-hl">"30 8 * * 1-5"</span> \
+  --time-zone "Europe/Istanbul" <span class="t-acc">--min-size 12</span> --desired-capacity 12
+
+aws autoscaling put-scheduled-update-group-action --auto-scaling-group-name obs-web \
+  --scheduled-action-name evening-down --recurrence <span class="t-hl">"0 18 * * 1-5"</span> \
+  --time-zone "Europe/Istanbul" --min-size 4 --desired-capacity 4</pre>
+              </div>
+            </div>
+            <div class="split-2">
+              <ul class="clean-list">
+                <li><strong>Symbols:</strong> <span class="code-tok">*</span> any · <span class="code-tok">,</span> list · <span class="code-tok">-</span> range · <span class="code-tok">/</span> step. Examples: <span class="code-tok">0 3 * * *</span>, <span class="code-tok">*/5 * * * *</span>, <span class="code-tok">0 0 1 * *</span>.</li>
+                <li><strong>Dialects:</strong> Linux/K8s/GCP/EC2 ASG = 5 fields; Azure Functions = 6 (seconds first); AWS EventBridge = 6 (year last).</li>
+              </ul>
+              <div class="rule-banner">
+                <span class="rule-tag">THUNDERING HERD VS. JITTER</span>
+                600 jobs at <span class="code-tok">0 0 * * *</span> slam the DB; spreading over 30 min with <span class="hl">jitter</span> = <span class="code-tok">600 × 30s ÷ 1,800s ≈ 10 concurrent</span>. Prevent overlap (<span class="code-tok">flock</span> / <span class="code-tok">concurrencyPolicy: Forbid</span>).
+              </div>
+            </div>
+          </article>
+
+          <!-- Slides 34/49 & 35/49: Zone-Loss Sizing & US-EAST-1 Oct 2025 -->
+          <div class="split-2">
+            <article class="slide-plate slide-plate-accent">
+              <div class="plate-head">
+                <h3 class="plate-title">Worked Exercise: Zone-Loss HA Sizing</h3>
+                <span class="slide-tag slide-tag-signal">SLIDE 34/49</span>
+              </div>
+              <p class="cell-body">50 req/s @ 100%, peak 12,000 req/min, ≤ 70% CPU, 2 equal zones, survive 1 zone loss at ≤ 70%.</p>
+              <div class="terminal-plate">
+                <div class="terminal-body">
+<pre>1. Peak: 12,000 ÷ 60 = <span class="t-hl">200 req/s</span>
+2. Safe/VM (70%): 0.7 × 50 = <span class="t-hl">35 req/s</span>
+3. Survive 1 zone loss: ⌈200 ÷ 35⌉ = <span class="t-acc">6/zone = 12 total</span>
+4. Normal CPU (both up): 200 ÷ 600 ≈ <span class="t-hl">33%</span> (1 zone: 67%)</pre>
+                </div>
+              </div>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Case Study: AWS US-EAST-1 (Oct 2025)</h3>
+                <span class="slide-tag">SLIDE 35/49</span>
+              </div>
+              <p class="cell-mono">DynamoDB DNS race → empty regional DNS → EC2 launch impaired → LB health checks failing</p>
+              <ul class="clean-list">
+                <li>Multi-AZ did not help a <strong>regional</strong> dependency failure.</li>
+                <li>Autoscaling relies on the cloud control plane — keep <strong>live spare capacity</strong> running.</li>
+                <li>Monitor provider status pages alongside your own metrics.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PART 5: CACHING — NOT DOING THE SAME WORK TWICE (Slides 36–38)
+             =================================================================== -->
+        <section id="part-5" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 05</span>
+              <h2 class="part-title">Caching: Not Doing the Same Work Twice</h2>
+            </div>
+            <span class="part-slides">SLIDES 36/49 – 38/49</span>
+          </div>
+
+          <!-- Slide 36/49 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">What a <span class="hl">Cache</span> Is Worth (<span class="hl">Hit Ratio</span> Math)</h3>
+              <span class="slide-tag">SLIDE 36/49</span>
+            </div>
+            <div class="split-2">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Hit Ratio (h)</th><th>Avg Latency</th><th>DB Read Load</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono">80% (0.80)</td><td class="mono">4.8 ms</td><td class="mono">÷ 5 (5× less)</td></tr>
+                    <tr><td class="mono">90% (0.90)</td><td class="mono">2.9 ms</td><td class="mono">÷ 10 (10× less)</td></tr>
+                    <tr class="row-highlight"><td class="mono"><strong>99% (0.99)</strong></td><td class="mono"><span class="hl">1.2 ms</span></td><td class="mono"><span class="hl">÷ 100 (100× less)</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="monolith-box" style="display: flex; flex-direction: column; justify-content: center; gap: 8px;">
+                <span class="monolith-label">CACHE FORMULAS (HIT 1 ms / MISS 20 ms)</span>
+                <p class="cell-mono" style="color: var(--ink);">avg = h × 1 ms + (1 − h) × 20 ms</p>
+                <p class="cell-mono" style="color: var(--ink);">DB read drop = 1 ÷ (1 − h)</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slides 37/49 & 38/49 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Where Caches Live &amp; Other Ways to Lighten the Database</h3>
+              <div class="tag-group">
+                <span class="slide-tag">SLIDE 37/49</span>
+                <span class="slide-tag">SLIDE 38/49</span>
+              </div>
+            </div>
+            <div class="hairline-grid cols-5">
+              <div class="grid-cell"><div class="cell-kicker">01</div><div class="cell-title">Browser</div><p class="cell-body">Images, JS, CSS.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">02</div><div class="cell-title"><span class="hl">CDN</span></div><p class="cell-body">Static edge copies near users.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">03</div><div class="cell-title">Load Balancer</div><p class="cell-body">Traffic routing.</p></div>
+              <div class="grid-cell grid-cell-hull"><div class="cell-kicker">04</div><div class="cell-title">Redis / Memcached</div><p class="cell-body">Hot queries &amp; sessions.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">05</div><div class="cell-title">DB Buffer</div><p class="cell-body">Internal RAM cache.</p></div>
+            </div>
+            <div class="rule-banner">
+              <span class="rule-tag">STALE DATA</span>
+              Every cached item needs a <span class="hl">TTL</span> or explicit eviction when source data changes.
+            </div>
+            <div class="split-2">
+              <ul class="clean-list">
+                <li><strong>Indexes:</strong> avoid full table scans (cost space + slight write overhead).</li>
+                <li><strong><span class="hl">Read replicas</span>:</strong> absorb reads (async lag; writes still hit 1 primary).</li>
+                <li><strong>Connection pooling:</strong> reuses open DB connections.</li>
+                <li><strong><span class="hl">Queues</span>:</strong> offload emails/reports to background workers (retry limits, idempotency, backpressure).</li>
+              </ul>
+              <div class="terminal-plate">
+                <div class="terminal-head"><span>QUEUE DRAIN MATH (SLIDE 38/49)</span></div>
+                <div class="terminal-body">
+<pre>1-min spike: 900/s in, 200/s processed
+Backlog = (900 − 200) × 60 = <span class="t-acc">42,000 queued</span>
+Then 40/s arrive → drain = 160/s
+Clear time = 42,000 ÷ 160 ≈ <span class="t-hl">4.4 minutes</span></pre>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 6: TESTING AND PLANNING FOR LOAD (Slides 39–44)
+             =================================================================== -->
+        <section id="part-6" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 06</span>
+              <h2 class="part-title">Testing and Planning for Load</h2>
+            </div>
+            <span class="part-slides">SLIDES 39/49 – 44/49</span>
+          </div>
+
+          <!-- Slide 39/49 -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Five Kinds of Performance Test</h3>
+              <span class="slide-tag">SLIDE 39/49</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Test</th><th>Shape</th><th>What It Finds</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="hl">Load</span></td><td>Expected peak traffic</td><td>Does it meet the SLO at peak?</td></tr>
+                  <tr><td><span class="hl">Stress</span></td><td>Step load up until break</td><td>Breaking point &amp; failure mode</td></tr>
+                  <tr><td><span class="hl">Spike</span></td><td>Quiet → peak in seconds</td><td>Does autoscaling / queue react in time?</td></tr>
+                  <tr><td><span class="hl">Soak</span></td><td>Normal load for hours/days</td><td>Memory leaks, disk fill, connection exhaustion</td></tr>
+                  <tr><td><span class="hl">Recovery</span></td><td>Fail zone or DB under live load</td><td>Failover &amp; return speed</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cell-mono">OPEN-SOURCE TOOLS: JMeter · k6 · Locust · Gatling</p>
+          </article>
+
+          <!-- Slide 40/49: Dual Capacity SVGs -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Finding One Server's <span class="hl">Usable Capacity</span></h3>
+              <span class="slide-tag">SLIDE 40/49</span>
+            </div>
+            <div class="split-2">
+              <div class="diagram-frame">
+                <div class="diagram-caption"><span>CHART A // THROUGHPUT</span><span>HARD MAX ~50 req/s</span></div>
+                <svg viewBox="0 0 260 176" class="diagram-svg" role="img" aria-label="Served requests per second plateaus around 50">
+                  <line x1="36" y1="142" x2="240" y2="142" stroke="var(--ink)" stroke-width="1.5" />
+                  <line x1="36" y1="20" x2="36" y2="142" stroke="var(--ink)" stroke-width="1.5" />
+                  <line x1="36" y1="38" x2="236" y2="38" stroke="var(--titanium)" stroke-width="1.4" stroke-dasharray="4 3" />
+                  <text x="234" y="31" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--titanium)">MAX ~50/s</text>
+                  <path d="M 36 142 L 126 66 Q 160 40 236 40" fill="none" stroke="var(--ink)" stroke-width="2.6" />
+                  <text x="36" y="158" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">0</text>
+                  <text x="156" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">40</text>
+                  <text x="230" y="158" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">60 req/s</text>
+                </svg>
+              </div>
+              <div class="diagram-frame">
+                <div class="diagram-caption"><span>CHART B // p95 LATENCY</span><span>SLO BREACHED AT ~40 req/s</span></div>
+                <svg viewBox="0 0 260 176" class="diagram-svg" role="img" aria-label="p95 latency crosses 300ms SLO at 40 req/s">
+                  <line x1="36" y1="142" x2="240" y2="142" stroke="var(--ink)" stroke-width="1.5" />
+                  <line x1="36" y1="20" x2="36" y2="142" stroke="var(--ink)" stroke-width="1.5" />
+                  <line x1="36" y1="86" x2="236" y2="86" stroke="var(--titanium)" stroke-width="1.4" stroke-dasharray="4 3" />
+                  <text x="44" y="79" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--titanium)">SLO: 300 ms</text>
+                  <line x1="156" y1="86" x2="156" y2="142" stroke="var(--signal)" stroke-width="1.4" stroke-dasharray="3 2" />
+                  <path d="M 36 130 Q 126 122 156 86 T 212 24" fill="none" stroke="var(--signal)" stroke-width="2.6" />
+                  <circle cx="156" cy="86" r="4" fill="var(--signal)" />
+                  <text x="156" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--signal)">40 (USABLE)</text>
+                </svg>
+              </div>
+            </div>
+            <div class="rule-banner rule-banner-strong">
+              <span class="rule-tag">PLANNING RULE</span>
+              <strong>Usable capacity</strong> is the max load where the SLO still holds — <strong>plan with 40, not 50!</strong>
+            </div>
+          </article>
+
+          <!-- Slide 41/49: k6 Load Test as Code -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Load Test Written as Code (<span class="code-tok">k6</span>)</h3>
+              <span class="slide-tag">SLIDE 41/49</span>
+            </div>
+            <div class="terminal-plate">
+              <div class="terminal-head"><span>K6 SCRIPT IN GIT CI</span><span>AUTOMATED SLO THRESHOLD GATES</span></div>
+              <div class="terminal-body">
+<pre>import http from 'k6/http';
+import { sleep } from 'k6';
+
+export const options = {
+  stages: [
+    { duration: '2m',  target: 200 }, <span class="t-dim">// ramp up</span>
+    { duration: '10m', target: 200 }, <span class="t-dim">// hold steady</span>
+    { duration: '1m',  target: 0   }, <span class="t-dim">// ramp down</span>
+  ],
+  thresholds: {
+    http_req_duration: [<span class="t-hl">'p(95)&lt;300'</span>], <span class="t-dim">// ms pass gate</span>
+    http_req_failed:   [<span class="t-hl">'rate&lt;0.01'</span>], <span class="t-dim">// under 1%</span>
+  },
+};
+
+export default function () {
+  http.get('https://test.obs.example.edu/courses');
+  sleep(1);
+}</pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slides 42/49 & 43/49: Compound Growth SVG & Right-Sizing -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">Compound Monthly Growth (<span class="code-tok">1.05^12 ≈ 1.80</span>)</h3>
+                <span class="slide-tag">SLIDE 42/49</span>
+              </div>
+              <div class="diagram-frame">
+                <div class="diagram-caption"><span>5%/MONTH FOR 12 MONTHS</span><span>+80%, NOT +60%</span></div>
+                <svg viewBox="0 0 360 186" class="diagram-svg" role="img" aria-label="Compound growth curve reaching 359 req/s in 12 months versus linear 320">
+                  <line x1="40" y1="152" x2="340" y2="152" stroke="var(--ink)" stroke-width="1.5" />
+                  <line x1="40" y1="20" x2="40" y2="152" stroke="var(--ink)" stroke-width="1.5" />
+                  <line x1="40" y1="90" x2="330" y2="52" stroke="var(--ink-dim)" stroke-width="1.6" stroke-dasharray="5 3" />
+                  <text x="230" y="82" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-dim)">LINEAR +60%</text>
+                  <path d="M 40 90 Q 185 74 330 36" fill="none" stroke="var(--signal)" stroke-width="3" />
+                  <circle cx="330" cy="36" r="4.5" fill="var(--signal)" />
+                  <text x="326" y="26" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--signal)">359/s (+80%)</text>
+                  <text x="40" y="168" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">0m</text>
+                  <text x="330" y="168" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">12m</text>
+                </svg>
+              </div>
+              <p class="cell-body">
+                <span class="code-tok">200 × 1.05^12 ≈ 359/s</span> → ⌈359/35⌉ = <strong>11/zone (22 total)</strong>. Scale DB 1.8× and raise account quotas upfront.
+              </p>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title"><span class="hl">Right-Sizing</span></h3>
+                <span class="slide-tag">SLIDE 43/49</span>
+              </div>
+              <div class="wf-list">
+                <div><div>8 vCPU (Over-provisioned) — p95: 20%</div><div class="wf-track"><div class="wf-bar wf-bar-signal" style="width: 20%;"></div></div></div>
+                <div><div>4 vCPU (Right-sized, ~½ cost) — p95: ~40%</div><div class="wf-track"><div class="wf-bar" style="width: 40%;"></div></div></div>
+              </div>
+              <p class="cell-body" style="margin-top: auto;">
+                Base downsizing on a <strong>multi-week window</strong> (4 weeks of p95, peaks, and zone-loss capacity) and check RAM, disk, and network limits of the smaller size.
+              </p>
+            </article>
+          </div>
+
+          <!-- Slide 44/49: Registration Week 5-Stage Action Timeline -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Registration Week 5-Stage Action Timeline</h3>
+              <span class="slide-tag">SLIDE 44/49</span>
+            </div>
+            <div class="hairline-grid cols-5">
+              <div class="grid-cell"><div class="cell-kicker">4 WKS BEFORE</div><p class="cell-body">Load test peak + growth; fix first bottleneck.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">2 WKS BEFORE</div><p class="cell-body">Retest; size for zone loss; raise quotas.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">DAY BEFORE</div><p class="cell-body">Cron scaling (Istanbul), move heavy jobs, freeze releases.</p></div>
+              <div class="grid-cell grid-cell-signal"><div class="cell-kicker">THE DAY (08:30+)</div><p class="cell-body">Warm capacity ready; watch p99, errors, burn rate, DB CPU.</p></div>
+              <div class="grid-cell"><div class="cell-kicker">WEEK AFTER</div><p class="cell-body">Compare vs SLO, record baseline, scale back, document.</p></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             PART 7: WRAP-UP, GLOSSARY, SUMMARY & REFERENCES (Slides 45–49)
+             =================================================================== -->
+        <section id="part-7" class="part-block">
+          <div class="part-header">
+            <div class="part-header-left">
+              <span class="part-num">PART 07</span>
+              <h2 class="part-title">Wrap-Up, Master Glossary, Summary &amp; Assignment</h2>
+            </div>
+            <span class="part-slides">SLIDES 45/49 – 49/49</span>
+          </div>
+
+          <!-- Slides 45/49 & 46/49: 27-Term Glossary -->
+          <article class="slide-plate">
+            <div class="plate-head">
+              <h3 class="plate-title">Words from the Performance Topic (27-Term Revision Glossary)</h3>
+              <div class="tag-group">
+                <span class="slide-tag">SLIDE 45/49</span>
+                <span class="slide-tag">SLIDE 46/49</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th style="width: 34%;">Term</th><th>One-Line Meaning</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="hl">Latency / throughput</span></td><td>Time per request / requests per second.</td></tr>
+                  <tr><td><span class="hl">Utilization / saturation</span></td><td>How busy / how much work waits in a queue.</td></tr>
+                  <tr><td><span class="hl">Metrics / logs / traces</span></td><td>Numbers over time / single events / one request's path across services.</td></tr>
+                  <tr><td><span class="hl">Span</span></td><td>One timed step of a request inside a trace.</td></tr>
+                  <tr><td><span class="hl">p50 / p95 / p99</span></td><td>Time within which 50 / 95 / 99% of requests finish.</td></tr>
+                  <tr><td><span class="hl">SLI / SLO / SLA</span></td><td>What you measure / internal target / external contract with penalties.</td></tr>
+                  <tr><td><span class="hl">Error budget</span></td><td>Failure an SLO allows: bad requests or outage minutes.</td></tr>
+                  <tr><td><span class="hl">Burn rate</span></td><td>How many times faster than allowed the error budget is being spent.</td></tr>
+                  <tr><td><span class="hl">Synthetic / RUM</span></td><td>Scheduled scripted probes / timings from real users' browsers.</td></tr>
+                  <tr><td><span class="hl">Host / guest metrics</span></td><td>Seen by hypervisor (CPU, net, disk I/O) / need VM agent (memory, free disk).</td></tr>
+                  <tr><td><span class="hl">Baseline / threshold</span></td><td>Normal behavior over time / value that triggers an alert.</td></tr>
+                  <tr><td><span class="hl">USE method</span></td><td>Check Utilization, Saturation, and Errors for every resource.</td></tr>
+                  <tr><td><span class="hl">Steal time</span></td><td>vCPU time hypervisor gave to other VMs (or burstable throttling).</td></tr>
+                  <tr><td><span class="hl">Little's law</span></td><td>Average in progress L = arrival rate λ × average time W.</td></tr>
+                  <tr><td><span class="hl">Scale up / scale out</span></td><td>Bigger machine (vertical) / more machines (horizontal).</td></tr>
+                  <tr><td><span class="hl">Stateless</span></td><td>No important session/user state kept only inside one server's RAM.</td></tr>
+                  <tr><td><span class="hl">Amdahl's law</span></td><td>The serial part that cannot be split limits total speed-up.</td></tr>
+                  <tr><td><span class="hl">Target tracking / scheduled</span></td><td>Keep metric near target / add capacity in advance at set clock times.</td></tr>
+                  <tr><td><span class="hl">Warm-up / cooldown</span></td><td>Time new VM needs to be ready / wait before next scaling action.</td></tr>
+                  <tr><td><span class="hl">Cron expression</span></td><td>Five fields (min, hr, dom, mon, dow) scheduling when a job runs.</td></tr>
+                  <tr><td><span class="hl">Jitter</span></td><td>Random delay spreading scheduled jobs or retries over time.</td></tr>
+                  <tr><td><span class="hl">Cache / hit ratio / TTL</span></td><td>Nearby copy / share answered from cache / expiration lifetime.</td></tr>
+                  <tr><td><span class="hl">CDN</span></td><td>Copies of static content cached at edge locations near users.</td></tr>
+                  <tr><td><span class="hl">Read replica / pool / queue</span></td><td>Copy for reads / reused DB connections / background work done later.</td></tr>
+                  <tr><td><span class="hl">Load / stress / spike / soak</span></td><td>Expected peak / until break / sudden jump / long sustained run.</td></tr>
+                  <tr><td><span class="hl">Usable capacity</span></td><td>Maximum load where the SLO still holds (strictly lower than hard max).</td></tr>
+                  <tr><td><span class="hl">Right-sizing</span></td><td>Matching provisioned machine sizes to multi-week measured demand.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Slide 47/49: 9-Point Summary -->
+          <article class="slide-plate slide-plate-accent">
+            <div class="plate-head">
+              <h3 class="plate-title">9-Point Lecture Summary</h3>
+              <span class="slide-tag slide-tag-signal">SLIDE 47/49</span>
+            </div>
+            <ol class="num-list">
+              <li><span class="num-idx">01</span><span>Start from the user: <span class="hl">latency, traffic, errors, saturation</span>.</span></li>
+              <li><span class="num-idx">02</span><span>Averages hide suffering; watch <span class="hl">p95 &amp; p99</span>, and <strong>never average percentiles</strong>.</span></li>
+              <li><span class="num-idx">03</span><span>Set an <span class="hl">SLO</span>; alert on how fast its <span class="hl">error budget</span> burns.</span></li>
+              <li><span class="num-idx">04</span><span>Memory needs a guest agent; 5-min sampling intervals hide spikes.</span></li>
+              <li><span class="num-idx">05</span><span>Near 100% waiting explodes; keep utilization 50–70%; find bottlenecks with <span class="hl">USE</span>.</span></li>
+              <li><span class="num-idx">06</span><span>Scale out stateless tiers; serial part sets limit; schedule known peaks with <span class="hl">cron</span>.</span></li>
+              <li><span class="num-idx">07</span><span>Scheduled jobs are load too: spread with <span class="hl">jitter</span> outside peak hours.</span></li>
+              <li><span class="num-idx">08</span><span>Cache what is read often; every cache needs a <span class="hl">TTL</span>.</span></li>
+              <li><span class="num-idx">09</span><span>Measure usable capacity with load tests; plan for compound growth &amp; zone loss; right-size by measured demand.</span></li>
+            </ol>
+          </article>
+
+          <!-- Slides 48/49 & 49/49 -->
+          <div class="split-2">
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">What to Do Next (4 Paper Tasks)</h3>
+                <span class="slide-tag">SLIDE 48/49</span>
+              </div>
+              <p class="plate-copy"><strong>Reading:</strong> Module 9 in full + self-checks. Preview Module 10, <em>Cloud Automation</em>.</p>
+              <ol class="num-list">
+                <li><span class="num-idx">T1</span><span>Write one checkout SLI &amp; SLO, and compute its 30-day error budget in minutes.</span></li>
+                <li><span class="num-idx">T2</span><span>Size Black Friday web tier: 30,000 req/min @ 40 req/s/server, 2 equal zones, ≤ 60% CPU after 1 zone loss.</span></li>
+                <li><span class="num-idx">T3</span><span>Name 3 things the shop should cache, with a TTL and 1-line reason each.</span></li>
+                <li><span class="num-idx">T4</span><span>Write cron expressions (with time zone) to scale up 08:00 / down 20:00 weekdays + nightly report off-peak and off top-of-hour.</span></li>
+              </ol>
+            </article>
+
+            <article class="slide-plate">
+              <div class="plate-head">
+                <h3 class="plate-title">References &amp; Study Legend</h3>
+                <span class="slide-tag">SLIDE 49/49</span>
+              </div>
+              <ul class="clean-list" style="font-size: 0.76rem;">
+                <li>West, J. (2023). <em>CompTIA Cloud+ Guide to Cloud Computing</em>, 2nd ed. Cengage, Module 9.</li>
+                <li>Beyer, B. et al. (2016). <em>Site Reliability Engineering</em>. O'Reilly.</li>
+                <li>Beyer, B. et al. (2018). <em>The Site Reliability Workbook</em>. O'Reilly (“Alerting on SLOs”).</li>
+                <li>Gregg, B. (2020). <em>Systems Performance</em>, 2nd ed.; (2015) <em>Linux Performance Analysis in 60,000 ms</em>.</li>
+                <li>Little, J. D. C. (1961). <em>A proof for the queuing formula L = λW</em>. Operations Research 9(3).</li>
+                <li>Amdahl, G. (1967). <em>Validity of the single processor approach</em>. AFIPS.</li>
+                <li>Brooker, M. <em>Timeouts, retries, and backoff with jitter</em>. Amazon Builders' Library.</li>
+                <li>AWS EC2 Auto Scaling / Kubernetes CronJob / Google Cloud Scheduler / Grafana Labs k6 docs.</li>
+                <li>AWS (2025). <em>Summary of the Amazon DynamoDB Service Disruption in US-EAST-1</em>.</li>
+                <li>CompTIA. <em>Cloud+ (CV0-004) Exam Objectives</em>.</li>
+              </ul>
+              <div class="rule-banner" style="margin-top: auto;">
+                <span class="rule-tag">HIGHLIGHT SYSTEM</span>
+                Core exam keywords are marked in borderless yellow (<span class="hl">Exam Keyword</span>). Toggle ON/OFF in the left menu or press <strong>[H]</strong>; switch Night/Day with <strong>[T]</strong>.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Colophon Footer -->
+        <footer class="page-colophon">
+          <span>SEN421 · MANAGING CLOUD PERFORMANCE · MODULE 09 (SLIDES 01–49)</span>
+          <div class="colophon-links">
+            <a href="8.html">← M8</a>
+            <a href="../index.html">SEN421 PORTAL ↗</a>
+            <a href="10.html">M10 →</a>
+            <a href="https://imd64.github.io/">NEXUS HUB ↗</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const root = document.documentElement;
+      const body = document.body;
+
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeState = document.getElementById("theme-state");
+      const hlToggle = document.getElementById("hl-toggle");
+      const hlState = document.getElementById("hl-state");
+      const railToggle = document.getElementById("rail-toggle");
+      const railCloseMobile = document.getElementById("rail-close-mobile");
+      const railBackdrop = document.getElementById("rail-backdrop");
+      const progressBar = document.getElementById("progress-bar");
+      const topbarPct = document.getElementById("topbar-pct");
+      const railProgress = document.getElementById("rail-progress");
+
+      const tabOutline = document.getElementById("tab-btn-outline");
+      const tabModules = document.getElementById("tab-btn-modules");
+      const panelOutline = document.getElementById("panel-outline");
+      const panelModules = document.getElementById("panel-modules");
+
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const sections = tocLinks
+        .map((link) => document.getElementById(link.dataset.section))
+        .filter(Boolean);
+
+      /* 1. Theme Persistence (nexus-theme) */
+      function getInitialTheme() {
+        try {
+          const saved = localStorage.getItem("nexus-theme");
+          if (saved === "light" || saved === "dark") return saved;
+        } catch (_) {}
+        return "dark";
+      }
+
+      function applyTheme(theme, persist) {
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          if (themeState) themeState.textContent = "DAY";
+        } else {
+          root.removeAttribute("data-theme");
+          if (themeState) themeState.textContent = "NIGHT";
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("nexus-theme", theme);
+          } catch (_) {}
+        }
+      }
+
+      function toggleTheme() {
+        const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+        applyTheme(current === "dark" ? "light" : "dark", true);
+      }
+
+      applyTheme(getInitialTheme(), false);
+      themeToggle?.addEventListener("click", toggleTheme);
+
+      /* 2. Yellow Keyword Highlight Toggle (nexus-highlights) */
+      function applyHighlights(enabled, persist) {
+        root.classList.toggle("hl-off", !enabled);
+        if (hlToggle) hlToggle.setAttribute("aria-pressed", String(enabled));
+        if (hlState) hlState.textContent = enabled ? "ON" : "OFF";
+        if (persist) {
+          try {
+            localStorage.setItem("nexus-highlights", enabled ? "on" : "off");
+          } catch (_) {}
+        }
+      }
+
+      const savedHL = (() => {
+        try {
+          return localStorage.getItem("nexus-highlights");
+        } catch (_) {
+          return null;
+        }
+      })();
+      applyHighlights(savedHL !== "off", false);
+
+      function toggleHighlights() {
+        applyHighlights(root.classList.contains("hl-off"), true);
+      }
+
+      hlToggle?.addEventListener("click", toggleHighlights);
+
+      /* 3. Cross-Tab Real-Time Sync */
+      window.addEventListener("storage", (event) => {
+        if (event.key === "nexus-theme") {
+          applyTheme(event.newValue === "light" ? "light" : "dark", false);
+        } else if (event.key === "nexus-highlights") {
+          applyHighlights(event.newValue !== "off", false);
+        }
+      });
+
+      /* 4. Rail Tabs */
+      function switchTab(which) {
+        const showOutline = which === "outline";
+        tabOutline?.classList.toggle("is-active", showOutline);
+        tabModules?.classList.toggle("is-active", !showOutline);
+        tabOutline?.setAttribute("aria-selected", String(showOutline));
+        tabModules?.setAttribute("aria-selected", String(!showOutline));
+        panelOutline?.classList.toggle("is-hidden", !showOutline);
+        panelModules?.classList.toggle("is-hidden", showOutline);
+      }
+
+      tabOutline?.addEventListener("click", () => switchTab("outline"));
+      tabModules?.addEventListener("click", () => switchTab("modules"));
+
+      /* 5. Left Instrument Rail Collapse (Desktop) & Drawer (Mobile) */
+      function isMobileViewport() {
+        return window.innerWidth <= 1080;
+      }
+
+      function closeMobileRail() {
+        body.classList.remove("rail-open-mobile");
+        railToggle?.setAttribute("aria-expanded", "false");
+      }
+
+      try {
+        if (!isMobileViewport() && localStorage.getItem("nexus-rail-collapsed") === "true") {
+          body.classList.add("rail-collapsed");
+          railToggle?.setAttribute("aria-expanded", "false");
+        }
+      } catch (_) {}
+
+      function toggleRail() {
+        if (isMobileViewport()) {
+          const opening = !body.classList.contains("rail-open-mobile");
+          body.classList.toggle("rail-open-mobile", opening);
+          railToggle?.setAttribute("aria-expanded", String(opening));
+        } else {
+          const collapsing = !body.classList.contains("rail-collapsed");
+          body.classList.toggle("rail-collapsed", collapsing);
+          railToggle?.setAttribute("aria-expanded", String(!collapsing));
+          try {
+            localStorage.setItem("nexus-rail-collapsed", String(collapsing));
+          } catch (_) {}
+        }
+      }
+
+      railToggle?.addEventListener("click", toggleRail);
+      railCloseMobile?.addEventListener("click", closeMobileRail);
+      railBackdrop?.addEventListener("click", closeMobileRail);
+
+      tocLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (isMobileViewport()) closeMobileRail();
+        });
+      });
+
+      /* 6. Keyboard Shortcuts */
+      document.addEventListener("keydown", (event) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if (
+          (event.ctrlKey && event.key.toLowerCase() === "b") ||
+          (!event.ctrlKey && !event.metaKey && !event.altKey && event.key === "[")
+        ) {
+          event.preventDefault();
+          toggleRail();
+          return;
+        }
+
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+        const key = event.key.toLowerCase();
+        if (key === "t") {
+          event.preventDefault();
+          toggleTheme();
+        } else if (key === "h") {
+          event.preventDefault();
+          toggleHighlights();
+        } else if (key === "escape" && body.classList.contains("rail-open-mobile")) {
+          closeMobileRail();
+        }
+      });
+
+      /* 7. Scroll Progress & ScrollSpy */
+      function updateScrollTelemetry() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+        const pctStr = String(pct).padStart(2, "0") + "%";
+
+        if (progressBar) progressBar.style.width = pct + "%";
+        if (topbarPct) topbarPct.textContent = pctStr + " READ";
+        if (railProgress) railProgress.textContent = pctStr;
+
+        let activeId = sections[0]?.id || "";
+        const offset = 140;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= offset) {
+            activeId = sec.id;
+          }
+        }
+        tocLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.dataset.section === activeId);
+        });
+      }
+
+      window.addEventListener("scroll", updateScrollTelemetry, { passive: true });
+      window.addEventListener("resize", updateScrollTelemetry, { passive: true });
+      updateScrollTelemetry();
+    })();
+  </script>
+</body>
+</html>
